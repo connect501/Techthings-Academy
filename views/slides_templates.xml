@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inject Tuition, Online Enroll CTA & Mobile Money / Visa Payment Badges into eLearning Course Details Sidebar -->
+    <template id="course_sidebar_techthings" inherit_id="website_slides.course_sidebar" name="Techthings eLearning Course Sidebar" priority="50">
+        <xpath expr="//div[@id='o_wslides_sidebar_collapse']/table" position="after">
+            <t t-set="course_meta" t-value="website._get_course_meta_for_channel(channel)"/>
+            <div class="tt-slides-enroll-box">
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                    <span class="badge rounded-pill" style="background: #F4A030; color: #111315;">
+                        <t t-out="course_meta['track_label'] if course_meta else 'Techthings Academy'"/>
+                    </span>
+                    <span class="small fw-semibold" style="color: #4C4C4C;" t-if="course_meta" t-out="course_meta['duration']"/>
+                </div>
+                <div class="tt-slides-tuition-title" t-if="course_meta">
+                    <t t-out="course_meta['tuition']"/>
+                    <small class="text-muted text-decoration-line-through ms-1 fs-6 text-nowrap" style="font-family: Inter, sans-serif;" t-out="course_meta['old_tuition']"/>
+                </div>
+                <div class="tt-slides-tuition-title" t-else="">Full Academy Cohort</div>
+                <p class="small mb-3" style="color: #5A5D62;">
+                    Includes dedicated Odoo cloud sandbox, mentor office hours, and certificate prep.
+                </p>
+                <a t-attf-href="/register?course_id=#{channel.id}" class="tg-btn tt-slides-enroll-cta w-100 justify-content-center mb-3">
+                    <span>Enroll &amp; Pay Online</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+                <div class="small fw-bold mb-2" style="color: #111315;">Accepted Online Payments:</div>
+                <t t-call="theme_techthings_academy.payment_methods_strip"/>
+            </div>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,3602 @@
+// Techthings Odoo Academy — Strict Brand Palette, Caveat + Inter Pairing (odoo.com Inspired)
+// Brand Colors ONLY:
+//   Orange:   #F4A030 (deep: #E08616)
+//   Yellow:   #FCD400 / #F8D02C
+//   Charcoal: #1E2125 / #111315
+//   Slate:    #4C4C4C / #5A5D62 / #808084
+//   Surface:  #FFFFFF / #F6F6F7 / #FFFBEB / #FFF3E0
+
+:root {
+    --tg-theme-primary: #F4A030;
+    --tg-theme-primary-dark: #E08616;
+    --tg-theme-secondary: #FCD400;
+    --tg-charcoal: #1E2125;
+    --tg-ink: #111315;
+    --tg-slate: #4C4C4C;
+    --tg-body-color: #5A5D62;
+    --tg-gray-muted: #808084;
+    --tg-border-subtle: #E2E3E6;
+    --tg-border-card: #C6C7CC;
+    --tg-shadow-card: #D6D7DC;
+    --tg-cream: #FFFBEB;
+    --tg-warm: #FFF3E0;
+    --tg-light: #F6F6F7;
+    --tg-font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --tg-font-heading: 'Caveat', cursive;
+}
+
+html, body, #wrapwrap {
+    overflow-x: clip;
+}
+
+.tt-academy-wrap {
+    font-family: var(--tg-font-body);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.75;
+    color: var(--tg-body-color);
+    background-color: #FFFFFF;
+    overflow-x: clip;
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: var(--tg-font-heading);
+        font-weight: 700;
+        color: var(--tg-ink);
+        line-height: 1.12;
+        letter-spacing: 0.2px;
+        margin-top: 0;
+    }
+
+    a {
+        text-decoration: none;
+        transition: all 0.25s ease;
+    }
+}
+
+// ======================================================
+// Shared Buttons & Pills (Clean Inter UI Chrome)
+// ======================================================
+.tg-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--tg-theme-primary);
+    color: var(--tg-ink) !important;
+    font-family: var(--tg-font-body);
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.1px;
+    padding: 15px 28px;
+    border-radius: 50px;
+    border: 1.5px solid var(--tg-ink);
+    box-shadow: 4px 6px 0px 0px var(--tg-ink);
+    transition: all 0.25s ease;
+    cursor: pointer;
+    text-decoration: none !important;
+    white-space: nowrap;
+
+    svg {
+        transition: transform 0.25s ease;
+    }
+
+    &:hover, &:focus {
+        background: var(--tg-theme-secondary);
+        color: var(--tg-ink) !important;
+        border-color: var(--tg-ink);
+        box-shadow: 0 0 0 0 var(--tg-ink);
+        transform: translate(2px, 3px);
+
+        svg {
+            transform: translateX(3px);
+        }
+    }
+}
+
+.tg-btn-dark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--tg-charcoal);
+    color: #FFFFFF !important;
+    font-family: var(--tg-font-body);
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.1px;
+    padding: 15px 28px;
+    border-radius: 50px;
+    border: 1.5px solid var(--tg-ink);
+    box-shadow: 4px 6px 0px 0px var(--tg-theme-primary);
+    transition: all 0.25s ease;
+    cursor: pointer;
+    text-decoration: none !important;
+    white-space: nowrap;
+
+    &:hover, &:focus {
+        background: var(--tg-theme-secondary);
+        color: var(--tg-ink) !important;
+        box-shadow: 0 0 0 0 var(--tg-ink);
+        transform: translate(2px, 3px);
+    }
+}
+
+.tg-btn-yellow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--tg-theme-secondary);
+    color: var(--tg-ink) !important;
+    font-family: var(--tg-font-body);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.1px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    border: 1.5px solid var(--tg-ink);
+    box-shadow: 4px 6px 0px 0px var(--tg-ink);
+    transition: all 0.25s ease;
+    cursor: pointer;
+    text-decoration: none !important;
+    white-space: nowrap;
+
+    &:hover, &:focus {
+        background: var(--tg-theme-primary);
+        color: var(--tg-ink) !important;
+        border-color: var(--tg-ink);
+        box-shadow: 0 0 0 0 var(--tg-ink);
+        transform: translate(2px, 3px);
+    }
+}
+
+.tg-sub-title {
+    display: inline-block;
+    background: var(--tg-warm);
+    color: var(--tg-ink);
+    border: 1.5px solid var(--tg-theme-primary);
+    font-family: var(--tg-font-body);
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0.3px;
+    padding: 6px 18px;
+    border-radius: 30px;
+    margin-bottom: 14px;
+}
+
+.tg-section-title {
+    .title {
+        font-family: var(--tg-font-heading);
+        font-size: 52px;
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: 0.2px;
+        color: var(--tg-ink);
+        margin-bottom: 14px;
+
+        @media (max-width: 767.98px) {
+            font-size: 38px;
+        }
+    }
+
+    p {
+        color: var(--tg-body-color);
+        margin-bottom: 0;
+    }
+
+    &.white-title {
+        .title {
+            color: #FFFFFF;
+        }
+        p {
+            color: #DCDDE0;
+        }
+    }
+}
+
+// ======================================================
+// Odoo.com Hand-Drawn Brush Highlight & Hand-Drawn Line
+// ======================================================
+.tt-brush,
+.tt-brush-yellow {
+    position: relative;
+    display: inline-block;
+    z-index: 1;
+    color: var(--tg-ink) !important;
+    padding: 0 20px 3px;
+    margin: 0 2px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 76' preserveAspectRatio='none'%3E%3Cpath d='M12,19 C64,10 156,7 226,14 C236,15 235,28 223,29 C155,27 68,29 14,33 C4,34 3,21 12,19 Z' fill='%23FCD400'/%3E%3Cpath d='M6,34 C58,25 162,23 230,30 C238,31 236,46 226,47 C160,44 62,47 9,50 C1,51 0,36 6,34 Z' fill='%23FCD400'/%3E%3Cpath d='M16,49 C78,42 174,41 224,49 C232,51 230,65 218,66 C152,63 70,65 18,68 C9,69 8,51 16,49 Z' fill='%23FCD400'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 100% 90%;
+    background-position: center 60%;
+}
+
+.tt-brush-orange {
+    position: relative;
+    display: inline-block;
+    z-index: 1;
+    color: var(--tg-ink) !important;
+    padding: 0 20px 3px;
+    margin: 0 2px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 76' preserveAspectRatio='none'%3E%3Cpath d='M12,19 C64,10 156,7 226,14 C236,15 235,28 223,29 C155,27 68,29 14,33 C4,34 3,21 12,19 Z' fill='%23F4A030'/%3E%3Cpath d='M6,34 C58,25 162,23 230,30 C238,31 236,46 226,47 C160,44 62,47 9,50 C1,51 0,36 6,34 Z' fill='%23F4A030'/%3E%3Cpath d='M16,49 C78,42 174,41 224,49 C232,51 230,65 218,66 C152,63 70,65 18,68 C9,69 8,51 16,49 Z' fill='%23F4A030'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 100% 90%;
+    background-position: center 60%;
+}
+
+.tt-underline,
+.tt-underline-orange {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 6px;
+
+    &::after {
+        content: "";
+        position: absolute;
+        left: -4px;
+        right: -4px;
+        bottom: -2px;
+        height: 15px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 22' preserveAspectRatio='none'%3E%3Cpath d='M5,14 C62,4 148,5 214,11' stroke='%23F4A030' stroke-width='7' stroke-linecap='round' fill='none'/%3E%3Cpath d='M24,18 C82,13 156,12 198,16' stroke='%23FCD400' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-size: 100% 100%;
+        pointer-events: none;
+    }
+}
+
+.tt-underline-yellow {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 6px;
+
+    &::after {
+        content: "";
+        position: absolute;
+        left: -4px;
+        right: -4px;
+        bottom: -2px;
+        height: 15px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 22' preserveAspectRatio='none'%3E%3Cpath d='M5,14 C62,4 148,5 214,11' stroke='%23FCD400' stroke-width='7' stroke-linecap='round' fill='none'/%3E%3Cpath d='M24,18 C82,13 156,12 198,16' stroke='%23F4A030' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-size: 100% 100%;
+        pointer-events: none;
+    }
+}
+
+// Legacy alias fallback
+.tg-highlight {
+    @extend .tt-brush-yellow;
+}
+
+.tg-shine-wrap {
+    position: relative;
+    overflow: hidden;
+    display: block;
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -75%;
+        z-index: 2;
+        display: block;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.35) 100%);
+        transform: skewX(-25deg);
+        transition: all 0.7s ease;
+        pointer-events: none;
+    }
+
+    &:hover::before {
+        left: 125%;
+    }
+}
+
+// ======================================================
+// Payment Badges Strip (Mobile Money & Visa / Card)
+// ======================================================
+.tt-payment-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+
+    .tt-pay-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #FFFFFF;
+        border: 1px solid var(--tg-border-subtle);
+        border-radius: 8px;
+        padding: 4px 10px;
+        font-family: var(--tg-font-body);
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--tg-ink);
+        line-height: 1.2;
+
+        svg {
+            height: 18px;
+            width: auto;
+            flex-shrink: 0;
+        }
+    }
+
+    &.tt-pay-dark {
+        .tt-pay-chip {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+            color: #FFFFFF;
+        }
+    }
+}
+
+// ======================================================
+// 0. Header Navigation (Compatible with ALL Odoo Header Templates & Color Presets)
+// ======================================================
+header#top {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    transition: box-shadow 0.25s ease, background-color 0.25s ease;
+
+    // Default Techthings light surface only when Odoo Website Editor hasn't chosen a custom preset/boxed pill
+    &:not(.o_cc2):not(.o_cc3):not(.o_cc4):not(.o_cc5):not([class*="bg-"]):not([style*="background-color"]):not(:has(nav.rounded-pill)) {
+        background: #FFFFFF;
+        border-bottom: 1px solid var(--tg-border-subtle);
+    }
+
+    &:has(nav.rounded-pill) {
+        background: transparent;
+        border-bottom: none;
+    }
+
+    &.is-sticky:not(:has(nav.rounded-pill)) {
+        box-shadow: 0 10px 30px rgba(17, 19, 21, 0.08);
+    }
+
+    .navbar {
+        padding: 10px 0;
+        min-height: 80px;
+
+        &:not(.o_cc2):not(.o_cc3):not(.o_cc4):not(.o_cc5):not([class*="bg-"]):not([style*="background-color"]) {
+            background: #FFFFFF;
+        }
+
+        &.rounded-pill {
+            border: 1.5px solid var(--tg-ink) !important;
+            box-shadow: 5px 5px 0 var(--tg-theme-secondary);
+            padding: 8px 22px !important;
+            min-height: 70px;
+        }
+
+        @media (max-width: 991.98px) {
+            min-height: 62px;
+            padding: 8px 0;
+        }
+    }
+
+    .tt-nav-container,
+    #o_main_nav.o_main_nav {
+        max-width: 1320px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 0 15px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+    }
+
+    .tt-brand img,
+    .navbar-brand.logo img {
+        height: 46px !important;
+        max-height: 46px !important;
+        width: auto !important;
+        object-fit: contain;
+
+        @media (max-width: 991.98px) {
+            height: 38px !important;
+            max-height: 38px !important;
+        }
+    }
+
+    // Hide duplicate tiny header search icon when full Academy Category Search Pill is active in the same bar
+    &:has(#ttHeaderSearchForm) .o_header_search_button,
+    &:has(#ttHeaderSearchForm) .navbar-nav > li:has(> .o_searchbar_form) {
+        @media (min-width: 1200px) {
+            display: none !important;
+        }
+    }
+
+    // Standard Odoo #top_menu + legacy .tt-nav-links unified styling
+    #top_menu,
+    .tt-nav-links {
+        display: flex;
+        align-items: center;
+        list-style: none !important;
+        margin-top: 0;
+        margin-bottom: 0;
+        gap: 6px;
+
+        > li {
+            position: relative;
+
+            > a.nav-link,
+            > a {
+                font-family: var(--tg-font-body);
+                font-size: 15px;
+                font-weight: 600;
+                padding: 10px 10px;
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                white-space: nowrap;
+                transition: color 0.18s ease, background-color 0.18s ease;
+            }
+        }
+    }
+
+    // Respect dark editor themes (o_cc4/o_cc5); keep crisp Techthings ink & amber on light headers
+    &:not(.o_cc4):not(.o_cc5) .navbar:not(.o_cc4):not(.o_cc5) {
+        #top_menu > li > a.nav-link,
+        .tt-nav-links > li > a {
+            color: var(--tg-ink);
+
+            &:hover,
+            &:focus,
+            &.active {
+                color: var(--tg-theme-primary-dark);
+            }
+        }
+    }
+
+    // Branded dropdown cards across Default, Boxed, Vertical, Stretch & Sales headers
+    #top_menu .dropdown-menu,
+    .tt-nav-links .tt-submenu {
+        min-width: 245px;
+        background: #FFFFFF;
+        border: 1.5px solid var(--tg-ink) !important;
+        border-radius: 12px !important;
+        box-shadow: 6px 6px 0 var(--tg-theme-secondary) !important;
+        padding: 8px 6px;
+        list-style: none !important;
+        z-index: 1050;
+
+        .dropdown-item,
+        li a {
+            display: block;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-family: var(--tg-font-body);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--tg-ink) !important;
+            background: transparent;
+
+            &:hover,
+            &:focus,
+            &.active {
+                background: var(--tg-cream) !important;
+                color: var(--tg-ink) !important;
+            }
+        }
+    }
+
+    // Techthings signature yellow CTA styling for Odoo's native Header CTA & Enroll buttons
+    a.btn_cta:not(.rounded-0),
+    .o_main_nav a.btn-primary:not(.rounded-0),
+    .o_nav_link_btn.btn_cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: var(--tg-theme-secondary) !important;
+        color: var(--tg-ink) !important;
+        font-family: var(--tg-font-body);
+        font-size: 14.5px !important;
+        font-weight: 700 !important;
+        line-height: 1.15;
+        padding: 10px 20px !important;
+        border-radius: 50px !important;
+        border: 1.5px solid var(--tg-ink) !important;
+        box-shadow: 3px 4px 0 0 var(--tg-ink) !important;
+        white-space: nowrap;
+        transition: all 0.2s ease;
+
+        &:hover,
+        &:focus {
+            background: var(--tg-theme-primary) !important;
+            color: var(--tg-ink) !important;
+            border-color: var(--tg-ink) !important;
+            box-shadow: 0 0 0 0 var(--tg-ink) !important;
+            transform: translate(2px, 2px);
+        }
+    }
+
+    // Techthings styling for Odoo native search bar when user switches to Header Search / Boxed templates
+    .o_searchbar_form:not(#ttHeaderSearchForm) {
+        .input-group {
+            border: 1.5px solid #D0D2D6;
+            border-radius: 50px;
+            overflow: hidden;
+            background: #FFFFFF;
+
+            .form-control {
+                border: none !important;
+                box-shadow: none !important;
+                font-family: var(--tg-font-body);
+                font-size: 14px;
+            }
+
+            .oe_search_button,
+            button[type="submit"] {
+                background: var(--tg-theme-primary) !important;
+                color: var(--tg-ink) !important;
+                border: none !important;
+            }
+        }
+    }
+
+    .tt-mobile-enroll-btn {
+        padding: 7px 14px !important;
+        font-size: 13.5px !important;
+        box-shadow: 2px 3px 0 var(--tg-ink) !important;
+    }
+
+    .tt-nav-links {
+        > li {
+            .tt-submenu {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                min-width: 260px;
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(10px);
+                transition: all 0.22s ease;
+            }
+
+            &:hover > .tt-submenu {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+        }
+    }
+
+    .tt-search-pill {
+        position: relative;
+        display: flex;
+        align-items: center;
+        height: 48px;
+        flex: 0 1 360px;
+        width: 360px;
+        max-width: 380px;
+        min-width: 220px;
+        border: 1.5px solid #D0D2D6;
+        border-radius: 100px;
+        background: #FFFFFF;
+        padding: 4px 5px 4px 12px;
+        transition: border-color 0.2s ease;
+
+        &:focus-within {
+            border-color: var(--tg-theme-primary);
+            box-shadow: 0 0 0 3px rgba(244, 160, 48, 0.16);
+        }
+
+        @media (max-width: 1399.98px) {
+            width: 310px;
+            flex-basis: 310px;
+            max-width: 320px;
+            min-width: 210px;
+        }
+
+        .tt-cat-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding-right: 10px;
+            border-right: 1px solid #DFDFE3;
+            flex-shrink: 0;
+
+            .tt-cat-btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                background: transparent;
+                border: none;
+                padding: 6px 8px;
+                border-radius: 30px;
+                font-family: var(--tg-font-body);
+                font-size: 13px;
+                font-weight: 600;
+                color: var(--tg-ink);
+                cursor: pointer;
+                white-space: nowrap;
+                transition: background 0.18s ease;
+
+                &:hover, &:focus-visible {
+                    background: var(--tg-cream);
+                    outline: none;
+                }
+
+                .tt-cat-caret {
+                    transition: transform 0.2s ease;
+                }
+            }
+
+            &.open .tt-cat-btn {
+                background: var(--tg-cream);
+                .tt-cat-caret {
+                    transform: rotate(180deg);
+                }
+            }
+
+            .tt-cat-menu {
+                position: absolute;
+                top: calc(100% + 12px);
+                left: 0;
+                min-width: 195px;
+                background: #FFFFFF;
+                border: 1.5px solid var(--tg-ink);
+                border-radius: 14px;
+                box-shadow: 6px 6px 0 var(--tg-theme-secondary);
+                list-style: none !important;
+                margin: 0;
+                padding: 6px;
+                z-index: 1065;
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(6px);
+                transition: all 0.18s ease;
+
+                li {
+                    font-family: var(--tg-font-body);
+                    font-size: 13.5px;
+                    font-weight: 600;
+                    color: var(--tg-ink);
+                    padding: 8px 12px;
+                    border-radius: 8px;
+                    cursor: pointer;
+                    transition: background 0.15s ease;
+
+                    &:hover {
+                        background: var(--tg-cream);
+                        color: var(--tg-ink);
+                    }
+
+                    &.active {
+                        background: var(--tg-theme-primary);
+                        color: var(--tg-ink);
+                        font-weight: 700;
+                    }
+                }
+            }
+
+            &.open .tt-cat-menu {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+        }
+
+        input[type="search"], input[type="text"] {
+            flex: 1;
+            min-width: 0;
+            border: none;
+            outline: none;
+            background: transparent;
+            padding: 0 12px;
+            font-family: var(--tg-font-body);
+            font-size: 14px;
+            color: var(--tg-ink);
+
+            &::placeholder {
+                color: var(--tg-gray-muted);
+            }
+        }
+
+        button[type="submit"] {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1.5px solid var(--tg-ink);
+            background: var(--tg-theme-primary);
+            color: var(--tg-ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: background 0.2s ease;
+
+            &:hover {
+                background: var(--tg-theme-secondary);
+            }
+        }
+
+        .tt-search-results-pop {
+            position: absolute;
+            top: calc(100% + 10px);
+            left: 0;
+            right: auto;
+            min-width: 440px;
+            max-width: 92vw;
+            background: #FFFFFF;
+            border: 1.5px solid var(--tg-ink);
+            border-radius: 16px;
+            box-shadow: 8px 8px 0 var(--tg-theme-secondary);
+            z-index: 1060;
+            max-height: 410px;
+            overflow-y: auto;
+            padding: 8px;
+
+            .tt-sr-item {
+                display: block;
+                padding: 10px 12px;
+                border-radius: 10px;
+                color: var(--tg-ink);
+                text-decoration: none;
+                border-bottom: 1px solid #F0F0F2;
+                transition: background 0.15s ease;
+
+                &:last-of-type {
+                    border-bottom: none;
+                }
+
+                &:hover {
+                    background: var(--tg-cream);
+                }
+
+                .tt-sr-top {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 8px;
+                    margin-bottom: 3px;
+                }
+
+                .tt-sr-badge {
+                    font-size: 11px;
+                    font-weight: 700;
+                    background: var(--tg-warm);
+                    border: 1px solid var(--tg-theme-primary);
+                    color: var(--tg-ink);
+                    padding: 2px 8px;
+                    border-radius: 20px;
+                }
+
+                .tt-sr-price {
+                    font-size: 12px;
+                    font-weight: 700;
+                    color: var(--tg-theme-primary-dark);
+                }
+
+                .tt-sr-title {
+                    font-family: var(--tg-font-body);
+                    font-size: 14px;
+                    font-weight: 700;
+                    color: var(--tg-ink);
+                    line-height: 1.3;
+                }
+
+                .tt-sr-lesson {
+                    font-size: 12px;
+                    color: var(--tg-slate);
+                    margin-top: 2px;
+                }
+            }
+
+            .tt-sr-all {
+                display: block;
+                text-align: center;
+                margin-top: 6px;
+                padding: 9px 12px;
+                border-radius: 10px;
+                background: var(--tg-theme-secondary);
+                border: 1.5px solid var(--tg-ink);
+                color: var(--tg-ink);
+                font-family: var(--tg-font-body);
+                font-size: 13px;
+                font-weight: 700;
+
+                &:hover {
+                    background: var(--tg-theme-primary);
+                }
+            }
+
+            .tt-sr-empty {
+                padding: 16px 12px;
+                text-align: center;
+                font-size: 13.5px;
+                color: var(--tg-slate);
+            }
+        }
+    }
+
+    .tt-header-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+
+        .navbar-nav .nav-link {
+            font-family: var(--tg-font-body);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--tg-ink);
+            max-width: 145px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    }
+
+    .tt-partner-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: var(--tg-cream);
+        border: 1.5px solid var(--tg-theme-primary);
+        color: var(--tg-ink);
+        border-radius: 50px;
+        padding: 6px 13px;
+        font-family: var(--tg-font-body);
+        font-size: 12.5px;
+        font-weight: 700;
+        white-space: nowrap;
+
+        .tt-odoo-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--tg-theme-primary);
+            display: inline-block;
+        }
+    }
+}
+
+// ======================================================
+// 1. Hero Section
+// ======================================================
+.tt-banner-area {
+    position: relative;
+    padding: 34px 0 0;
+    background:
+        radial-gradient(circle at 12% 20%, rgba(244, 160, 48, 0.13) 0%, transparent 45%),
+        radial-gradient(circle at 86% 22%, rgba(252, 212, 0, 0.16) 0%, transparent 48%),
+        #FFFFFF;
+    overflow: hidden;
+
+    @media (max-width: 991.98px) {
+        padding: 24px 0 0;
+    }
+
+    .tt-hero-copy {
+        padding-bottom: 58px;
+
+        @media (max-width: 991.98px) {
+            padding-bottom: 16px;
+        }
+    }
+
+    .tt-banner-plane-svg {
+        position: absolute;
+        left: 2%;
+        top: 14%;
+        width: 240px;
+        opacity: 0.78;
+        pointer-events: none;
+        @media (max-width: 991.98px) {
+            display: none;
+        }
+    }
+
+    .tt-hero-partner-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: #FFFFFF;
+        border: 1.5px solid var(--tg-ink);
+        border-radius: 50px;
+        padding: 5px 16px;
+        font-family: var(--tg-font-body);
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--tg-ink);
+        box-shadow: 4px 4px 0 var(--tg-theme-secondary);
+        margin-bottom: 20px;
+
+        .badge-odoo {
+            background: var(--tg-charcoal);
+            color: var(--tg-theme-secondary);
+            padding: 3px 11px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+    }
+
+    h1.tt-hero-title {
+        font-family: var(--tg-font-heading);
+        font-size: 64px;
+        font-weight: 700;
+        line-height: 1.06;
+        color: var(--tg-ink);
+        margin-bottom: 20px;
+
+        @media (max-width: 1199.98px) {
+            font-size: 52px;
+        }
+        @media (max-width: 767.98px) {
+            font-size: 42px;
+        }
+    }
+
+    .tt-hero-desc {
+        font-size: 16px;
+        color: var(--tg-body-color);
+        margin-bottom: 30px;
+        max-width: 500px;
+    }
+
+    .tt-hero-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 24px;
+    }
+
+    .tt-hero-handnote {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 18px;
+        padding-left: 16px;
+        color: var(--tg-slate);
+        font-family: var(--tg-font-heading);
+        font-size: 23px;
+        font-weight: 700;
+        line-height: 1.1;
+        transform: rotate(-2deg);
+
+        svg {
+            flex-shrink: 0;
+        }
+    }
+
+    .tt-play-trigger {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        color: var(--tg-ink);
+        font-family: var(--tg-font-body);
+        font-size: 14.5px;
+        font-weight: 700;
+        line-height: 1.25;
+        cursor: pointer;
+        background: transparent;
+        border: none;
+        padding: 0;
+        text-align: left;
+
+        .tt-play-circle {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--tg-theme-secondary);
+            border: 1.5px solid var(--tg-ink);
+            box-shadow: 4px 4px 0px 0px var(--tg-ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--tg-ink);
+            transition: all 0.25s ease;
+        }
+
+        &:hover .tt-play-circle {
+            background: var(--tg-theme-primary);
+            box-shadow: none;
+            transform: translate(2px, 2px);
+        }
+    }
+
+    .tt-hero-visual {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        min-height: 520px;
+        margin-bottom: 0;
+        padding-bottom: 0;
+
+        @media (max-width: 991.98px) {
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            margin-top: 8px;
+            min-height: 0;
+        }
+    }
+
+    .tt-hero-blob {
+        position: absolute;
+        width: 92%;
+        max-width: 540px;
+        height: 430px;
+        bottom: 0;
+        z-index: 1;
+        pointer-events: none;
+
+        @media (max-width: 767.98px) {
+            max-width: 340px;
+            height: 270px;
+        }
+    }
+
+    .tt-hero-photo {
+        position: relative;
+        z-index: 2;
+        display: block;
+        max-width: 530px;
+        width: 100%;
+        height: 550px;
+        margin-bottom: -16px;
+        object-fit: contain;
+        object-position: bottom center;
+        filter: drop-shadow(0 18px 34px rgba(17, 19, 21, 0.16));
+
+        @media (max-width: 991.98px) {
+            max-width: 340px;
+            width: 100%;
+            height: auto;
+            max-height: 390px;
+            margin-bottom: -10px;
+        }
+    }
+
+    .tt-float-enrolled {
+        position: absolute;
+        left: 0;
+        bottom: 52px;
+        z-index: 6;
+        background: #FFFFFF;
+        border: 1.5px solid var(--tg-ink);
+        border-radius: 15px 15px 0 15px;
+        padding: 14px 20px;
+        box-shadow: -8px 8px 0px 0px rgba(17, 19, 21, 0.2);
+        min-width: 225px;
+
+        @media (max-width: 575.98px) {
+            left: 4px;
+            bottom: 24px;
+            min-width: 0;
+            max-width: 195px;
+            padding: 8px 11px;
+            border-radius: 12px 12px 0 12px;
+            box-shadow: -4px 4px 0px 0px rgba(17, 19, 21, 0.2);
+
+            .count-title {
+                font-size: 11.5px;
+                margin-bottom: 5px;
+            }
+            .tt-avatar-stack img,
+            .tt-avatar-stack span.tt-av-more {
+                width: 24px;
+                height: 24px;
+                font-size: 11px;
+                margin-left: -6px;
+            }
+        }
+
+        .count-title {
+            font-family: var(--tg-font-body);
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--tg-ink);
+            margin-bottom: 8px;
+
+            span {
+                color: var(--tg-theme-primary-dark);
+            }
+        }
+
+        .tt-avatar-stack {
+            display: flex;
+            align-items: center;
+
+            img, span.tt-av-more {
+                width: 34px;
+                height: 34px;
+                border-radius: 50%;
+                border: 2px solid #FFFFFF;
+                object-fit: cover;
+                margin-left: -9px;
+                &:first-child { margin-left: 0; }
+            }
+            span.tt-av-more {
+                background: var(--tg-theme-primary);
+                color: var(--tg-ink);
+                font-size: 13px;
+                font-weight: 700;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+    }
+
+    .tt-float-tracks {
+        position: absolute;
+        right: 10px;
+        top: 28px;
+        z-index: 4;
+        background: #FFFFFF;
+        border: 1.5px solid var(--tg-ink);
+        border-radius: 12px;
+        padding: 14px 18px;
+        box-shadow: 8px 8px 0px 0px var(--tg-theme-secondary);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        @media (max-width: 575.98px) {
+            display: none;
+        }
+
+        .tt-amber-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--tg-theme-primary);
+            border: 1.5px solid var(--tg-ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--tg-ink);
+            flex-shrink: 0;
+        }
+
+        .tt-stat-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--tg-body-color);
+            line-height: 1.2;
+        }
+        .tt-stat-val {
+            font-family: var(--tg-font-heading);
+            font-size: 27px;
+            font-weight: 700;
+            color: var(--tg-ink);
+            margin: 2px 0 0;
+        }
+    }
+}
+
+// ======================================================
+// 2. Slowed Tilted Odoo App Marquee Strip (72s)
+// ======================================================
+.tt-brand-strip {
+    position: relative;
+    z-index: 5;
+    background: var(--tg-charcoal);
+    border-top: 2px solid var(--tg-theme-primary);
+    border-bottom: 2px solid var(--tg-theme-secondary);
+    transform: rotate(-2.2deg) scale(1.03);
+    margin-top: -26px;
+    padding: 18px 0;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(17, 19, 21, 0.22);
+
+    @media (max-width: 767.98px) {
+        margin-top: -14px;
+        padding: 12px 0;
+        transform: rotate(-1.4deg) scale(1.03);
+    }
+
+    .tt-marquee-track {
+        display: flex;
+        align-items: center;
+        gap: 44px;
+        width: max-content;
+        animation: ttMarquee 72s linear infinite;
+
+        @media (max-width: 767.98px) {
+            gap: 24px;
+        }
+
+        &:hover {
+            animation-play-state: paused;
+        }
+    }
+
+    .tt-brand-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 44px;
+        white-space: nowrap;
+
+        @media (max-width: 767.98px) {
+            gap: 24px;
+        }
+    }
+
+    .tt-app-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        color: #FFFFFF;
+        font-family: var(--tg-font-body);
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+
+        @media (max-width: 767.98px) {
+            font-size: 14px;
+            gap: 8px;
+        }
+
+        .tt-app-icon-box {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.96);
+            border: 1.5px solid var(--tg-theme-secondary);
+            padding: 5px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+
+            @media (max-width: 767.98px) {
+                width: 30px;
+                height: 30px;
+                padding: 4px;
+            }
+
+            img {
+                width: 24px;
+                height: 24px;
+                object-fit: contain;
+
+                @media (max-width: 767.98px) {
+                    width: 19px;
+                    height: 19px;
+                }
+            }
+        }
+    }
+}
+
+@keyframes ttMarquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+// ======================================================
+// 3. Features Section ("Our Academy Includes")
+// ======================================================
+.tt-features-area {
+    padding: 110px 0 85px;
+    background: #FFFFFF;
+
+    .tt-feature-card {
+        position: relative;
+        border-radius: 20px;
+        padding: 38px 32px 36px 36px;
+        transition: all 0.28s ease;
+        width: 100%;
+        height: 100%;
+        min-height: 250px;
+        display: flex;
+        flex-direction: column;
+
+        &.theme-yellow {
+            background: var(--tg-cream);
+            border: 1.5px solid #EBD88C;
+            box-shadow: 8px 8px 0px 0px var(--tg-theme-secondary);
+            .tt-feat-icon { background: var(--tg-theme-secondary); color: var(--tg-ink); }
+        }
+        &.theme-orange {
+            background: var(--tg-warm);
+            border: 1.5px solid #F2C98A;
+            box-shadow: 8px 8px 0px 0px var(--tg-theme-primary);
+            .tt-feat-icon { background: var(--tg-theme-primary); color: var(--tg-ink); }
+        }
+        &.theme-charcoal {
+            background: var(--tg-light);
+            border: 1.5px solid #D0D2D6;
+            box-shadow: 8px 8px 0px 0px var(--tg-charcoal);
+            .tt-feat-icon { background: var(--tg-charcoal); color: var(--tg-theme-secondary); }
+        }
+
+        &:hover {
+            box-shadow: none;
+            transform: translate(4px, 4px);
+        }
+
+        .tt-feat-head {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 18px;
+            min-height: 70px;
+        }
+
+        .tt-feat-icon {
+            width: 66px;
+            height: 66px;
+            border-radius: 50%;
+            border: 1.5px solid var(--tg-ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        h4 {
+            font-family: var(--tg-font-heading);
+            font-weight: 700;
+            font-size: 31px;
+            margin: 0;
+            color: var(--tg-ink);
+        }
+
+        p {
+            margin: 0;
+            font-size: 15px;
+            color: var(--tg-body-color);
+        }
+
+        .tt-feat-spark {
+            position: absolute;
+            top: 18px;
+            right: 20px;
+            opacity: 0.75;
+        }
+    }
+}
+
+// ======================================================
+// 4. About Section
+// ======================================================
+.tt-about-area {
+    padding: 30px 0 110px;
+    background: #FFFFFF;
+
+    .tt-about-img-wrap {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 25px;
+
+        .tt-about-blob {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            max-width: 90%;
+            background: var(--tg-theme-secondary);
+            border-radius: 56% 44% 62% 38% / 44% 56% 44% 56%;
+            z-index: 1;
+        }
+
+        .tt-about-photo {
+            position: relative;
+            z-index: 2;
+            width: 390px;
+            max-width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 210px 210px 32px 32px;
+            border: 5px solid #FFFFFF;
+            box-shadow: 0 20px 45px rgba(17, 19, 21, 0.14);
+        }
+
+        .tt-rotating-seal {
+            position: absolute;
+            top: 8px;
+            left: 16px;
+            width: 132px;
+            height: 132px;
+            z-index: 3;
+            animation: ttSpin 18s linear infinite;
+
+            @media (max-width: 575.98px) {
+                width: 96px;
+                height: 96px;
+            }
+        }
+    }
+
+    .tt-checklist {
+        list-style: none;
+        padding: 0;
+        margin: 24px 0 32px;
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-family: var(--tg-font-body);
+            font-size: 15.5px;
+            font-weight: 600;
+            color: var(--tg-ink);
+            margin-bottom: 14px;
+
+            .tt-check-circle {
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+                background: var(--tg-theme-secondary);
+                border: 1.5px solid var(--tg-ink);
+                box-shadow: 3px 3px 0px 0px var(--tg-ink);
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                color: var(--tg-ink);
+            }
+        }
+    }
+}
+
+@keyframes ttSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+// ======================================================
+// 5. Tabbed Courses Showcase
+// ======================================================
+.tt-courses-area {
+    padding: 105px 0;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(252, 212, 0, 0.1) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(244, 160, 48, 0.1) 0%, transparent 45%),
+        var(--tg-light);
+
+    .tt-courses-nav {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 32px;
+        border-bottom: 3px solid #D9DADC;
+        padding-bottom: 0;
+        margin: 30px auto 45px;
+        max-width: 720px;
+
+        .tt-tab-btn {
+            background: transparent;
+            border: none;
+            padding: 10px 6px 16px;
+            font-family: var(--tg-font-body);
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--tg-gray-muted);
+            position: relative;
+            cursor: pointer;
+            transition: color 0.2s ease;
+
+            &::after {
+                content: "";
+                position: absolute;
+                left: 50%;
+                bottom: -4px;
+                transform: translateX(-50%) scaleX(0);
+                width: 64px;
+                height: 6px;
+                background: var(--tg-theme-primary);
+                border-radius: 30px;
+                transition: transform 0.25s ease;
+            }
+
+            &.active, &:hover {
+                color: var(--tg-ink);
+            }
+
+            &.active::after {
+                transform: translateX(-50%) scaleX(1);
+            }
+        }
+    }
+}
+
+.tt-course-card {
+    background: #FFFFFF;
+    border: 1.5px solid var(--tg-border-card);
+    border-radius: 12px;
+    transition: all 0.28s ease;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    &:hover {
+        border-color: var(--tg-ink);
+        box-shadow: 10px 10px 0px 0px var(--tg-theme-secondary);
+        transform: translate(-3px, -3px);
+    }
+
+    .tt-course-thumb {
+        padding: 16px 16px 0;
+
+        img {
+            width: 100%;
+            height: 185px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+    }
+
+    .tt-course-body {
+        padding: 14px 16px 14px;
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .tt-course-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 6px 8px;
+        min-height: 36px;
+        max-width: 100%;
+        margin-bottom: 10px;
+
+        .tt-tag {
+            font-family: var(--tg-font-body);
+            font-size: 10.5px;
+            font-weight: 600;
+            color: var(--tg-ink);
+            background: var(--tg-cream);
+            border: 1px solid #EBD88C;
+            border-radius: 50px;
+            padding: 3px 9px;
+            line-height: 1.15;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+
+            &:hover {
+                background: var(--tg-theme-primary);
+                border-color: var(--tg-ink);
+            }
+        }
+
+        .tt-price {
+            font-family: var(--tg-font-body);
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--tg-ink);
+            display: inline-flex;
+            flex-direction: column;
+            align-items: flex-end;
+            line-height: 1.15;
+            flex-shrink: 0;
+            max-width: 100%;
+
+            del {
+                font-size: 10.5px;
+                font-weight: 500;
+                color: var(--tg-gray-muted);
+                margin: 0;
+                line-height: 1.1;
+            }
+        }
+    }
+
+    h5.tt-course-title {
+        font-family: var(--tg-font-body);
+        font-size: 17.5px;
+        font-weight: 700;
+        line-height: 1.35;
+        min-height: 48px;
+        margin-bottom: 10px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+
+        a {
+            color: var(--tg-ink);
+            &:hover {
+                color: var(--tg-theme-primary-dark);
+            }
+        }
+    }
+
+    .tt-course-summary {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        min-height: 60px;
+    }
+
+    ul.tt-course-outline {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 14px;
+        font-size: 12.5px;
+        line-height: 1.48;
+        color: var(--tg-slate);
+        flex: 1;
+
+        li {
+            margin-bottom: 5px;
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+
+            &::before {
+                content: "✓";
+                color: var(--tg-theme-primary-dark);
+                font-weight: 800;
+                flex-shrink: 0;
+            }
+        }
+    }
+
+    .tt-course-author-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+
+        .tt-author {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--tg-body-color);
+
+            img {
+                width: 30px;
+                height: 30px;
+                border-radius: 50%;
+                object-fit: cover;
+                object-position: top;
+            }
+        }
+
+        .tt-rating {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--tg-ink);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+
+            .star-gold {
+                color: var(--tg-theme-primary);
+            }
+        }
+    }
+
+    .tt-course-footer {
+        border-top: 1px solid var(--tg-border-subtle);
+        padding: 11px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 6px;
+        font-size: 12px;
+        color: var(--tg-body-color);
+        background: #FAFAFB;
+        border-radius: 0 0 10px 10px;
+
+        .tt-card-cta {
+            font-weight: 700;
+            color: var(--tg-ink);
+            background: var(--tg-theme-secondary);
+            border: 1px solid var(--tg-ink);
+            border-radius: 30px;
+            padding: 3px 11px;
+            font-size: 12px;
+
+            &:hover {
+                background: var(--tg-theme-primary);
+            }
+        }
+    }
+}
+
+// ======================================================
+// 6. Free Workshop Section
+// ======================================================
+.tt-work-area {
+    padding: 110px 0 90px;
+    background: #FFFFFF;
+
+    .tt-work-visual {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        .tt-work-circle-img {
+            width: 440px;
+            max-width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid var(--tg-cream);
+            box-shadow: 0 22px 50px rgba(17, 19, 21, 0.14);
+        }
+
+        .tt-live-badge {
+            position: absolute;
+            top: 24px;
+            right: 28px;
+            background: var(--tg-theme-secondary);
+            color: var(--tg-ink);
+            border: 1.5px solid var(--tg-ink);
+            border-radius: 16px 16px 16px 0;
+            padding: 8px 16px;
+            font-family: var(--tg-font-body);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            box-shadow: 5px 5px 0 var(--tg-ink);
+            animation: ttFloatBob 3.2s ease-in-out infinite;
+        }
+
+        .tt-work-play {
+            position: absolute;
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            color: var(--tg-theme-primary-dark);
+            border: 2px solid var(--tg-ink);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            cursor: pointer;
+            transition: transform 0.25s ease;
+
+            &:hover {
+                background: var(--tg-theme-secondary);
+                transform: scale(1.1);
+            }
+        }
+    }
+
+    .tt-work-features {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+        margin: 26px 0 32px;
+
+        @media (max-width: 575.98px) {
+            grid-template-columns: 1fr;
+        }
+
+        .tt-wf-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+
+            .tt-wf-icon {
+                width: 58px;
+                height: 58px;
+                border-radius: 50%;
+                border: 1.5px solid var(--tg-ink);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                &.orange { background: var(--tg-theme-primary); color: var(--tg-ink); }
+                &.yellow { background: var(--tg-theme-secondary); color: var(--tg-ink); }
+            }
+
+            h5 {
+                font-family: var(--tg-font-heading);
+                font-weight: 700;
+                font-size: 26px;
+                margin-bottom: 4px;
+            }
+            p {
+                font-size: 14px;
+                margin: 0;
+                line-height: 1.5;
+            }
+        }
+    }
+}
+
+@keyframes ttFloatBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+// ======================================================
+// 7. Charcoal Counter Banner
+// ======================================================
+.tt-fact-area {
+    padding: 20px 0 100px;
+    background: #FFFFFF;
+
+    .tt-fact-banner {
+        position: relative;
+        background: var(--tg-charcoal);
+        border: 2px solid var(--tg-ink);
+        border-radius: 20px;
+        padding: 70px 60px;
+        overflow: hidden;
+        color: #FFFFFF;
+        box-shadow: 10px 10px 0 var(--tg-theme-primary);
+
+        @media (max-width: 991.98px) {
+            padding: 45px 28px;
+        }
+    }
+
+    .tt-fact-stats {
+        display: flex;
+        align-items: center;
+        gap: 36px;
+
+        @media (max-width: 575.98px) {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .tt-fact-item {
+            .tt-fact-num {
+                font-family: var(--tg-font-heading);
+                font-weight: 700;
+                font-size: 62px;
+                line-height: 0.95;
+                color: var(--tg-theme-secondary);
+            }
+            p {
+                color: #E2E3E6;
+                font-size: 15px;
+                margin: 6px 0 0;
+            }
+        }
+
+        .tt-fact-divider {
+            width: 2px;
+            height: 75px;
+            background: linear-gradient(180deg, var(--tg-theme-primary) 0%, rgba(255, 255, 255, 0) 100%);
+            @media (max-width: 575.98px) {
+                display: none;
+            }
+        }
+    }
+
+    .tt-fact-side-card {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(252, 212, 0, 0.35);
+        border-radius: 16px;
+        padding: 22px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+
+        .tt-fact-avatars img {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top;
+            border: 2px solid var(--tg-theme-secondary);
+            margin-left: -14px;
+            &:first-child { margin-left: 0; }
+        }
+    }
+}
+
+// ======================================================
+// 8. Instructors Carousel Section
+// ======================================================
+.tt-instructors-area {
+    padding: 100px 0 110px;
+    background:
+        radial-gradient(circle at 80% 15%, rgba(244, 160, 48, 0.1) 0%, transparent 45%),
+        radial-gradient(circle at 12% 80%, rgba(252, 212, 0, 0.12) 0%, transparent 42%),
+        var(--tg-light);
+
+    .tt-instructor-stage {
+        margin-top: 44px;
+    }
+
+    .tt-inst-visual {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        .tt-inst-pills-bg {
+            position: absolute;
+            width: 340px;
+            max-width: 90%;
+            height: 360px;
+            z-index: 1;
+        }
+
+        .tt-inst-portrait {
+            position: relative;
+            z-index: 2;
+            width: 320px;
+            max-width: 100%;
+            height: 375px;
+            object-fit: cover;
+            object-position: top center;
+            border-radius: 24px;
+            border: 4px solid #FFFFFF;
+            box-shadow: 0 20px 45px rgba(17, 19, 21, 0.14);
+        }
+    }
+
+    .tt-inst-rating-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #FFFFFF;
+        border: 1.5px solid var(--tg-ink);
+        border-radius: 30px;
+        padding: 4px 15px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--tg-ink);
+        margin-bottom: 14px;
+
+        .stars {
+            color: var(--tg-theme-primary);
+        }
+    }
+
+    .tt-inst-name {
+        font-family: var(--tg-font-heading);
+        font-weight: 700;
+        font-size: 46px;
+        margin-bottom: 4px;
+    }
+
+    .tt-inst-role {
+        font-family: var(--tg-font-body);
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--tg-theme-primary-dark);
+        margin-bottom: 16px;
+    }
+
+    .tt-inst-socials {
+        display: flex;
+        gap: 10px;
+        margin: 18px 0 26px;
+
+        a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            border: 1.5px solid var(--tg-ink);
+            color: var(--tg-ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+
+            &:hover {
+                background: var(--tg-theme-primary);
+                color: var(--tg-ink);
+            }
+        }
+    }
+
+    .tt-inst-switcher {
+        margin: 44px auto 0;
+        background: #FFFFFF;
+        border: 1.5px solid var(--tg-ink);
+        border-radius: 100px;
+        padding: 12px 20px;
+        display: inline-flex;
+        align-items: center;
+        gap: 16px;
+        max-width: 100%;
+        box-shadow: 6px 6px 0 var(--tg-theme-secondary);
+
+        @media (max-width: 575.98px) {
+            padding: 8px 12px;
+            gap: 8px;
+            margin-top: 28px;
+            box-shadow: 4px 4px 0 var(--tg-theme-secondary);
+        }
+
+        .tt-inst-arrow {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--tg-theme-secondary);
+            border: 1.5px solid var(--tg-ink);
+            box-shadow: 4px 4px 0px 0px var(--tg-ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--tg-ink);
+            font-weight: 700;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+
+            @media (max-width: 575.98px) {
+                width: 34px;
+                height: 34px;
+                font-size: 13px;
+                box-shadow: 2px 2px 0px 0px var(--tg-ink);
+            }
+
+            &:hover {
+                background: var(--tg-theme-primary);
+                box-shadow: none;
+            }
+        }
+
+        .tt-inst-thumb {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            padding: 2px;
+            border: 2.5px solid transparent;
+            cursor: pointer;
+            background: transparent;
+            flex-shrink: 0;
+            transition: all 0.25s ease;
+
+            @media (max-width: 575.98px) {
+                width: 42px;
+                height: 42px;
+            }
+
+            img {
+                width: 100%;
+                height: 100%;
+                border-radius: 50%;
+                object-fit: cover;
+                object-position: top;
+                filter: grayscale(100%);
+                transition: filter 0.25s ease;
+            }
+
+            &.active, &:hover {
+                border-color: var(--tg-theme-primary);
+                img {
+                    filter: grayscale(0%);
+                }
+            }
+        }
+    }
+}
+
+// ======================================================
+// 9. Warm Charcoal/Orange Newsletter Banner
+// ======================================================
+.tt-newsletter-area {
+    background: var(--tg-charcoal);
+    border-top: 3px solid var(--tg-theme-primary);
+    border-bottom: 3px solid var(--tg-theme-secondary);
+    padding: 55px 0;
+    position: relative;
+    overflow: hidden;
+
+    .tt-nl-visual {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        img {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top;
+            border: 5px solid var(--tg-theme-secondary);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+        }
+    }
+
+    h2 {
+        font-family: var(--tg-font-heading);
+        font-weight: 700;
+        color: #FFFFFF;
+        font-size: 48px;
+        line-height: 1.14;
+        margin-bottom: 24px;
+    }
+
+    .tt-nl-form {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+
+        input[type="email"] {
+            flex: 1;
+            min-width: 240px;
+            height: 58px;
+            background: #2C3036;
+            border: 1.5px solid var(--tg-slate);
+            border-radius: 50px;
+            padding: 0 24px;
+            color: #FFFFFF;
+            font-size: 15px;
+            outline: none;
+
+            &:focus {
+                border-color: var(--tg-theme-secondary);
+            }
+
+            &::placeholder {
+                color: #B4B6BC;
+            }
+        }
+    }
+}
+
+// ======================================================
+// 10. Upcoming Cohorts & Events
+// ======================================================
+.tt-events-area {
+    padding: 110px 0 90px;
+    background: #FFFFFF;
+    position: relative;
+
+    .tt-events-backdrop {
+        position: relative;
+        &::before {
+            content: "";
+            position: absolute;
+            right: -30px;
+            top: -35px;
+            bottom: -35px;
+            left: 15%;
+            background: var(--tg-cream);
+            border-radius: 80px;
+            z-index: 0;
+            @media (max-width: 991.98px) {
+                display: none;
+            }
+        }
+    }
+
+    .tt-event-card {
+        position: relative;
+        z-index: 1;
+        background: #FFFFFF;
+        border: 1.5px solid var(--tg-border-card);
+        border-radius: 10px;
+        padding: 20px;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        transition: all 0.28s ease;
+
+        &:hover {
+            border-color: var(--tg-ink);
+            box-shadow: 10px 10px 0px 0px var(--tg-theme-primary);
+            transform: translate(-3px, -3px);
+        }
+
+        .tt-event-thumb {
+            position: relative;
+            margin-bottom: 24px;
+
+            img {
+                width: 100%;
+                height: 195px;
+                object-fit: cover;
+                border-radius: 6px;
+            }
+
+            .tt-date-pill {
+                position: absolute;
+                left: 14px;
+                bottom: -16px;
+                background: var(--tg-theme-secondary);
+                color: var(--tg-ink);
+                border: 1.5px solid var(--tg-ink);
+                border-radius: 30px;
+                padding: 4px 14px;
+                font-family: var(--tg-font-body);
+                font-size: 12.5px;
+                font-weight: 700;
+                box-shadow: 4px 4px 0px 0px var(--tg-ink);
+            }
+        }
+
+        h4 {
+            font-family: var(--tg-font-body);
+            font-size: 17px;
+            font-weight: 700;
+            line-height: 1.38;
+            min-height: 48px;
+            margin-bottom: 12px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            a {
+                color: var(--tg-ink);
+                &:hover { color: var(--tg-theme-primary-dark); }
+            }
+        }
+
+        .tt-event-loc {
+            font-size: 14px;
+            color: var(--tg-body-color);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: auto;
+        }
+    }
+}
+
+// ======================================================
+// 11. Odoo Mastery Guides
+// ======================================================
+.tt-blog-area {
+    padding: 40px 0 95px;
+    background: #FFFFFF;
+
+    .tt-blog-card {
+        background: #FFFFFF;
+        border: 1.5px solid var(--tg-border-card);
+        border-radius: 10px;
+        padding: 18px 20px 26px;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        transition: all 0.28s ease;
+
+        &:hover {
+            border-color: var(--tg-ink);
+            box-shadow: 10px 10px 0px 0px var(--tg-theme-secondary);
+            transform: translate(-3px, -3px);
+        }
+
+        .tt-blog-thumb {
+            position: relative;
+            margin-bottom: 18px;
+
+            img {
+                width: 100%;
+                height: 180px;
+                object-fit: cover;
+                border-radius: 8px;
+            }
+
+            .tt-post-tag {
+                position: absolute;
+                top: 12px;
+                left: 12px;
+                background: var(--tg-theme-primary);
+                color: var(--tg-ink);
+                border: 1.5px solid var(--tg-ink);
+                border-radius: 30px;
+                padding: 4px 14px;
+                font-family: var(--tg-font-body);
+                font-size: 12px;
+                font-weight: 700;
+                z-index: 3;
+
+                &:hover {
+                    background: var(--tg-theme-secondary);
+                }
+            }
+        }
+
+        .tt-blog-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--tg-body-color);
+            margin-bottom: 10px;
+        }
+
+        h4 {
+            font-family: var(--tg-font-body);
+            font-size: 17px;
+            font-weight: 700;
+            line-height: 1.38;
+            min-height: 70px;
+            margin: 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+
+            a {
+                color: var(--tg-ink);
+                &:hover { color: var(--tg-theme-primary-dark); }
+            }
+        }
+    }
+}
+
+// ======================================================
+// 12. Dual Role CTA Section (homepage-only footer overlap)
+// ======================================================
+.tt-dual-cta-area {
+    background: var(--tg-light);
+    padding: 72px 0 0;
+    margin-bottom: -72px;
+    position: relative;
+    z-index: 6;
+
+    @media (max-width: 991.98px) {
+        margin-bottom: 0;
+        padding: 52px 0 36px;
+    }
+
+    .tt-dual-card {
+        background: #FFFFFF;
+        border: 1.5px solid var(--tg-ink);
+        border-radius: 16px;
+        padding: 32px 30px 0;
+        width: 100%;
+        height: 100%;
+        min-height: 285px;
+        display: flex;
+        align-items: stretch;
+        gap: 20px;
+        overflow: hidden;
+        position: relative;
+        box-shadow: 0 18px 40px rgba(17, 19, 21, 0.1);
+        transition: all 0.25s ease;
+
+        @media (max-width: 767.98px) {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 28px 20px 26px;
+            min-height: auto;
+        }
+
+        .tt-dual-img-wrap {
+            position: relative;
+            flex-shrink: 0;
+            width: 175px;
+            display: flex;
+            justify-content: center;
+            align-self: flex-end;
+
+            @media (max-width: 767.98px) {
+                align-self: center;
+                width: 150px;
+                margin-bottom: 10px;
+            }
+
+            &::before {
+                content: "";
+                position: absolute;
+                bottom: -30px;
+                width: 170px;
+                height: 170px;
+                border-radius: 50%;
+                background: var(--tg-theme-secondary);
+                transition: background 0.25s ease;
+                z-index: 0;
+
+                @media (max-width: 767.98px) {
+                    width: 145px;
+                    height: 145px;
+                    bottom: -8px;
+                }
+            }
+
+            img {
+                position: relative;
+                z-index: 1;
+                width: 148px;
+                height: 205px;
+                object-fit: cover;
+                object-position: top;
+                border-radius: 14px 14px 0 0;
+
+                @media (max-width: 767.98px) {
+                    width: 132px;
+                    height: 172px;
+                    border-radius: 14px;
+                }
+            }
+        }
+
+        &:hover .tt-dual-img-wrap::before {
+            background: var(--tg-theme-primary);
+        }
+
+        .tt-dual-body {
+            padding: 4px 0 30px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+
+            @media (max-width: 767.98px) {
+                padding: 0;
+                align-items: center;
+            }
+
+            h3 {
+                font-family: var(--tg-font-heading);
+                font-weight: 700;
+                font-size: 33px;
+                line-height: 1.12;
+                min-height: 38px;
+                margin-bottom: 10px;
+
+                @media (max-width: 767.98px) {
+                    min-height: 0;
+                    font-size: 32px;
+                }
+            }
+            p {
+                font-size: 14.5px;
+                color: var(--tg-body-color);
+                margin-bottom: 18px;
+                flex: 1;
+            }
+            .tg-btn {
+                align-self: flex-start;
+                margin-top: auto;
+
+                @media (max-width: 767.98px) {
+                    align-self: center;
+                }
+            }
+        }
+    }
+}
+
+// ======================================================
+// 13. Techthings Charcoal Footer (clean spacing on all pages)
+// ======================================================
+footer#bottom.o_footer {
+    background: transparent !important;
+    border: none !important;
+}
+
+.oe_website_login_container,
+main > .o_portal_wrap {
+    padding-bottom: 40px;
+}
+
+.tt-footer-area {
+    background: var(--tg-charcoal);
+    color: #C7C9CE;
+    padding: 56px 0 0;
+    margin-top: 0;
+    position: relative;
+    z-index: 2;
+
+    @media (max-width: 991.98px) {
+        margin-top: 0;
+        padding-top: 48px;
+    }
+
+    .tt-footer-logo img {
+        height: 58px;
+        width: auto;
+        margin-bottom: 18px;
+    }
+
+    .tt-footer-text {
+        font-size: 15px;
+        line-height: 1.7;
+        color: #C7C9CE;
+        margin-bottom: 18px;
+    }
+
+    .tt-footer-contact {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+
+        li {
+            font-size: 14.5px;
+            color: #ECECEF;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+
+            a {
+                color: #ECECEF;
+                &:hover { color: var(--tg-theme-secondary); }
+            }
+        }
+    }
+
+    h4.tt-footer-title {
+        color: #FFFFFF;
+        font-family: var(--tg-font-heading);
+        font-weight: 700;
+        font-size: 29px;
+        margin-bottom: 22px;
+        padding-bottom: 12px;
+        position: relative;
+
+        &::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 34px;
+            height: 4px;
+            background: var(--tg-theme-primary);
+            border-radius: 4px;
+        }
+    }
+
+    ul.tt-footer-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+
+        li {
+            margin-bottom: 10px;
+            a {
+                color: #C7C9CE;
+                font-size: 15px;
+                &:hover {
+                    color: var(--tg-theme-secondary);
+                    padding-left: 4px;
+                }
+            }
+        }
+    }
+
+    .tt-footer-socials {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 14px 0 18px;
+
+        a {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            color: #FFFFFF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+
+            &:hover {
+                background: var(--tg-theme-secondary);
+                color: var(--tg-ink);
+            }
+        }
+    }
+
+    .tt-partner-foot-card {
+        background: var(--tg-ink);
+        border: 1px solid #383B42;
+        border-radius: 12px;
+        padding: 14px 16px;
+        color: #FFFFFF;
+
+        .small-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--tg-theme-secondary);
+            font-weight: 700;
+        }
+        .main-label {
+            font-family: var(--tg-font-heading);
+            font-weight: 700;
+            font-size: 25px;
+            margin: 2px 0;
+        }
+    }
+
+    .tt-footer-bottom {
+        border-top: 1px solid #2E3238;
+        margin-top: 55px;
+        padding: 26px 0;
+        font-size: 14px;
+        color: #9FA2A8;
+
+        a {
+            color: #C7C9CE;
+            &:hover { color: var(--tg-theme-secondary); }
+        }
+    }
+}
+
+// Overlap Dual-CTA only on pages where .tt-dual-cta-area is rendered (Homepage)
+body:has(.tt-dual-cta-area) .tt-footer-area {
+    margin-top: 0;
+    padding-top: 215px;
+
+    @media (max-width: 991.98px) {
+        margin-top: 40px;
+        padding-top: 75px;
+    }
+}
+
+// /web/login & portal auth spacing + Techthings Brand Card
+.oe_website_login_container {
+    margin-top: 72px !important;
+    margin-bottom: 96px !important;
+}
+
+form.oe_login_form,
+form.oe_reset_password_form,
+form.oe_signup_form {
+    background: #FFFFFF;
+    border: 1.5px solid var(--tg-ink);
+    border-radius: 16px;
+    padding: 34px 32px !important;
+    box-shadow: 8px 8px 0 var(--tg-theme-secondary);
+    max-width: 430px !important;
+    margin-bottom: 32px !important;
+
+    .btn-primary {
+        background: var(--tg-theme-primary) !important;
+        border: 1.5px solid var(--tg-ink) !important;
+        color: var(--tg-ink) !important;
+        font-family: var(--tg-font-body) !important;
+        font-weight: 700 !important;
+        border-radius: 50px !important;
+        padding: 11px 24px !important;
+        box-shadow: 3px 4px 0 var(--tg-ink) !important;
+
+        &:hover, &:focus {
+            background: var(--tg-theme-secondary) !important;
+            color: var(--tg-ink) !important;
+            box-shadow: none !important;
+            transform: translate(2px, 2px);
+        }
+    }
+
+    a {
+        color: var(--tg-theme-primary-dark) !important;
+        font-weight: 600;
+    }
+
+    .form-control:focus {
+        border-color: var(--tg-theme-primary) !important;
+        box-shadow: 0 0 0 3px rgba(244, 160, 48, 0.2) !important;
+    }
+}
+
+.tt-scroll-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--tg-theme-primary);
+    color: var(--tg-ink);
+    border: 2px solid var(--tg-ink);
+    box-shadow: 0 8px 20px rgba(17, 19, 21, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1030;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.25s ease;
+
+    &.show {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    &:hover {
+        background: var(--tg-theme-secondary);
+    }
+}
+
+// ======================================================
+// Inner Pages (/courses, /about, /register)
+// ======================================================
+.tt-inner-hero {
+    background:
+        radial-gradient(circle at 18% 30%, rgba(244, 160, 48, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 40%, rgba(252, 212, 0, 0.16) 0%, transparent 40%),
+        #FFFFFF;
+    padding: 68px 0 60px;
+    border-bottom: 1.5px solid var(--tg-border-subtle);
+
+    h1 {
+        font-family: var(--tg-font-heading);
+        font-weight: 700;
+        font-size: 58px;
+        margin-bottom: 12px;
+    }
+}
+
+.tt-custom-select {
+    position: relative;
+    width: 100%;
+
+    .tt-cs-btn {
+        width: 100%;
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        background: #FFFFFF;
+        border: 1.5px solid #D0D2D6;
+        border-radius: 10px;
+        padding: 11px 15px;
+        font-family: var(--tg-font-body);
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--tg-ink);
+        text-align: left;
+        cursor: pointer;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+        &:focus,
+        &:focus-visible {
+            border-color: var(--tg-theme-primary);
+            box-shadow: 0 0 0 3px rgba(244, 160, 48, 0.2);
+            outline: none;
+        }
+    }
+
+    &.is-pill .tt-cs-btn {
+        border-radius: 50px;
+        min-height: 44px;
+        padding: 9px 20px;
+    }
+
+    .tt-cs-label {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        flex: 1;
+    }
+
+    .tt-cs-caret {
+        flex-shrink: 0;
+        transition: transform 0.2s ease;
+    }
+
+    &.open .tt-cs-btn {
+        border-color: var(--tg-theme-primary);
+        box-shadow: 0 0 0 3px rgba(244, 160, 48, 0.2);
+    }
+
+    &.open .tt-cs-caret {
+        transform: rotate(180deg);
+    }
+
+    .tt-cs-menu {
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 0;
+        right: 0;
+        max-height: 260px;
+        overflow-y: auto;
+        background: #FFFFFF;
+        border: 1.5px solid var(--tg-ink);
+        border-radius: 12px;
+        box-shadow: 6px 6px 0 var(--tg-theme-secondary);
+        list-style: none !important;
+        margin: 0;
+        padding: 6px;
+        z-index: 1055;
+        display: none;
+
+        li {
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-family: var(--tg-font-body);
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--tg-ink);
+            cursor: pointer;
+            transition: background 0.15s ease;
+
+            &:hover {
+                background: var(--tg-cream);
+            }
+
+            &.active {
+                background: var(--tg-theme-primary);
+                color: var(--tg-ink);
+                font-weight: 700;
+            }
+        }
+    }
+
+    &.open .tt-cs-menu {
+        display: block;
+    }
+}
+
+.tt-form-card {
+    background: #FFFFFF;
+    border: 1.5px solid var(--tg-ink);
+    border-radius: 16px;
+    padding: 36px;
+    box-shadow: 10px 10px 0px 0px var(--tg-theme-secondary);
+
+    h3 {
+        font-family: var(--tg-font-heading);
+        font-weight: 700;
+        font-size: 38px;
+    }
+
+    label {
+        font-family: var(--tg-font-body);
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--tg-ink);
+        margin-bottom: 6px;
+    }
+
+    .form-control, .form-select {
+        border: 1.5px solid #D0D2D6;
+        border-radius: 10px;
+        padding: 12px 15px;
+        font-size: 15px;
+
+        &:focus {
+            border-color: var(--tg-theme-primary);
+            box-shadow: 0 0 0 3px rgba(244, 160, 48, 0.2);
+        }
+    }
+}
+
+.tt-pay-option-card {
+    border: 1.5px solid #D0D2D6;
+    border-radius: 12px;
+    padding: 12px 14px;
+    background: #FAFAFB;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    svg, span {
+        pointer-events: none;
+    }
+
+    input[type="radio"] {
+        accent-color: var(--tg-theme-primary-dark);
+        cursor: pointer;
+    }
+
+    &.is-selected {
+        border-color: var(--tg-ink);
+        background: var(--tg-cream);
+        box-shadow: 4px 4px 0 var(--tg-theme-secondary);
+    }
+}
+
+.tt-step-card {
+    background: #FFFFFF;
+    border: 1.5px solid var(--tg-ink);
+    border-radius: 16px;
+    padding: 28px 24px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 6px 6px 0 var(--tg-theme-secondary);
+
+    .tt-step-num {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--tg-theme-primary);
+        border: 1.5px solid var(--tg-ink);
+        color: var(--tg-ink);
+        font-family: var(--tg-font-body);
+        font-size: 18px;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 14px;
+    }
+
+    h4 {
+        font-family: var(--tg-font-heading);
+        font-weight: 700;
+        font-size: 30px;
+        min-height: 36px;
+        margin-bottom: 8px;
+    }
+}
+
+.tt-brochure-card {
+    border-radius: 14px;
+    border: 1.5px solid var(--tg-ink);
+    overflow: hidden;
+    background: #FFFFFF;
+    box-shadow: 6px 6px 0 var(--tg-theme-secondary);
+
+    img {
+        width: 100%;
+        height: 100%;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+        display: block;
+    }
+}
+
+.tt-contact-card {
+    background: #FFFFFF;
+    border: 1.5px solid var(--tg-ink);
+    border-radius: 16px;
+    padding: 28px 26px;
+    width: 100%;
+    height: 100%;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 6px 6px 0 var(--tg-theme-secondary);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+
+    &:hover {
+        transform: translate(2px, 2px);
+        box-shadow: 2px 2px 0 var(--tg-theme-primary);
+    }
+
+    .tt-contact-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        border: 1.5px solid var(--tg-ink);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 16px;
+        flex-shrink: 0;
+
+        &.theme-yellow { background: var(--tg-theme-secondary); color: var(--tg-ink); }
+        &.theme-orange { background: var(--tg-theme-primary); color: var(--tg-ink); }
+        &.theme-charcoal { background: var(--tg-charcoal); color: var(--tg-theme-secondary); }
+    }
+
+    h4 {
+        font-family: var(--tg-font-heading);
+        font-weight: 700;
+        font-size: 30px;
+        min-height: 36px;
+        margin-bottom: 8px;
+        color: var(--tg-ink);
+    }
+
+    p {
+        font-size: 14.5px;
+        line-height: 1.55;
+        color: var(--tg-slate);
+
+        a {
+            color: var(--tg-ink);
+            font-weight: 600;
+
+            &:hover {
+                color: var(--tg-theme-primary-dark);
+            }
+        }
+    }
+
+    .tt-contact-meta {
+        margin-top: auto;
+        padding-top: 10px;
+        border-top: 1px dashed #DFDFE3;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--tg-theme-primary-dark);
+    }
+}
+
+.tt-faq-accordion {
+    .accordion-item {
+        border: 1.5px solid #D0D2D6;
+        border-radius: 12px !important;
+        overflow: hidden;
+        margin-bottom: 10px;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    .accordion-button {
+        font-family: var(--tg-font-body);
+        font-size: 14.5px;
+        font-weight: 700;
+        color: var(--tg-ink);
+        background: #FFFFFF;
+        padding: 13px 16px;
+        box-shadow: none !important;
+
+        &:not(.collapsed) {
+            background: var(--tg-cream);
+            color: var(--tg-ink);
+            border-bottom: 1px solid #EBD88C;
+        }
+
+        &:focus {
+            box-shadow: 0 0 0 3px rgba(244, 160, 48, 0.2) !important;
+        }
+
+        &::after {
+            filter: contrast(2);
+        }
+    }
+
+    .accordion-body {
+        background: #FFFFFF;
+        color: var(--tg-body-color);
+        line-height: 1.55;
+    }
+}
+
+// ======================================================
+// Odoo eLearning (website_slides) Strict Techthings Palette
+// ======================================================
+body.o_wslides_body {
+    font-family: var(--tg-font-body);
+    background-color: #FFFFFF;
+    --bs-link-color: #E08616;
+    --bs-link-color-rgb: 224, 134, 22;
+    --bs-link-hover-color: #111315;
+    --bs-link-hover-color-rgb: 17, 19, 21;
+
+    a:not(.btn):not(.tg-btn):not(.tg-btn-yellow):not(.tg-btn-dark) {
+        color: #111315;
+        &:hover {
+            color: var(--tg-theme-primary-dark);
+        }
+    }
+
+    .o_wslides_course_header,
+    .o_wslides_home_main .o_wslides_gradient {
+        background: linear-gradient(135deg, var(--tg-charcoal) 0%, #2C3036 100%) !important;
+        color: #FFFFFF !important;
+        border-bottom: 3px solid var(--tg-theme-primary);
+
+        h1, h2 {
+            font-family: var(--tg-font-heading);
+            font-weight: 700;
+            font-size: 52px;
+            color: #FFFFFF !important;
+        }
+        a:not(.btn) {
+            color: var(--tg-theme-secondary) !important;
+        }
+
+        .nav-link:not(.active) {
+            color: #ECECEF !important;
+
+            &:hover {
+                color: var(--tg-theme-secondary) !important;
+            }
+        }
+    }
+
+    .o_wslides_course_nav {
+        background: rgba(17, 19, 21, 0.35) !important;
+        .breadcrumb-item, .breadcrumb-item a {
+            color: #ECECEF !important;
+        }
+    }
+
+    .o_wslides_course_sidebar {
+        border: 1.5px solid var(--tg-ink);
+        border-radius: 14px;
+        box-shadow: 8px 8px 0 var(--tg-theme-secondary);
+    }
+
+    .o_wslides_js_course_join .btn-primary,
+    .o_wslides_course_main .btn-primary,
+    .o_wslides_lesson_main .btn-primary {
+        background: var(--tg-theme-primary) !important;
+        border-color: var(--tg-ink) !important;
+        color: var(--tg-ink) !important;
+        font-weight: 700;
+        border-radius: 50px;
+        box-shadow: 3px 4px 0 var(--tg-ink);
+
+        &:hover {
+            background: var(--tg-theme-secondary) !important;
+            box-shadow: none;
+        }
+    }
+
+    .o_wslides_slides_list_slide:hover {
+        background-color: var(--tg-cream) !important;
+    }
+
+    .nav-tabs .nav-link.active,
+    .o_wslides_nav_tabs .nav-link.active {
+        color: var(--tg-ink) !important;
+        border-bottom: 3px solid var(--tg-theme-primary) !important;
+        font-weight: 700;
+    }
+
+    .o_wslides_nav_tabs .nav-link:not(.active) {
+        color: #ECECEF !important;
+
+        &:hover {
+            color: var(--tg-theme-secondary) !important;
+            border-color: transparent !important;
+        }
+    }
+
+    // Override ALL default Bootstrap / Odoo channel tags & status badges (zero blue/green/cyan/purple)
+    .o_wslides_channel_tag,
+    .o_badge_clickable {
+        background-color: var(--tg-theme-secondary) !important;
+        color: var(--tg-ink) !important;
+        border: 1px solid var(--tg-ink) !important;
+        font-weight: 700;
+    }
+
+    .badge.text-bg-primary,
+    .bg-primary {
+        background-color: var(--tg-theme-primary) !important;
+        color: var(--tg-ink) !important;
+    }
+
+    .badge.text-bg-success,
+    .bg-success {
+        background-color: var(--tg-theme-secondary) !important;
+        color: var(--tg-ink) !important;
+        border: 1px solid var(--tg-ink) !important;
+    }
+
+    .badge.text-bg-info,
+    .bg-info {
+        background-color: var(--tg-warm) !important;
+        color: var(--tg-ink) !important;
+        border: 1px solid var(--tg-theme-primary) !important;
+    }
+
+    .badge.text-bg-warning,
+    .bg-warning {
+        background-color: var(--tg-theme-primary) !important;
+        color: var(--tg-ink) !important;
+    }
+
+    .text-primary,
+    .text-info,
+    .text-success {
+        color: var(--tg-theme-primary-dark) !important;
+    }
+
+    .progress-bar {
+        background-color: var(--tg-theme-primary) !important;
+    }
+
+    .o_wslides_lesson_header {
+        background-color: var(--tg-charcoal) !important;
+        color: #FFFFFF !important;
+        border-bottom: 2px solid var(--tg-theme-primary);
+
+        a {
+            color: var(--tg-theme-secondary) !important;
+        }
+    }
+
+    .o_wslides_fs_sidebar,
+    .o_wslides_fs_sidebar_header {
+        background-color: var(--tg-charcoal) !important;
+        border-color: var(--tg-slate) !important;
+
+        a.o_wslides_fs_slide_name,
+        .o_wslides_fs_slide_link.active {
+            color: var(--tg-theme-secondary) !important;
+        }
+    }
+}
+
+.tt-slides-enroll-box {
+    background: var(--tg-cream);
+    border: 1.5px solid var(--tg-ink);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 16px;
+
+    .tt-slides-tuition-title {
+        font-family: var(--tg-font-heading);
+        font-weight: 700;
+        font-size: 28px;
+        color: var(--tg-ink);
+        margin-bottom: 4px;
+    }
+
+    .tt-slides-enroll-cta {
+        font-size: 14.5px;
+        line-height: 1.2;
+        padding: 12px 14px;
+        gap: 7px;
+        white-space: normal;
+        text-align: center;
+        max-width: 100%;
+    }
+}
+
+body:has(.tt-dual-cta-area) .tt-footer-area {
+    padding-top: 118px;
+
+    @media (max-width: 991.98px) {
+        padding-top: 48px;
+    }
+}
+
+// ======================================================
+// Responsive Pass (Tablet & Mobile <= 991px / <= 767px / <= 575px)
+// ======================================================
+@media (max-width: 991.98px) {
+    .tt-dual-cta-area {
+        padding-top: 52px;
+        padding-bottom: 36px;
+        margin-bottom: 0;
+    }
+
+    body:has(.tt-dual-cta-area) .tt-footer-area {
+        margin-top: 0;
+        padding-top: 48px;
+    }
+
+    .tt-events-area,
+    .tt-instructors-area,
+    .tt-courses-area,
+    .tt-work-area {
+        padding: 70px 0;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .tt-features-area {
+        padding: 54px 0 42px;
+
+        .tt-feature-card {
+            min-height: auto;
+            padding: 26px 22px;
+            box-shadow: 5px 5px 0px 0px var(--tg-theme-secondary);
+
+            .tt-feat-head {
+                min-height: 0;
+                margin-bottom: 12px;
+            }
+            .tt-feat-icon {
+                width: 54px;
+                height: 54px;
+            }
+            h4 {
+                font-size: 27px;
+            }
+        }
+    }
+
+    .tt-about-area {
+        padding: 24px 0 56px;
+    }
+
+    .tt-courses-area,
+    .tt-work-area,
+    .tt-instructors-area {
+        padding: 56px 0;
+    }
+
+    .tt-fact-area {
+        padding: 12px 0 56px;
+    }
+
+    .tt-events-area {
+        padding: 56px 0 42px;
+    }
+
+    .tt-blog-area {
+        padding: 24px 0 56px;
+    }
+
+    .tt-newsletter-area {
+        padding: 44px 0;
+        text-align: center;
+
+        .tt-nl-visual img {
+            width: 165px;
+            height: 165px;
+        }
+
+        h2 {
+            font-size: 36px;
+        }
+
+        .tt-nl-form {
+            justify-content: center;
+
+            input[type="email"] {
+                min-width: 0;
+                width: 100%;
+                height: 50px;
+            }
+
+            .tg-btn-yellow {
+                width: 100%;
+                height: 50px !important;
+            }
+        }
+    }
+
+    .tt-inner-hero {
+        padding: 42px 0 36px;
+
+        h1 {
+            font-size: 42px;
+        }
+    }
+
+    .tt-footer-area {
+        margin-top: 0;
+        padding-top: 46px;
+
+        .tt-footer-bottom {
+            margin-top: 32px;
+            padding: 18px 0;
+        }
+    }
+
+    body.o_wslides_body {
+        .o_wslides_course_header h1,
+        .o_wslides_home_main .o_wslides_gradient h1 {
+            font-size: 36px;
+        }
+    }
+}
+
+@media (max-width: 575.98px) {
+    .tg-btn,
+    .tg-btn-dark,
+    .tg-btn-yellow {
+        padding: 12px 20px;
+        font-size: 14.5px;
+        white-space: normal;
+        text-align: center;
+        box-shadow: 3px 4px 0px 0px var(--tg-ink);
+    }
+
+    .tg-btn-dark {
+        box-shadow: 3px 4px 0px 0px var(--tg-theme-primary);
+    }
+
+    .tt-banner-area {
+        .tt-hero-partner-pill {
+            font-size: 12.5px;
+            padding: 4px 12px;
+            gap: 8px;
+            .badge-odoo {
+                font-size: 11px;
+                padding: 2px 9px;
+            }
+        }
+
+        .tt-hero-actions {
+            gap: 14px;
+        }
+
+        .tt-play-trigger {
+            font-size: 13.5px;
+            gap: 10px;
+            .tt-play-circle {
+                width: 44px;
+                height: 44px;
+            }
+        }
+
+        .tt-hero-handnote {
+            font-size: 19px;
+            padding-left: 2px;
+            margin-top: 12px;
+        }
+    }
+
+    .tt-about-area .tt-about-img-wrap {
+        padding: 12px;
+
+        .tt-about-blob {
+            width: 280px;
+            height: 280px;
+        }
+
+        .tt-about-photo {
+            width: 280px;
+            height: 310px;
+        }
+
+        .tt-rotating-seal {
+            width: 86px;
+            height: 86px;
+            top: 0;
+            left: 4px;
+        }
+    }
+
+    .tt-courses-area .tt-courses-nav {
+        gap: 10px 16px;
+        margin: 18px auto 28px;
+
+        .tt-tab-btn {
+            font-size: 14px;
+            padding: 8px 4px 12px;
+        }
+    }
+
+    .tt-work-area .tt-work-visual {
+        .tt-work-circle-img {
+            width: 280px;
+            border-width: 5px;
+        }
+
+        .tt-live-badge {
+            top: 8px;
+            right: 8px;
+            padding: 5px 12px;
+            font-size: 11px;
+        }
+
+        .tt-work-play {
+            width: 54px;
+            height: 54px;
+        }
+    }
+
+    .tt-fact-area .tt-fact-banner {
+        padding: 32px 20px;
+        box-shadow: 6px 6px 0 var(--tg-theme-primary);
+
+        .tt-fact-item .tt-fact-num {
+            font-size: 48px;
+        }
+
+        .tt-fact-side-card {
+            padding: 14px;
+            gap: 12px;
+
+            .tt-fact-avatars img {
+                width: 44px;
+                height: 44px;
+            }
+        }
+    }
+
+    .tt-instructors-area {
+        .tt-inst-visual {
+            .tt-inst-portrait {
+                width: 280px;
+                height: 320px;
+            }
+            .tt-inst-pills-bg {
+                width: 280px;
+                height: 290px;
+            }
+        }
+
+        .tt-inst-name {
+            font-size: 36px;
+        }
+    }
+
+    .tt-form-card {
+        padding: 22px 18px;
+        box-shadow: 6px 6px 0 var(--tg-theme-secondary);
+
+        h3 {
+            font-size: 32px;
+        }
+    }
+
+    .tt-contact-card {
+        min-height: auto;
+        padding: 22px 18px;
+    }
+
+    .tt-custom-select .tt-cs-menu {
+        max-width: calc(100vw - 30px);
+    }
+
+    .oe_website_login_container {
+        margin-top: 36px !important;
+        margin-bottom: 52px !important;
+    }
+
+    form.oe_login_form,
+    form.oe_reset_password_form,
+    form.oe_signup_form {
+        padding: 24px 18px !important;
+    }
+
+    .tt-scroll-top {
+        right: 14px;
+        bottom: 14px;
+        width: 40px;
+        height: 40px;
+    }
+}
+
+// ======================================================
+// Bidirectional Scroll Appear / Disappear Animations
+// ======================================================
+.tt-scroll-anim {
+    will-change: opacity, translate, scale;
+    transition:
+        opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1) var(--tt-delay, 0ms),
+        translate 0.52s cubic-bezier(0.22, 1, 0.36, 1) var(--tt-delay, 0ms),
+        scale 0.52s cubic-bezier(0.22, 1, 0.36, 1) var(--tt-delay, 0ms);
+
+    &.tt-exit-down {
+        opacity: 0;
+        translate: 0 30px;
+        scale: 0.97;
+    }
+
+    &.tt-exit-up {
+        opacity: 0;
+        translate: 0 -22px;
+        scale: 0.97;
+    }
+
+    &.tt-in-view {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tt-scroll-anim,
+    .tt-scroll-anim.tt-exit-down,
+    .tt-scroll-anim.tt-exit-up {
+        opacity: 1 !important;
+        translate: 0 0 !important;
+        scale: 1 !important;
+        transition: none !important;
+    }
+}
+
+// Always keep sections visible & dropzones clean in Odoo Website Editor
+body.editor_enable {
+    .tt-scroll-anim,
+    .tt-scroll-anim.tt-exit-down,
+    .tt-scroll-anim.tt-exit-up {
+        opacity: 1 !important;
+        translate: 0 0 !important;
+        scale: 1 !important;
+        transition: none !important;
+    }
+
+    .oe_structure.oe_empty {
+        min-height: 56px;
+    }
+}

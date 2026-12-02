@@ -1,0 +1,885 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="homepage_techthings_academy" inherit_id="website.homepage" name="Techthings Odoo Academy Homepage" priority="50">
+        <xpath expr="//div[@id='wrap']" position="replace">
+            <div id="wrap" class="tt-academy-wrap">
+                <t t-set="academy_courses" t-value="website._get_academy_courses()"/>
+
+                <!-- ================================================== -->
+                <!-- 1. HERO SECTION                                    -->
+                <!-- ================================================== -->
+                <section class="tt-banner-area">
+                    <svg class="tt-banner-plane-svg" viewBox="0 0 260 180" fill="none" aria-hidden="true">
+                        <path d="M12 150 C60 110, 120 140, 170 70 C190 42, 220 35, 240 28" stroke="#F4A030" stroke-width="2.4" stroke-dasharray="6 6"/>
+                        <path d="M244 26 L216 32 L228 48 Z" fill="#FCD400" stroke="#111315" stroke-width="1.6"/>
+                    </svg>
+
+                    <div class="container" style="max-width: 1320px;">
+                        <div class="row align-items-end">
+                            <!-- Left Column -->
+                            <div class="col-xl-5 col-lg-6">
+                                <div class="tt-hero-copy oe_structure" id="oe_structure_techthings_home_hero_copy">
+                                    <div class="tt-hero-partner-pill">
+                                        <span class="badge-odoo">Odoo Partner</span>
+                                        <span>Simplicity for Productivity</span>
+                                    </div>
+                                    <h1 class="tt-hero-title">
+                                        Master <span class="tt-brush-yellow">Odoo.</span><br/>
+                                        <span class="tt-underline-orange">Build Skills</span> &amp; Transform Businesses.
+                                    </h1>
+                                    <p class="tt-hero-desc">
+                                        Hands-on online &amp; hybrid Odoo training for aspiring Functional Consultants,
+                                        Business Users, and Python Developers — built around real-world ERP scenarios.
+                                    </p>
+                                    <div class="tt-hero-actions">
+                                        <a href="/courses" class="tg-btn">
+                                            Explore Courses
+                                            <svg width="16" height="14" viewBox="0 0 16 14" fill="none">
+                                                <path d="M1 7H15M15 7L9 1M15 7L9 13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </a>
+                                        <button type="button" class="tt-play-trigger" data-bs-toggle="modal" data-bs-target="#ttAcademyDemoModal">
+                                            <span class="tt-play-circle">
+                                                <svg width="16" height="18" viewBox="0 0 16 18" fill="currentColor">
+                                                    <path d="M15 9L1 17V1L15 9Z"/>
+                                                </svg>
+                                            </span>
+                                            <span>Watch Academy<br/>Overview</span>
+                                        </button>
+                                    </div>
+                                    <div class="tt-hero-handnote">
+                                        <svg width="42" height="28" viewBox="0 0 42 28" fill="none" aria-hidden="true">
+                                            <path d="M4 3 C12 20, 26 22, 37 16" stroke="#F4A030" stroke-width="2.3" stroke-linecap="round"/>
+                                            <path d="M31 11 L39 16 L32 22" stroke="#F4A030" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                        <span>Dedicated Odoo Cloud Sandbox + Live Mentorship</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right Column -->
+                            <div class="col-xl-7 col-lg-6">
+                                <div class="tt-hero-visual">
+                                    <svg class="tt-hero-blob" viewBox="0 0 520 420" fill="none" aria-hidden="true">
+                                        <rect x="45" y="100" width="110" height="310" rx="55" transform="rotate(-14 45 100)" fill="#FCD400"/>
+                                        <rect x="195" y="55" width="118" height="350" rx="59" transform="rotate(-14 195 55)" fill="#F4A030"/>
+                                        <rect x="348" y="95" width="112" height="315" rx="56" transform="rotate(-14 348 95)" fill="#FFE57F"/>
+                                        <path d="M45 45 L62 30 M58 62 L82 48" stroke="#F4A030" stroke-width="5" stroke-linecap="round"/>
+                                    </svg>
+
+                                    <img src="/theme_techthings_academy/static/src/img/hero_student.png?v=5" alt="Techthings Odoo Academy Graduate &amp; Developer" class="tt-hero-photo" loading="eager"/>
+
+                                    <!-- Floating Card 1 -->
+                                    <div class="tt-float-enrolled">
+                                        <div class="count-title"><span>500+</span> Trained Consultants &amp; Devs</div>
+                                        <div class="tt-avatar-stack">
+                                            <img src="/theme_techthings_academy/static/src/img/instructor_1.jpg?v=4" alt="Alumni"/>
+                                            <img src="/theme_techthings_academy/static/src/img/instructor_2.jpg?v=4" alt="Alumni"/>
+                                            <img src="/theme_techthings_academy/static/src/img/instructor_3.jpg?v=4" alt="Alumni"/>
+                                            <img src="/theme_techthings_academy/static/src/img/instructor_4.jpg?v=4" alt="Alumni"/>
+                                            <span class="tt-av-more">+</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Floating Card 2 -->
+                                    <div class="tt-float-tracks">
+                                        <div class="tt-amber-icon">
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                <path d="M12 3L2 8l10 5 10-5-10-5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                                                <path d="M6 10.5V16c0 1.8 2.7 3 6 3s6-1.2 6-3v-5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <span class="tt-stat-label">Functional &amp; Code</span>
+                                            <h4 class="tt-stat-val">eLearning Ready</h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================================================== -->
+                <!-- 2. SLOWED ODOO APP ICONS MARQUEE STRIP             -->
+                <!-- ================================================== -->
+                <div class="tt-brand-strip">
+                    <div class="tt-marquee-track">
+                        <div class="tt-brand-item">
+                            <span class="tt-app-chip"><span class="tt-app-icon-box"><img src="/theme_techthings_academy/static/src/img/odoo_apps/sales.svg" alt="Odoo Sales"/></span>Sales</span>
+                            <span class="tt-app-chip"><span class="tt-app-icon-box"><img src="/theme_techthings_academy/static/src/img/odoo_apps/crm.svg" alt="Odoo CRM"/></span>CRM</span>
+                            <span class="tt-app-chip"><span class="tt-app-icon-box"><img src="/theme_techthings_academy/static/src/img/odoo_apps/accounting.svg" alt="Odoo Accounting"/></span>Accounting</span>
+                            <span class="tt-app-chip"><span class="tt-app-icon-box"><img src="/theme_techthings_academy/static/src/img/odoo_apps/inventory.svg" alt="Odoo Inventory"/></span>Inventory</span>
+                            <span class="tt-app-chip"><span class="tt-app-icon-box"><img src="/theme_techthings_academy/static/src/img/odoo_apps/mrp.svg" alt="Odoo Manufacturing"/></span>Manufacturing</span>
+                            <span class="tt-app-chip"><span class="tt-app-icon-box"><img src="/theme_techthings_academy/static/src/img/odoo_apps/purchase.svg" alt="Odoo Purchase"/></span>Purchase</span>
+                            <span class="tt-app-chip"><span class="tt-app-icon-box"><img src="/theme_techthings_academy/static/src/img/odoo_apps/project.svg" alt="Odoo Project"/></span>Project</span>
+                            <span class="tt-app-chip"><span class="tt-app-icon-box"><img src="/theme_techthings_academy/static/src/img/odoo_apps/pos.svg" alt="Odoo Point of Sale"/></span>Point of Sale</span>
+                            <span class="tt-app-chip"><span class="tt-app-icon-box"><img src="/theme_techthings_academy/static/src/img/odoo_apps/website.svg" alt="Odoo Website"/></span>Website</span>
+                            <span class="tt-app-chip"><span class="tt-app-icon-box"><img src="/theme_techthings_academy/static/src/img/odoo_apps/elearning.svg" alt="Odoo eLearning"/></span>eLearning</span>
+                            <span class="tt-app-chip"><span class="tt-app-icon-box"><img src="/theme_techthings_academy/static/src/img/odoo_apps/hr.svg" alt="Odoo Employees"/></span>HR &amp; Payroll</span>
+                            <span class="tt-app-chip"><span class="tt-app-icon-box"><img src="/theme_techthings_academy/static/src/img/odoo_apps/ecommerce.svg" alt="Odoo eCommerce"/></span>eCommerce</span>
+                        </div>
+                        <div class="tt-brand-item" aria-hidden="true">
+                            <span class="tt-app-chip"><span class="tt-app-icon-box"><img src="/theme_techthings_academy/static/src/img/odoo_apps/sales.svg" alt=""/></span>Sales</span>
+                            <span class="tt-app-chip"><span class="tt-app-icon-box"><img src="/theme_techthings_academy/static/src/img/odoo_apps/crm.svg" alt=""/></span>CRM</span>
+                            <span class="tt-app-chip"><span class="tt-app-icon-box"><img src="/theme_techthings_academy/static/src/img/odoo_apps/accounting.svg" alt=""/></span>Accounting</span>
+                            <span class="tt-app-chip"><span class="tt-app-icon-box"><img src="/theme_techthings_academy/static/src/img/odoo_apps/inventory.svg" alt=""/></span>Inventory</span>
+                            <span class="tt-app-chip"><span class="tt-app-icon-box"><img src="/theme_techthings_academy/static/src/img/odoo_apps/mrp.svg" alt=""/></span>Manufacturing</span>
+                            <span class="tt-app-chip"><span class="tt-app-icon-box"><img src="/theme_techthings_academy/static/src/img/odoo_apps/purchase.svg" alt=""/></span>Purchase</span>
+                            <span class="tt-app-chip"><span class="tt-app-icon-box"><img src="/theme_techthings_academy/static/src/img/odoo_apps/project.svg" alt=""/></span>Project</span>
+                            <span class="tt-app-chip"><span class="tt-app-icon-box"><img src="/theme_techthings_academy/static/src/img/odoo_apps/pos.svg" alt=""/></span>Point of Sale</span>
+                            <span class="tt-app-chip"><span class="tt-app-icon-box"><img src="/theme_techthings_academy/static/src/img/odoo_apps/website.svg" alt=""/></span>Website</span>
+                            <span class="tt-app-chip"><span class="tt-app-icon-box"><img src="/theme_techthings_academy/static/src/img/odoo_apps/elearning.svg" alt=""/></span>eLearning</span>
+                            <span class="tt-app-chip"><span class="tt-app-icon-box"><img src="/theme_techthings_academy/static/src/img/odoo_apps/hr.svg" alt=""/></span>HR &amp; Payroll</span>
+                            <span class="tt-app-chip"><span class="tt-app-icon-box"><img src="/theme_techthings_academy/static/src/img/odoo_apps/ecommerce.svg" alt=""/></span>eCommerce</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================================================== -->
+                <!-- 3. OUR ACADEMY INCLUDES (3 Techthings Cards)       -->
+                <!-- ================================================== -->
+                <div class="oe_structure" id="oe_structure_techthings_home_features_about">
+                <section class="tt-features-area">
+                    <div class="container" style="max-width: 1320px;">
+                        <div class="row justify-content-center mb-5">
+                            <div class="col-xl-7 col-lg-9 text-center">
+                                <span class="tg-sub-title">Our Academy Includes</span>
+                                <div class="tg-section-title">
+                                    <h2 class="title">
+                                        Achieve Your <span class="tt-brush-yellow">Odoo</span> Goals With <span class="tt-underline-orange">Techthings</span>
+                                    </h2>
+                                    <p>
+                                        Structured online &amp; hands-on coaching covering functional ERP implementation,
+                                        custom Python development, and official certification prep.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row g-4">
+                            <div class="col-lg-4 col-md-6 d-flex">
+                                <div class="tt-feature-card theme-yellow">
+                                    <svg class="tt-feat-spark" width="28" height="28" viewBox="0 0 28 28" fill="none">
+                                        <path d="M14 2v24M2 14h24" stroke="#F4A030" stroke-width="2.4" stroke-linecap="round"/>
+                                    </svg>
+                                    <div class="tt-feat-head">
+                                        <div class="tt-feat-icon">
+                                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                                                <rect x="3" y="4" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
+                                                <path d="M7 14l3-3 3 2 4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                            </svg>
+                                        </div>
+                                        <h4>Master Odoo<br/>Functional Use</h4>
+                                    </div>
+                                    <p>
+                                        Learn Odoo navigation, CRM, Sales, Inventory, System Configuration, and Accounting
+                                        to lead business implementations with confidence.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-4 col-md-6 d-flex">
+                                <div class="tt-feature-card theme-orange">
+                                    <svg class="tt-feat-spark" width="28" height="28" viewBox="0 0 28 28" fill="none">
+                                        <path d="M14 2v24M2 14h24" stroke="#111315" stroke-width="2.4" stroke-linecap="round"/>
+                                    </svg>
+                                    <div class="tt-feat-head">
+                                        <div class="tt-feat-icon">
+                                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                                                <path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <h4>Master Odoo<br/>Development</h4>
+                                    </div>
+                                    <p>
+                                        Build custom modules using Odoo Architecture, Python Models &amp; ORM, Mobile Money
+                                        &amp; REST APIs, Owl JS, and production deployment workflows.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-4 col-md-6 d-flex">
+                                <div class="tt-feature-card theme-charcoal">
+                                    <svg class="tt-feat-spark" width="28" height="28" viewBox="0 0 28 28" fill="none">
+                                        <path d="M14 2v24M2 14h24" stroke="#F4A030" stroke-width="2.4" stroke-linecap="round"/>
+                                    </svg>
+                                    <div class="tt-feat-head">
+                                        <div class="tt-feat-icon">
+                                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                                                <circle cx="12" cy="9" r="5" stroke="currentColor" stroke-width="2"/>
+                                                <path d="M9 13.5L7 21l5-2.5L17 21l-2-7.5" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <h4>Certifications &amp;<br/>Career Opportunities</h4>
+                                    </div>
+                                    <p>
+                                        Prepare for Official Odoo Certifications, graduate with live cloud portfolio
+                                        projects, and unlock regional &amp; remote consulting careers.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================================================== -->
+                <!-- 4. ABOUT SECTION                                   -->
+                <!-- ================================================== -->
+                <section class="tt-about-area">
+                    <div class="container" style="max-width: 1320px;">
+                        <div class="row align-items-center gy-5">
+                            <div class="col-lg-6">
+                                <div class="tt-about-img-wrap">
+                                    <div class="tt-about-blob"/>
+                                    <img src="/theme_techthings_academy/static/src/img/about_consultant.jpg?v=4" alt="Odoo Functional Consultant presenting ERP Analytics" class="tt-about-photo"/>
+                                    <svg class="tt-rotating-seal" viewBox="0 0 140 140" aria-hidden="true">
+                                        <defs>
+                                            <path id="ttSealPath" d="M 70, 70 m -50, 0 a 50,50 0 1,1 100,0 a 50,50 0 1,1 -100,0"/>
+                                        </defs>
+                                        <circle cx="70" cy="70" r="65" fill="#FFFFFF" stroke="#111315" stroke-width="2"/>
+                                        <text fill="#111315" font-family="Caveat, cursive" font-weight="700" font-size="12" letter-spacing="1">
+                                            <textPath href="#ttSealPath">* SIMPLICITY FOR PRODUCTIVITY * TECHTHINGS </textPath>
+                                        </text>
+                                        <circle cx="70" cy="70" r="24" fill="#F4A030" stroke="#111315" stroke-width="1.5"/>
+                                        <text x="70" y="76" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="17" fill="#111315">ODOO</text>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6">
+                                <span class="tg-sub-title">Get More About Us</span>
+                                <div class="tg-section-title">
+                                    <h2 class="title">
+                                        Both <span class="tt-brush-orange">Functional</span> &amp; <span class="tt-underline-orange">Developer</span> Mastery Online
+                                    </h2>
+                                    <p class="mt-3">
+                                        As an Official Odoo Partner, Techthings equips teams and individuals with
+                                        practical, project-driven mastery. Learn at your pace via our interactive eLearning
+                                        platform backed by live sandbox mentorship.
+                                    </p>
+                                </div>
+                                <ul class="tt-checklist">
+                                    <li>
+                                        <span class="tt-check-circle">›</span>
+                                        <span>Practicing Official Odoo Partner Architects &amp; CPAs</span>
+                                    </li>
+                                    <li>
+                                        <span class="tt-check-circle">›</span>
+                                        <span>Step-by-Step Online Lessons + Real Cloud Sandboxes</span>
+                                    </li>
+                                    <li>
+                                        <span class="tt-check-circle">›</span>
+                                        <span>Pay Online via Mobile Money (MTN / Airtel) or Visa Card</span>
+                                    </li>
+                                </ul>
+                                <a href="/about" class="tg-btn">
+                                    Explore Academy
+                                    <svg width="16" height="14" viewBox="0 0 16 14" fill="none">
+                                        <path d="M1 7H15M15 7L9 1M15 7L9 13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                </div>
+
+                <!-- ================================================== -->
+                <!-- 5. TABBED eLEARNING COURSES SHOWCASE               -->
+                <!-- ================================================== -->
+                <section class="tt-courses-area">
+                    <div class="container" style="max-width: 1320px;">
+                        <div class="row justify-content-center text-center">
+                            <div class="col-xl-8 col-lg-10">
+                                <span class="tg-sub-title">Odoo Online eLearning</span>
+                                <div class="tg-section-title">
+                                    <h2 class="title">
+                                        Explore Our <span class="tt-brush-yellow">Mastery</span> <span class="tt-underline-orange">Curriculum</span>
+                                    </h2>
+                                    <p>
+                                        Click any course below to inspect its complete module-by-module syllabus,
+                                        preview lessons online, and enroll via Mobile Money or Card.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4 Underline Tabs -->
+                        <div class="tt-courses-nav" role="tablist">
+                            <button type="button" class="tt-tab-btn active" data-track="all">All Courses</button>
+                            <button type="button" class="tt-tab-btn" data-track="functional">Functional Track</button>
+                            <button type="button" class="tt-tab-btn" data-track="development">Development Track</button>
+                            <button type="button" class="tt-tab-btn" data-track="certification">Certification</button>
+                        </div>
+
+                        <!-- 8 Dynamic Courses Grid (every link navigates straight to /slides/<slug>) -->
+                        <div class="row g-4">
+                            <t t-foreach="academy_courses" t-as="course">
+                                <div class="col-xl-3 col-lg-4 col-md-6 d-flex tt-course-col" t-att-data-track="course['track']">
+                                    <div class="tt-course-card">
+                                        <div class="tt-course-thumb">
+                                            <a t-att-href="course['course_url']" class="tg-shine-wrap rounded-3">
+                                                <img t-att-src="course['thumb']" t-att-alt="course['title']"/>
+                                            </a>
+                                        </div>
+                                        <div class="tt-course-body">
+                                            <div class="tt-course-meta">
+                                                <a t-attf-href="/courses?track=#{course['track']}" class="tt-tag" t-out="course['track_label']"/>
+                                                <div class="tt-price">
+                                                    <del t-out="course['old_tuition']"/>
+                                                    <span t-out="course['tuition']"/>
+                                                </div>
+                                            </div>
+                                            <h5 class="tt-course-title">
+                                                <a t-att-href="course['course_url']" t-out="course['title']"/>
+                                            </h5>
+                                            <ul class="tt-course-outline">
+                                                <t t-foreach="course['topics'][:3]" t-as="topic">
+                                                    <li t-out="topic"/>
+                                                </t>
+                                            </ul>
+                                            <div class="tt-course-author-row mt-auto">
+                                                <div class="tt-author">
+                                                    <img t-att-src="course['instructor_img']" t-att-alt="course['instructor']"/>
+                                                    <span t-out="course['instructor']"/>
+                                                </div>
+                                                <div class="tt-rating"><span class="star-gold">★</span> (<span t-out="course['rating']"/>)</div>
+                                            </div>
+                                        </div>
+                                        <div class="tt-course-footer">
+                                            <span t-out="course['modules']"/>
+                                            <span t-out="course['duration']"/>
+                                            <a t-att-href="course['course_url']" class="tt-card-cta">Course Details →</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+
+                        <div class="text-center mt-5 d-flex justify-content-center align-items-center flex-wrap gap-3">
+                            <a href="/courses" class="tg-btn">
+                                See Full Curriculum
+                                <svg width="16" height="14" viewBox="0 0 16 14" fill="none">
+                                    <path d="M1 7H15M15 7L9 1M15 7L9 13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                            <a href="/slides" class="tg-btn-dark">Open eLearning Portal →</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================================================== -->
+                <!-- 6. FREE DISCOVERY WORKSHOP SECTION                 -->
+                <!-- ================================================== -->
+                <div class="oe_structure" id="oe_structure_techthings_home_workshop_fact">
+                <section class="tt-work-area">
+                    <div class="container" style="max-width: 1320px;">
+                        <div class="row align-items-center gy-5">
+                            <div class="col-lg-6">
+                                <div class="tt-work-visual">
+                                    <img src="/theme_techthings_academy/static/src/img/workshop_live.jpg?v=4" alt="Live Odoo Bootcamp Workshop" class="tt-work-circle-img"/>
+                                    <span class="tt-live-badge">● LIVE LAB</span>
+                                    <button type="button" class="tt-work-play" data-bs-toggle="modal" data-bs-target="#ttAcademyDemoModal" aria-label="Watch workshop preview">
+                                        <svg width="22" height="24" viewBox="0 0 22 24" fill="currentColor">
+                                            <path d="M20 12L2 23V1L20 12Z"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6">
+                                <span class="tg-sub-title">Free Workshop</span>
+                                <div class="tg-section-title">
+                                    <h2 class="title">
+                                        Join Our Free <span class="tt-brush-yellow">Odoo</span> Discovery <span class="tt-underline-orange">Sessions</span>
+                                    </h2>
+                                    <p class="mt-2">
+                                        Curious whether to start with Functional Consulting or Odoo Python Development?
+                                        Experience a live Odoo cloud sandbox session with our mentors before enrolling.
+                                    </p>
+                                </div>
+
+                                <div class="tt-work-features">
+                                    <div class="tt-wf-box">
+                                        <div class="tt-wf-icon orange">
+                                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                                                <rect x="2" y="4" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
+                                                <path d="M8 21h8M12 18v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <h5>Interactive Live ERP Sandboxes</h5>
+                                            <p>Configure live Sales, Accounting &amp; custom modules on dedicated cloud Odoo instances.</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="tt-wf-box">
+                                        <div class="tt-wf-icon yellow">
+                                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                                <path d="M22 4L12 14.01l-3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <h5>Hands-On Project Graduation</h5>
+                                            <p>Leave with deployable business case studies, capstone code, and mentor feedback.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <a href="/register?track=workshop" class="tg-btn">
+                                    Book Free Session →
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================================================== -->
+                <!-- 7. CHARCOAL COUNTER BANNER                         -->
+                <!-- ================================================== -->
+                <section class="tt-fact-area">
+                    <div class="container" style="max-width: 1320px;">
+                        <div class="tt-fact-banner">
+                            <div class="row align-items-center gy-4">
+                                <div class="col-lg-5">
+                                    <div class="tg-section-title white-title">
+                                        <h2 class="title mb-0">
+                                            Practical <span class="tt-brush-yellow">Odoo training</span> authored by <span class="tt-underline-yellow">Official Partners</span>
+                                        </h2>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4">
+                                    <div class="tt-fact-stats">
+                                        <div class="tt-fact-item">
+                                            <div class="tt-fact-num tt-counter-val" data-target="500" data-suffix="+">500+</div>
+                                            <p>Trained Professionals</p>
+                                        </div>
+                                        <div class="tt-fact-divider"/>
+                                        <div class="tt-fact-item">
+                                            <div class="tt-fact-num tt-counter-val" data-target="100" data-suffix="%">100%</div>
+                                            <p>Hands-On ERP Labs</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3">
+                                    <div class="tt-fact-side-card">
+                                        <div class="tt-fact-avatars d-flex">
+                                            <img src="/theme_techthings_academy/static/src/img/instructor_1.jpg?v=4" alt="Mentor"/>
+                                            <img src="/theme_techthings_academy/static/src/img/instructor_2.jpg?v=4" alt="Mentor"/>
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold text-white">Kampala &amp; Online</div>
+                                            <div class="small" style="color: #FCD400;">Official Odoo Partner</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                </div>
+
+                <!-- ================================================== -->
+                <!-- 8. INTERACTIVE INSTRUCTORS CAROUSEL                -->
+                <!-- ================================================== -->
+                <section class="tt-instructors-area">
+                    <div class="container" style="max-width: 1320px;">
+                        <div class="row justify-content-center text-center">
+                            <div class="col-xl-7 col-lg-9">
+                                <span class="tg-sub-title">Skilled Mentors</span>
+                                <div class="tg-section-title">
+                                    <h2 class="title">
+                                        Our Top Practicing <span class="tt-brush-orange">Odoo</span> <span class="tt-underline-orange">Architects</span>
+                                    </h2>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tt-instructor-stage">
+                            <!-- Slide 1 -->
+                            <div class="tt-inst-slide row align-items-center gy-4">
+                                <div class="col-lg-6">
+                                    <div class="tt-inst-visual">
+                                        <svg class="tt-inst-pills-bg" viewBox="0 0 360 360" fill="none" aria-hidden="true">
+                                            <rect x="20" y="65" width="90" height="240" rx="45" fill="#FCD400"/>
+                                            <rect x="130" y="25" width="95" height="295" rx="47.5" fill="#F4A030"/>
+                                            <rect x="245" y="65" width="90" height="240" rx="45" fill="#FFE57F"/>
+                                        </svg>
+                                        <img src="/theme_techthings_academy/static/src/img/instructor_1.jpg?v=4" alt="David Kato" class="tt-inst-portrait"/>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="tt-inst-rating-pill"><span class="stars">★★★★★</span> (4.9 Ratings)</div>
+                                    <h3 class="tt-inst-name">David Kato</h3>
+                                    <div class="tt-inst-role">Lead Odoo Technical Architect</div>
+                                    <p>
+                                        Over 8 years building enterprise Odoo ERP modules, Python ORM extensions,
+                                        and high-volume PostgreSQL architectures across East Africa. Mentors the
+                                        Odoo Architecture, Models &amp; ORM curriculum.
+                                    </p>
+                                    <div class="tt-inst-socials">
+                                        <a href="/register?track=development" aria-label="LinkedIn">in</a>
+                                        <a href="mailto:info@techthings.it" aria-label="Email">@</a>
+                                    </div>
+                                    <a href="/register?track=development" class="tg-btn">Join My Cohort →</a>
+                                </div>
+                            </div>
+
+                            <!-- Slide 2 -->
+                            <div class="tt-inst-slide row align-items-center gy-4 d-none">
+                                <div class="col-lg-6">
+                                    <div class="tt-inst-visual">
+                                        <svg class="tt-inst-pills-bg" viewBox="0 0 360 360" fill="none" aria-hidden="true">
+                                            <rect x="20" y="65" width="90" height="240" rx="45" fill="#FCD400"/>
+                                            <rect x="130" y="25" width="95" height="295" rx="47.5" fill="#F4A030"/>
+                                            <rect x="245" y="65" width="90" height="240" rx="45" fill="#FFE57F"/>
+                                        </svg>
+                                        <img src="/theme_techthings_academy/static/src/img/instructor_2.jpg?v=4" alt="Grace Namukasa" class="tt-inst-portrait"/>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="tt-inst-rating-pill"><span class="stars">★★★★★</span> (5.0 Ratings)</div>
+                                    <h3 class="tt-inst-name">Grace Namukasa</h3>
+                                    <div class="tt-inst-role">Principal Functional &amp; Accounting Consultant</div>
+                                    <p>
+                                        CPA &amp; Certified Odoo Functional Specialist leading financial rollouts, tax
+                                        compliance setups, inventory valuation, and end-user empowerment across
+                                        manufacturing and retail clients.
+                                    </p>
+                                    <div class="tt-inst-socials">
+                                        <a href="/register?track=functional" aria-label="LinkedIn">in</a>
+                                        <a href="mailto:info@techthings.it" aria-label="Email">@</a>
+                                    </div>
+                                    <a href="/register?track=functional" class="tg-btn">Join My Cohort →</a>
+                                </div>
+                            </div>
+
+                            <!-- Slide 3 -->
+                            <div class="tt-inst-slide row align-items-center gy-4 d-none">
+                                <div class="col-lg-6">
+                                    <div class="tt-inst-visual">
+                                        <svg class="tt-inst-pills-bg" viewBox="0 0 360 360" fill="none" aria-hidden="true">
+                                            <rect x="20" y="65" width="90" height="240" rx="45" fill="#FCD400"/>
+                                            <rect x="130" y="25" width="95" height="295" rx="47.5" fill="#F4A030"/>
+                                            <rect x="245" y="65" width="90" height="240" rx="45" fill="#FFE57F"/>
+                                        </svg>
+                                        <img src="/theme_techthings_academy/static/src/img/instructor_3.jpg?v=4" alt="Daniel Mugisha" class="tt-inst-portrait"/>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="tt-inst-rating-pill"><span class="stars">★★★★★</span> (4.8 Ratings)</div>
+                                    <h3 class="tt-inst-name">Daniel Mugisha</h3>
+                                    <div class="tt-inst-role">Senior Odoo API &amp; Owl JS Engineer</div>
+                                    <p>
+                                        Specializes in REST/JSON payment integrations, mobile-money gateways,
+                                        Owl reactive frontend widgets, and scalable REST middleware connecting Odoo
+                                        to mobile &amp; fintech ecosystems.
+                                    </p>
+                                    <div class="tt-inst-socials">
+                                        <a href="/register?track=development" aria-label="LinkedIn">in</a>
+                                        <a href="mailto:info@techthings.it" aria-label="Email">@</a>
+                                    </div>
+                                    <a href="/register?track=development" class="tg-btn">Join My Cohort →</a>
+                                </div>
+                            </div>
+
+                            <!-- Slide 4 -->
+                            <div class="tt-inst-slide row align-items-center gy-4 d-none">
+                                <div class="col-lg-6">
+                                    <div class="tt-inst-visual">
+                                        <svg class="tt-inst-pills-bg" viewBox="0 0 360 360" fill="none" aria-hidden="true">
+                                            <rect x="20" y="65" width="90" height="240" rx="45" fill="#FCD400"/>
+                                            <rect x="130" y="25" width="95" height="295" rx="47.5" fill="#F4A030"/>
+                                            <rect x="245" y="65" width="90" height="240" rx="45" fill="#FFE57F"/>
+                                        </svg>
+                                        <img src="/theme_techthings_academy/static/src/img/instructor_4.jpg?v=4" alt="Sarah Nabukenya" class="tt-inst-portrait"/>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="tt-inst-rating-pill"><span class="stars">★★★★★</span> (5.0 Ratings)</div>
+                                    <h3 class="tt-inst-name">Sarah Nabukenya</h3>
+                                    <div class="tt-inst-role">ERP Implementation &amp; Certification Lead</div>
+                                    <p>
+                                        Guides functional business analysts and dev-ops teams from discovery
+                                        workshops through deployment, troubleshooting, UAT sign-off, and
+                                        Official Odoo Certification exam readiness.
+                                    </p>
+                                    <div class="tt-inst-socials">
+                                        <a href="/register?track=certification" aria-label="LinkedIn">in</a>
+                                        <a href="mailto:info@techthings.it" aria-label="Email">@</a>
+                                    </div>
+                                    <a href="/register?track=certification" class="tg-btn">Join My Cohort →</a>
+                                </div>
+                            </div>
+
+                            <!-- Centered Thumbnail Switcher Bar -->
+                            <div class="text-center">
+                                <div class="tt-inst-switcher">
+                                    <button type="button" id="ttInstPrev" class="tt-inst-arrow" aria-label="Previous instructor">←</button>
+                                    <button type="button" class="tt-inst-thumb active" aria-label="David Kato">
+                                        <img src="/theme_techthings_academy/static/src/img/instructor_1.jpg?v=4" alt="David Kato"/>
+                                    </button>
+                                    <button type="button" class="tt-inst-thumb" aria-label="Grace Namukasa">
+                                        <img src="/theme_techthings_academy/static/src/img/instructor_2.jpg?v=4" alt="Grace Namukasa"/>
+                                    </button>
+                                    <button type="button" class="tt-inst-thumb" aria-label="Daniel Mugisha">
+                                        <img src="/theme_techthings_academy/static/src/img/instructor_3.jpg?v=4" alt="Daniel Mugisha"/>
+                                    </button>
+                                    <button type="button" class="tt-inst-thumb" aria-label="Sarah Nabukenya">
+                                        <img src="/theme_techthings_academy/static/src/img/instructor_4.jpg?v=4" alt="Sarah Nabukenya"/>
+                                    </button>
+                                    <button type="button" id="ttInstNext" class="tt-inst-arrow" aria-label="Next instructor">→</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================================================== -->
+                <!-- 9. CHARCOAL & AMBER NEWSLETTER BANNER              -->
+                <!-- ================================================== -->
+                <section class="tt-newsletter-area">
+                    <div class="container" style="max-width: 1320px;">
+                        <div class="row align-items-center gy-4">
+                            <div class="col-lg-4">
+                                <div class="tt-nl-visual">
+                                    <img src="/theme_techthings_academy/static/src/img/instructor_2.jpg?v=4" alt="Stay informed on Odoo cohorts"/>
+                                </div>
+                            </div>
+                            <div class="col-lg-8">
+                                <h2>
+                                    Want To Stay <span class="tt-brush-yellow">Informed</span> About New <span class="tt-underline-yellow">Odoo Cohorts</span> &amp; Study Guides?
+                                </h2>
+                                <form id="ttNewsletterForm" class="tt-nl-form">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                    <input type="email" name="email" required="required" placeholder="Type your e-mail"/>
+                                    <button type="submit" class="tg-btn-yellow" style="height: 58px; padding: 0 32px;">Subscribe Now</button>
+                                </form>
+                                <div id="ttNewsletterMsg"/>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================================================== -->
+                <!-- 10. UPCOMING COHORTS & EVENTS                      -->
+                <!-- ================================================== -->
+                <section class="tt-events-area">
+                    <div class="container" style="max-width: 1320px;">
+                        <div class="row align-items-center gy-5">
+                            <div class="col-xl-4 col-lg-4">
+                                <span class="tg-sub-title">Upcoming Cohorts</span>
+                                <div class="tg-section-title">
+                                    <h2 class="title">
+                                        Join Our <span class="tt-brush-yellow">Kampala</span> &amp; <span class="tt-underline-orange">Online</span> Bootcamps
+                                    </h2>
+                                    <p class="mt-2 mb-4">
+                                        Intensive small-cohort sessions hosted at Maria House, Bugolobi with live online streams.
+                                    </p>
+                                </div>
+                                <a href="/register" class="tg-btn">Reserve Your Seat →</a>
+                            </div>
+
+                            <div class="col-xl-8 col-lg-8">
+                                <div class="tt-events-backdrop">
+                                    <div class="row g-4">
+                                        <div class="col-md-4 d-flex">
+                                            <div class="tt-event-card">
+                                                <div class="tt-event-thumb">
+                                                    <img src="/theme_techthings_academy/static/src/img/courses/course_4.jpg" alt="Odoo Functional Cohort"/>
+                                                    <span class="tt-date-pill">12 Jan, 2027</span>
+                                                </div>
+                                                <h4><a t-att-href="academy_courses[3]['course_url'] if len(academy_courses) &gt; 3 else '/courses?track=functional'">Odoo Functional &amp; Accounting Cohort</a></h4>
+                                                <div class="tt-event-loc">📍 Bugolobi, Kampala &amp; Online</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-4 d-flex">
+                                            <div class="tt-event-card">
+                                                <div class="tt-event-thumb">
+                                                    <img src="/theme_techthings_academy/static/src/img/courses/course_6.jpg" alt="Odoo Developer Intensive"/>
+                                                    <span class="tt-date-pill">26 Jan, 2027</span>
+                                                </div>
+                                                <h4><a t-att-href="academy_courses[5]['course_url'] if len(academy_courses) &gt; 5 else '/courses?track=development'">Odoo Developer: ORM &amp; API Intensive</a></h4>
+                                                <div class="tt-event-loc">📍 Hybrid Campus &amp; Live</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-4 d-flex">
+                                            <div class="tt-event-card">
+                                                <div class="tt-event-thumb">
+                                                    <img src="/theme_techthings_academy/static/src/img/workshop_live.jpg?v=4" alt="Corporate Odoo ERP Open Day"/>
+                                                    <span class="tt-date-pill">09 Feb, 2027</span>
+                                                </div>
+                                                <h4><a href="/register?track=workshop">Corporate Odoo ERP Transformation Open Day</a></h4>
+                                                <div class="tt-event-loc">📍 Maria House, Kataza Cl</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================================================== -->
+                <!-- 11. ODOO KNOWLEDGE FEED / GUIDES                   -->
+                <!-- ================================================== -->
+                <section class="tt-blog-area">
+                    <div class="container" style="max-width: 1320px;">
+                        <div class="row justify-content-center text-center mb-5">
+                            <div class="col-xl-7 col-lg-9">
+                                <span class="tg-sub-title">News &amp; Insights</span>
+                                <div class="tg-section-title">
+                                    <h2 class="title">
+                                        Our Latest <span class="tt-brush-orange">Odoo</span> Mastery <span class="tt-underline-orange">Guides</span>
+                                    </h2>
+                                    <p>Practical tips from practicing Techthings consultants and developers.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row g-4">
+                            <div class="col-xl-3 col-lg-6 col-md-6 d-flex">
+                                <div class="tt-blog-card">
+                                    <div class="tt-blog-thumb">
+                                        <a t-att-href="academy_courses[1]['course_url'] if len(academy_courses) &gt; 1 else '/courses?track=functional'" class="tg-shine-wrap rounded-3">
+                                            <img src="/theme_techthings_academy/static/src/img/courses/course_2.jpg" alt="Functional Odoo Workflows"/>
+                                        </a>
+                                        <a href="/courses?track=functional" class="tt-post-tag">Functional</a>
+                                    </div>
+                                    <div class="tt-blog-meta">
+                                        <span>Online Lesson</span>
+                                        <span>by Grace Namukasa</span>
+                                    </div>
+                                    <h4><a t-att-href="academy_courses[1]['course_url'] if len(academy_courses) &gt; 1 else '/courses?track=functional'">How Functional Consultants Map Lead-to-Cash Workflows in Odoo</a></h4>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-3 col-lg-6 col-md-6 d-flex">
+                                <div class="tt-blog-card">
+                                    <div class="tt-blog-thumb">
+                                        <a t-att-href="academy_courses[4]['course_url'] if len(academy_courses) &gt; 4 else '/courses?track=development'" class="tg-shine-wrap rounded-3">
+                                            <img src="/theme_techthings_academy/static/src/img/courses/course_5.jpg" alt="Odoo Architecture"/>
+                                        </a>
+                                        <a href="/courses?track=development" class="tt-post-tag">Development</a>
+                                    </div>
+                                    <div class="tt-blog-meta">
+                                        <span>Online Lesson</span>
+                                        <span>by David Kato</span>
+                                    </div>
+                                    <h4><a t-att-href="academy_courses[4]['course_url'] if len(academy_courses) &gt; 4 else '/courses?track=development'">Clean Odoo Addon Architecture, XPath &amp; Python ORM Patterns</a></h4>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-3 col-lg-6 col-md-6 d-flex">
+                                <div class="tt-blog-card">
+                                    <div class="tt-blog-thumb">
+                                        <a t-att-href="academy_courses[6]['course_url'] if len(academy_courses) &gt; 6 else '/courses?track=development'" class="tg-shine-wrap rounded-3">
+                                            <img src="/theme_techthings_academy/static/src/img/courses/course_7.jpg" alt="Odoo API Integrations"/>
+                                        </a>
+                                        <a href="/courses?track=development" class="tt-post-tag">Integrations</a>
+                                    </div>
+                                    <div class="tt-blog-meta">
+                                        <span>Online Lesson</span>
+                                        <span>by Daniel Mugisha</span>
+                                    </div>
+                                    <h4><a t-att-href="academy_courses[6]['course_url'] if len(academy_courses) &gt; 6 else '/courses?track=development'">Building Mobile Money &amp; Visa Card Webhooks in Odoo</a></h4>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-3 col-lg-6 col-md-6 d-flex">
+                                <div class="tt-blog-card">
+                                    <div class="tt-blog-thumb">
+                                        <a t-att-href="academy_courses[7]['course_url'] if len(academy_courses) &gt; 7 else '/courses?track=certification'" class="tg-shine-wrap rounded-3">
+                                            <img src="/theme_techthings_academy/static/src/img/courses/course_8.jpg" alt="Odoo Certification Career"/>
+                                        </a>
+                                        <a href="/courses?track=certification" class="tt-post-tag">Careers</a>
+                                    </div>
+                                    <div class="tt-blog-meta">
+                                        <span>Online Lesson</span>
+                                        <span>by Sarah Nabukenya</span>
+                                    </div>
+                                    <h4><a t-att-href="academy_courses[7]['course_url'] if len(academy_courses) &gt; 7 else '/courses?track=certification'">Preparing for Official Odoo Certification &amp; ERP Careers</a></h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================================================== -->
+                <!-- 12. DUAL ROLE CTA CARDS (overlapping dark footer)  -->
+                <!-- ================================================== -->
+                <div class="oe_structure oe_empty" id="oe_structure_techthings_home_custom_mid"/>
+                <div class="oe_structure" id="oe_structure_techthings_home_dual_cta">
+                <section class="tt-dual-cta-area">
+                    <div class="container" style="max-width: 1320px;">
+                        <div class="row g-4">
+                            <div class="col-xl-6 d-flex">
+                                <div class="tt-dual-card">
+                                    <div class="tt-dual-img-wrap">
+                                        <img src="/theme_techthings_academy/static/src/img/instructor_1.jpg?v=4" alt="Master Odoo As a Developer"/>
+                                    </div>
+                                    <div class="tt-dual-body">
+                                        <h3>Master Odoo As a <span class="tt-underline-orange">Developer</span></h3>
+                                        <p>
+                                            Equip yourself with practical skills to customize, extend, and build Odoo
+                                            applications using Architecture, ORM, APIs &amp; Deployment.
+                                        </p>
+                                        <a href="/courses?track=development" class="tg-btn">Explore Developer Track →</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-6 d-flex">
+                                <div class="tt-dual-card">
+                                    <div class="tt-dual-img-wrap">
+                                        <img src="/theme_techthings_academy/static/src/img/instructor_2.jpg?v=4" alt="Master Odoo As a Functional Consultant"/>
+                                    </div>
+                                    <div class="tt-dual-body">
+                                        <h3>Master Odoo <span class="tt-brush-yellow">Functional</span> Use</h3>
+                                        <p>
+                                            Master business processes, system configuration, accounting, and everyday
+                                            Odoo operations for organizations and consultants.
+                                        </p>
+                                        <a href="/courses?track=functional" class="tg-btn">Explore Functional Track →</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                </div>
+
+                <!-- Academy Overview Prospectus Modal -->
+                <div class="modal fade" id="ttAcademyDemoModal" tabindex="-1" aria-labelledby="ttAcademyDemoLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-lg modal-dialog-centered">
+                        <div class="modal-content rounded-4 border-0 overflow-hidden">
+                            <div class="modal-header text-white" style="background: #1E2125;">
+                                <h5 class="modal-title text-white" style="font-family: 'Caveat', cursive; font-weight: 700; font-size: 32px;" id="ttAcademyDemoLabel">Techthings Odoo Academy — Program Overview</h5>
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"/>
+                            </div>
+                            <div class="modal-body p-4">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <img src="/theme_techthings_academy/static/src/img/brochure/2.png" alt="Developer Track Overview" class="img-fluid rounded-3 border"/>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <img src="/theme_techthings_academy/static/src/img/brochure/3.png" alt="Functional Track Overview" class="img-fluid rounded-3 border"/>
+                                    </div>
+                                </div>
+                                <div class="mt-4 d-flex justify-content-between align-items-center flex-wrap gap-3">
+                                    <div class="small text-muted">Maria House, Off Kataza Cl, Bugolobi, Kampala • +256-741-117-264</div>
+                                    <a href="/slides" class="tg-btn">Browse eLearning Portal →</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </xpath>
+    </template>
+</odoo>

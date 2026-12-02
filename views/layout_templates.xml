@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Reusable Payment Method Icons Strip: Mobile Money (MTN MoMo / Airtel) & Visa / Mastercard -->
+    <template id="payment_methods_strip" name="Techthings Accepted Payment Methods">
+        <div t-attf-class="tt-payment-badges #{dark_mode and 'tt-pay-dark' or ''}">
+            <span class="tt-pay-chip" title="MTN Mobile Money">
+                <svg viewBox="0 0 32 22" width="28" height="19" fill="none" aria-hidden="true">
+                    <rect x="0.75" y="0.75" width="30.5" height="20.5" rx="4" fill="#FCD400" stroke="#111315" stroke-width="1.5"/>
+                    <rect x="4" y="4" width="9" height="14" rx="2" fill="#111315"/>
+                    <circle cx="8.5" cy="14.5" r="1.1" fill="#FCD400"/>
+                    <path d="M16 9h11M16 13h8" stroke="#111315" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span>MTN MoMo</span>
+            </span>
+            <span class="tt-pay-chip" title="Airtel Money">
+                <svg viewBox="0 0 32 22" width="28" height="19" fill="none" aria-hidden="true">
+                    <rect x="0.75" y="0.75" width="30.5" height="20.5" rx="4" fill="#F4A030" stroke="#111315" stroke-width="1.5"/>
+                    <rect x="4" y="4" width="9" height="14" rx="2" fill="#111315"/>
+                    <circle cx="8.5" cy="14.5" r="1.1" fill="#F4A030"/>
+                    <path d="M16 9h11M16 13h8" stroke="#111315" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span>Airtel Money</span>
+            </span>
+            <span class="tt-pay-chip" title="Visa Card">
+                <svg viewBox="0 0 36 22" width="32" height="19" fill="none" aria-hidden="true">
+                    <rect x="0.75" y="0.75" width="34.5" height="20.5" rx="4" fill="#1E2125" stroke="#111315" stroke-width="1.5"/>
+                    <rect x="4" y="6" width="6" height="4.5" rx="1" fill="#FCD400"/>
+                    <text x="13" y="15" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="8.5" letter-spacing="0.4" fill="#FFFFFF">VISA</text>
+                </svg>
+            </span>
+            <span class="tt-pay-chip" title="Debit / Credit Card">
+                <svg viewBox="0 0 36 22" width="32" height="19" fill="none" aria-hidden="true">
+                    <rect x="0.75" y="0.75" width="34.5" height="20.5" rx="4" fill="#1E2125" stroke="#111315" stroke-width="1.5"/>
+                    <circle cx="14.5" cy="11" r="5.2" fill="#F4A030"/>
+                    <circle cx="21.5" cy="11" r="5.2" fill="#FCD400" fill-opacity="0.88"/>
+                </svg>
+                <span>Card</span>
+            </span>
+        </div>
+    </template>
+
+    <!-- Inject Caveat & Inter Google Fonts (matching odoo.com typography), header classes, and hide default Odoo copyright bar -->
+    <template id="layout_fonts_and_hooks" inherit_id="website.layout" name="Techthings Academy Layout Hooks" priority="50">
+        <xpath expr="//head" position="inside">
+            <link rel="preconnect" href="https://fonts.googleapis.com"/>
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+            <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+        </xpath>
+        <xpath expr="//header" position="attributes">
+            <attribute name="t-attf-class" add="tt-header-override o_no_autohide_menu" separator=" "/>
+        </xpath>
+        <xpath expr="//div[hasclass('o_footer_copyright')]" position="before">
+            <t t-set="no_copyright" t-value="True"/>
+        </xpath>
+    </template>
+
+    <!-- Techthings Branded Category Search Pill (Desktop Header) -->
+    <template id="header_search_pill" name="Techthings Header Search Pill">
+        <form action="/courses" method="get" class="tt-search-pill d-none d-xl-flex" role="search" autocomplete="off" id="ttHeaderSearchForm">
+            <input type="hidden" name="track" value="all" id="ttHeaderTrackInput"/>
+            <div class="tt-cat-wrap" id="ttHeaderCatDropdown">
+                <button type="button" class="tt-cat-btn" id="ttHeaderCatBtn" aria-expanded="false" aria-haspopup="listbox">
+                    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <rect x="1" y="1" width="5.5" height="5.5" rx="1.2" stroke="#F4A030" stroke-width="1.7"/>
+                        <rect x="9.5" y="1" width="5.5" height="5.5" rx="1.2" stroke="#111315" stroke-width="1.7"/>
+                        <rect x="1" y="9.5" width="5.5" height="5.5" rx="1.2" stroke="#111315" stroke-width="1.7"/>
+                        <rect x="9.5" y="9.5" width="5.5" height="5.5" rx="1.2" stroke="#F4A030" stroke-width="1.7"/>
+                    </svg>
+                    <span class="tt-cat-label" id="ttHeaderCatLabel">Categories</span>
+                    <svg class="tt-cat-caret" width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                        <path d="M2.5 4.5L6 8L9.5 4.5" stroke="#111315" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <ul class="tt-cat-menu" id="ttHeaderCatMenu" role="listbox">
+                    <li role="option" data-value="all" data-label="Categories" class="active">All Categories</li>
+                    <li role="option" data-value="functional" data-label="Functional">Functional Use</li>
+                    <li role="option" data-value="development" data-label="Development">Development</li>
+                    <li role="option" data-value="certification" data-label="Certification">Certification</li>
+                </ul>
+            </div>
+            <input type="search" name="q" id="ttHeaderSearchInput" placeholder="Search" aria-label="Search Odoo courses"/>
+            <button type="submit" aria-label="Search Courses">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.4"/>
+                    <path d="M20 20L16.65 16.65" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+            </button>
+            <div class="tt-search-results-pop d-none" id="ttHeaderSearchResults" aria-live="polite"/>
+        </form>
+    </template>
+
+    <!-- Non-destructive Header Enhancement for Default Header (keeps Odoo Website Editor Header styles & alignments working) -->
+    <template id="header_techthings_academy" inherit_id="website.template_header_default" name="Techthings Academy Header" priority="50">
+        <xpath expr="//div[@id='o_main_nav']" position="attributes">
+            <attribute name="t-attf-class" add="tt-nav-container" separator=" "/>
+        </xpath>
+        <xpath expr="//t[@t-call='website.navbar_nav']" position="after">
+            <t t-call="theme_techthings_academy.header_search_pill"/>
+        </xpath>
+        <xpath expr="//t[@t-call='website.placeholder_header_call_to_action']" position="before">
+            <li class="nav-item d-none d-xxl-flex align-items-center me-1">
+                <span class="tt-partner-badge">
+                    <span class="tt-odoo-dot"/>
+                    Official Odoo Partner
+                </span>
+            </li>
+        </xpath>
+    </template>
+
+    <!-- Same enhancement for Rounded Boxed Header Template -->
+    <template id="header_techthings_boxed" inherit_id="website.template_header_boxed" name="Techthings Academy Boxed Header" priority="50">
+        <xpath expr="//div[@id='o_main_nav']" position="attributes">
+            <attribute name="t-attf-class" add="tt-nav-container" separator=" "/>
+        </xpath>
+        <xpath expr="//t[@t-call='website.navbar_nav']" position="after">
+            <t t-call="theme_techthings_academy.header_search_pill"/>
+        </xpath>
+    </template>
+
+    <!-- Responsive Mobile Header & Drawer Enhancements (preserves native mobile editor options) -->
+    <template id="header_techthings_mobile" inherit_id="website.template_header_mobile" name="Techthings Academy Mobile Header" priority="50">
+        <xpath expr="//ul[hasclass('o_header_mobile_buttons_wrap')]" position="inside">
+            <li class="nav-item">
+                <a href="/register" class="tg-btn-yellow tt-mobile-enroll-btn">Enroll</a>
+            </li>
+        </xpath>
+        <xpath expr="//div[@id='top_menu_collapse_mobile']//div[hasclass('offcanvas-body')]" position="inside">
+            <div class="p-3 mt-3 rounded-3" style="background: #FFFBEB; border: 1px solid #EBD88C;">
+                <div class="fw-bold text-dark mb-1">Kampala Campus</div>
+                <div class="small text-muted">Maria House, Off Kataza Cl, Bugolobi, Kampala</div>
+                <div class="small fw-semibold mt-1" style="color: #111315;">+256-741-117-264 | info@techthings.it</div>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- Techthings Charcoal Footer -->
+    <template id="footer_techthings_academy" inherit_id="website.footer_custom" name="Techthings Academy Footer" priority="50">
+        <xpath expr="//div[@id='footer']" position="replace">
+            <div id="footer" class="tt-footer-area oe_structure oe_structure_solo" t-ignore="true" t-if="not no_footer">
+                <div class="container" style="max-width: 1320px;">
+                    <div class="row gy-5">
+                        <!-- Column 1: Brand & Bugolobi Location -->
+                        <div class="col-xl-4 col-lg-4 col-md-6">
+                            <div class="tt-footer-logo">
+                                <a href="/">
+                                    <img src="/theme_techthings_academy/static/src/img/logo_footer.svg" alt="Techthings Odoo Academy" loading="eager" style="height: 58px; width: auto;"/>
+                                </a>
+                            </div>
+                            <p class="tt-footer-text">
+                                Simplicity for Productivity. Official Odoo Partner training professionals and
+                                developers online to customize, configure, and master real-world ERP systems.
+                            </p>
+                            <ul class="tt-footer-contact">
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="flex-shrink-0 mt-1">
+                                        <path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z" stroke="#FCD400" stroke-width="2"/>
+                                        <circle cx="12" cy="9.5" r="2.2" fill="#FCD400"/>
+                                    </svg>
+                                    <span>Maria House, Off Kataza Cl, Bugolobi, Kampala Uganda</span>
+                                </li>
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="flex-shrink-0 mt-1">
+                                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.86 19.86 0 0 1 3.08 5.18 2 2 0 0 1 5.06 3h3a2 2 0 0 1 2 1.72c.12.9.34 1.77.65 2.6a2 2 0 0 1-.45 2.11L9 10.69a16 16 0 0 0 6.31 6.31l1.26-1.26a2 2 0 0 1 2.11-.45c.83.31 1.7.53 2.6.65A2 2 0 0 1 22 16.92Z" stroke="#FCD400" stroke-width="2"/>
+                                    </svg>
+                                    <span>
+                                        <a href="tel:+256741117264">+256-741-117-264</a> /
+                                        <a href="tel:+256393246551">+256 393-246-551</a>
+                                    </span>
+                                </li>
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="flex-shrink-0 mt-1">
+                                        <rect x="3" y="5" width="18" height="14" rx="2" stroke="#FCD400" stroke-width="2"/>
+                                        <path d="M3 7l9 6 9-6" stroke="#FCD400" stroke-width="2"/>
+                                    </svg>
+                                    <a href="mailto:info@techthings.it">info@techthings.it</a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Column 2: Training Tracks -->
+                        <div class="col-xl-3 col-lg-3 col-md-6">
+                            <h4 class="tt-footer-title">Training Tracks</h4>
+                            <ul class="tt-footer-links">
+                                <li><a href="/courses?track=functional">Odoo Functional Use</a></li>
+                                <li><a href="/courses?track=development">Odoo Development</a></li>
+                                <li><a href="/courses?track=development">Architecture &amp; Python ORM</a></li>
+                                <li><a href="/courses?track=functional">Accounting &amp; Core Apps</a></li>
+                                <li><a href="/courses?track=development">APIs, Owl JS &amp; Integrations</a></li>
+                                <li><a href="/courses?track=certification">Certifications &amp; Careers</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Column 3: Our Academy -->
+                        <div class="col-xl-2 col-lg-2 col-md-6">
+                            <h4 class="tt-footer-title">Our Academy</h4>
+                            <ul class="tt-footer-links">
+                                <li><a href="/">Home</a></li>
+                                <li><a href="/about">About Us</a></li>
+                                <li><a href="/courses">Course Catalog</a></li>
+                                <li><a href="/slides">eLearning Portal</a></li>
+                                <li><a href="/register">Enroll Now</a></li>
+                                <li><a href="/contactus">Contact Us</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Column 4: Get In Touch & Payment Methods -->
+                        <div class="col-xl-3 col-lg-3 col-md-6">
+                            <h4 class="tt-footer-title">Accepted Payments</h4>
+                            <p class="tt-footer-text mb-3">
+                                Enroll online seamlessly using Mobile Money or Debit/Credit Card.
+                            </p>
+                            <t t-call="theme_techthings_academy.payment_methods_strip" dark_mode="True"/>
+
+                            <div class="tt-footer-socials mt-3">
+                                <a href="/register" aria-label="Website">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" stroke="currentColor" stroke-width="1.8"/></svg>
+                                </a>
+                                <a href="mailto:info@techthings.it" aria-label="Email">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 7l9 6 9-6" stroke="currentColor" stroke-width="2"/></svg>
+                                </a>
+                                <a href="tel:+256741117264" aria-label="Phone">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.86 19.86 0 0 1 3.08 5.18 2 2 0 0 1 5.06 3h3a2 2 0 0 1 2 1.72c.12.9.34 1.77.65 2.6a2 2 0 0 1-.45 2.11L9 10.69a16 16 0 0 0 6.31 6.31l1.26-1.26a2 2 0 0 1 2.11-.45c.83.31 1.7.53 2.6.65A2 2 0 0 1 22 16.92Z" stroke="currentColor" stroke-width="2"/></svg>
+                                </a>
+                            </div>
+                            <div class="tt-partner-foot-card">
+                                <div class="small-label">Official Partner</div>
+                                <div class="main-label">Odoo Training Hub</div>
+                                <div class="small text-white-50">www.techthings.it/register</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Copyright Bar -->
+                    <div class="tt-footer-bottom">
+                        <div class="row align-items-center gy-2">
+                            <div class="col-md-7 text-center text-md-start">
+                                © 2026 Techthings Odoo Academy (techthings.it). All rights reserved.
+                            </div>
+                            <div class="col-md-5 text-center text-md-end">
+                                <a href="/about" class="me-3">About Academy</a>
+                                <a href="/register">Admissions &amp; Terms</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floating Scroll-To-Top Button -->
+                <button type="button" id="ttScrollTop" class="tt-scroll-top" aria-label="Scroll to top">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+        </xpath>
+    </template>
+</odoo>

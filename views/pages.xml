@@ -1,0 +1,725 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ========================================================== -->
+    <!-- /courses : Full Online Odoo Mastery Catalog & Search Page  -->
+    <!-- ========================================================== -->
+    <template id="courses_page" name="Techthings Academy Courses">
+        <t t-call="website.layout">
+            <div id="wrap" class="tt-academy-wrap">
+                <section class="tt-inner-hero">
+                    <div class="container" style="max-width: 1320px;">
+                        <div class="oe_structure" id="oe_structure_techthings_courses_hero">
+                            <span class="tg-sub-title">Official Odoo Online Curriculum</span>
+                            <h1>
+                                Explore <span class="tt-brush-yellow">Functional</span> &amp; <span class="tt-underline-orange">Developer</span> Courses
+                            </h1>
+                            <p class="mb-4" style="max-width: 720px;">
+                                Master Odoo online with structured eLearning modules, guided cloud sandboxes, and
+                                live mentor feedback. Click any course to view its full lesson-by-lesson outline.
+                            </p>
+                        </div>
+
+                        <!-- Filter & Search Bar -->
+                        <form action="/courses" method="get" class="row g-2 align-items-center mb-4">
+                            <div class="col-md-5">
+                                <input type="search" name="q" t-att-value="search_query" class="form-control rounded-pill px-4 py-2" placeholder="Filter by topic (e.g., ORM, Accounting, API, Studio)..."/>
+                            </div>
+                            <div class="col-md-4">
+                                <select name="track" class="form-select rounded-pill ps-4 pe-5 py-2">
+                                    <option value="all" t-att-selected="'selected' if active_track == 'all' else None">All Training Tracks</option>
+                                    <option value="functional" t-att-selected="'selected' if active_track == 'functional' else None">Odoo Functional Consultant &amp; User</option>
+                                    <option value="development" t-att-selected="'selected' if active_track == 'development' else None">Odoo Developer (Python &amp; API)</option>
+                                    <option value="certification" t-att-selected="'selected' if active_track == 'certification' else None">Deployment &amp; Certification</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <button type="submit" class="tg-btn w-100" style="padding: 11px 24px;">Filter Curriculum</button>
+                            </div>
+                        </form>
+
+                        <div class="d-flex align-items-center flex-wrap gap-2">
+                            <span class="small fw-semibold me-1" style="color: #111315;">Pay Tuition Online via:</span>
+                            <t t-call="theme_techthings_academy.payment_methods_strip"/>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="py-5" style="padding-top: 48px !important; padding-bottom: 60px !important;">
+                    <div class="container" style="max-width: 1320px;">
+                        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                            <div class="fw-semibold" style="color: #111315;">
+                                Showing <span style="color: #E08616;" t-out="total_count"/> Odoo mastery courses
+                                <t t-if="search_query"> matching "<span t-out="search_query"/>"</t>
+                            </div>
+                            <a href="/courses" t-if="search_query or active_track != 'all'" class="small fw-semibold" style="color: #E08616;">Reset Filters</a>
+                        </div>
+
+                        <div t-if="not courses" class="text-center py-5 border rounded-4" style="background: #FFFBEB; border-color: #EBD88C !important;">
+                            <h3 class="mb-2">No matching courses found</h3>
+                            <p class="mb-4">Try clearing your search filter or browse all Functional and Development modules.</p>
+                            <a href="/courses" class="tg-btn">View All Courses</a>
+                        </div>
+
+                        <div class="row g-4">
+                            <t t-foreach="courses" t-as="course">
+                                <div class="col-xl-3 col-lg-4 col-md-6 d-flex">
+                                    <div class="tt-course-card">
+                                        <div class="tt-course-thumb">
+                                            <a t-att-href="course['course_url']" class="tg-shine-wrap rounded-3">
+                                                <img t-att-src="course['thumb']" t-att-alt="course['title']"/>
+                                            </a>
+                                        </div>
+                                        <div class="tt-course-body">
+                                            <div class="tt-course-meta">
+                                                <a t-attf-href="/courses?track=#{course['track']}" class="tt-tag" t-out="course['track_label']"/>
+                                                <div class="tt-price">
+                                                    <del t-out="course['old_tuition']"/>
+                                                    <span t-out="course['tuition']"/>
+                                                </div>
+                                            </div>
+                                            <h5 class="tt-course-title">
+                                                <a t-att-href="course['course_url']" t-out="course['title']"/>
+                                            </h5>
+                                            <p class="small mb-3 tt-course-summary" style="line-height: 1.5;" t-out="course['summary']"/>
+                                            <ul class="tt-course-outline">
+                                                <t t-foreach="course['topics']" t-as="topic">
+                                                    <li t-out="topic"/>
+                                                </t>
+                                            </ul>
+                                            <div class="tt-course-author-row mt-auto">
+                                                <div class="tt-author">
+                                                    <img t-att-src="course['instructor_img']" t-att-alt="course['instructor']"/>
+                                                    <span t-out="course['instructor']"/>
+                                                </div>
+                                                <div class="tt-rating">
+                                                    <span class="star-gold">★</span>
+                                                    <span>(<t t-out="course['rating']"/>)</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="tt-course-footer">
+                                            <span t-out="course['modules']"/>
+                                            <span t-out="course['duration']"/>
+                                            <a t-att-href="course['course_url']" class="tt-card-cta">Open Course →</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </section>
+                <div class="oe_structure oe_empty" id="oe_structure_techthings_courses_drop"/>
+            </div>
+        </t>
+    </template>
+
+    <!-- ========================================================== -->
+    <!-- /about : Redesigned Techthings Odoo Academy Story & Blueprint -->
+    <!-- ========================================================== -->
+    <template id="about_page" name="About Techthings Odoo Academy">
+        <t t-call="website.layout">
+            <div id="wrap" class="tt-academy-wrap">
+                <div class="oe_structure" id="oe_structure_techthings_about_main">
+                <!-- Hero -->
+                <section class="tt-inner-hero">
+                    <div class="container" style="max-width: 1320px;">
+                        <div class="row align-items-center gy-4">
+                            <div class="col-lg-8">
+                                <span class="tg-sub-title">Simplicity for Productivity • Official Odoo Partner</span>
+                                <h1>
+                                    Built by <span class="tt-brush-yellow">Practitioners</span> to Help You <span class="tt-underline-orange">Master Odoo</span> Online
+                                </h1>
+                                <p class="mb-4" style="max-width: 720px;">
+                                    From our Kampala campus at Maria House, Bugolobi to learners across East Africa and
+                                    beyond, Techthings Odoo Academy bridges the gap between classroom ERP theory and
+                                    production deployments.
+                                </p>
+                                <div class="d-flex flex-wrap gap-3">
+                                    <a href="/slides" class="tg-btn">Explore eLearning Portal →</a>
+                                    <a href="/register" class="tg-btn-yellow">Enroll Today</a>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="p-4 rounded-4 bg-white border border-2 border-dark" style="box-shadow: 8px 8px 0 #F4A030;">
+                                    <div class="small fw-bold text-uppercase mb-2" style="color: #E08616;">Why Learners Trust Us</div>
+                                    <div class="d-grid gap-2">
+                                        <div><strong style="color: #111315;">500+</strong> Alumni Trained</div>
+                                        <div><strong style="color: #111315;">72+</strong> Structured eLearning Lessons</div>
+                                        <div><strong style="color: #111315;">100%</strong> Real Cloud Sandbox Labs</div>
+                                        <div><strong style="color: #111315;">2</strong> Mastery Tracks: Functional &amp; Dev</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Story + Studio Workshop -->
+                <section class="py-5" style="padding: 80px 0 60px !important;">
+                    <div class="container" style="max-width: 1320px;">
+                        <div class="row align-items-center gy-5">
+                            <div class="col-lg-6">
+                                <div class="position-relative">
+                                    <img src="/theme_techthings_academy/static/src/img/workshop_live.jpg?v=4" alt="Techthings Academy Kampala Workshop" class="img-fluid rounded-4 border border-2 border-dark" style="box-shadow: 10px 10px 0 #FCD400;"/>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <span class="tg-sub-title">Who We Are</span>
+                                <div class="tg-section-title">
+                                    <h2 class="title">
+                                        Real-World <span class="tt-brush-orange">ERP</span> Engineering Meets <span class="tt-underline-orange">Practical</span> Coaching
+                                    </h2>
+                                </div>
+                                <p class="mt-3">
+                                    Too many online courses stop at clicking demo buttons. As an active Official Odoo
+                                    Partner implementing Finance, Supply Chain, Manufacturing, and custom Python integrations
+                                    every day, Techthings teaches the exact workflows, code conventions, and troubleshooting
+                                    playbooks used on real client engagements.
+                                </p>
+                                <div class="row g-3 mt-3">
+                                    <div class="col-sm-6 d-flex">
+                                        <div class="p-3 rounded-4 border border-dark w-100 h-100" style="background: #FFFBEB;">
+                                            <h5 class="mb-1" style="font-family: 'Caveat', cursive; font-weight: 700; font-size: 27px;">Functional Mastery</h5>
+                                            <p class="small mb-0">Navigation, Lead-to-Cash, Inventory Routes, System Config, Studio &amp; Full Accounting.</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6 d-flex">
+                                        <div class="p-3 rounded-4 border border-dark w-100 h-100" style="background: #FFF3E0;">
+                                            <h5 class="mb-1" style="font-family: 'Caveat', cursive; font-weight: 700; font-size: 27px;">Developer Mastery</h5>
+                                            <p class="small mb-0">Module Architecture, Python ORM, REST &amp; Mobile Money APIs, Owl JS &amp; Cloud Ops.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4-Step Online Odoo Mastery Blueprint -->
+                <section class="py-5" style="background: #F6F6F7; padding: 80px 0 !important;">
+                    <div class="container" style="max-width: 1320px;">
+                        <div class="text-center mb-5">
+                            <span class="tg-sub-title">How You Learn Online</span>
+                            <div class="tg-section-title">
+                                <h2 class="title">
+                                    Our 4-Step <span class="tt-brush-yellow">Online Mastery</span> Blueprint
+                                </h2>
+                                <p class="mx-auto" style="max-width: 640px;">
+                                    Every course in our eLearning portal combines self-paced lessons with live cloud sandboxes.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="row g-4">
+                            <div class="col-lg-3 col-md-6 d-flex">
+                                <div class="tt-step-card">
+                                    <div class="tt-step-num">1</div>
+                                    <h4>Dedicated Cloud Sandbox</h4>
+                                    <p class="small mb-0">Receive your own live Odoo sandbox instance from day one to configure Sales, Accounting, and custom modules safely.</p>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6 d-flex">
+                                <div class="tt-step-card">
+                                    <div class="tt-step-num">2</div>
+                                    <h4>Structured eLearning Modules</h4>
+                                    <p class="small mb-0">Follow step-by-step online guides, architecture blueprints, and interactive quizzes inside our Odoo eLearning hub.</p>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6 d-flex">
+                                <div class="tt-step-card">
+                                    <div class="tt-step-num">3</div>
+                                    <h4>Real Business Capstones</h4>
+                                    <p class="small mb-0">Ship a multi-branch ERP configuration or production-ready custom addon reviewed line-by-line by senior mentors.</p>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6 d-flex">
+                                <div class="tt-step-card">
+                                    <div class="tt-step-num">4</div>
+                                    <h4>Certification &amp; Careers</h4>
+                                    <p class="small mb-0">Complete timed mock exams, earn your Techthings credential, and connect with partner hiring networks.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Functional vs Developer Comparison Matrix -->
+                <section class="py-5" style="padding: 64px 0 !important;">
+                    <div class="container" style="max-width: 1320px;">
+                        <div class="text-center mb-5">
+                            <span class="tg-sub-title">Choose Your Path</span>
+                            <div class="tg-section-title">
+                                <h2 class="title">
+                                    <span class="tt-underline-orange">Functional Consultant</span> vs. <span class="tt-brush-orange">Odoo Developer</span>
+                                </h2>
+                            </div>
+                        </div>
+                        <div class="row g-4">
+                            <div class="col-lg-6 d-flex">
+                                <div class="p-4 rounded-4 h-100 w-100 border border-2 border-dark d-flex flex-column" style="background: #FFFBEB; box-shadow: 8px 8px 0 #FCD400;">
+                                    <h3 style="font-family: 'Caveat', cursive; font-weight: 700; font-size: 36px;">Master Odoo Functional Use</h3>
+                                    <p class="small">Ideal for Accountants, Business Analysts, Operations Managers, and ERP Consultants.</p>
+                                    <ul class="list-unstyled d-grid gap-2 small fw-medium mb-4 flex-grow-1">
+                                        <li>✓ Navigation, Dashboards, Pivot &amp; Reporting Mastery</li>
+                                        <li>✓ Lead-to-Cash (CRM, Sales) &amp; Procure-to-Pay (Purchase, Stock)</li>
+                                        <li>✓ Access Rights, Record Rules, Automated Actions &amp; Odoo Studio</li>
+                                        <li>✓ Full Accounting: Tax Rules, Bank/MoMo Sync &amp; Valuation</li>
+                                    </ul>
+                                    <a href="/courses?track=functional" class="tg-btn align-self-start mt-auto">Browse Functional Courses →</a>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 d-flex">
+                                <div class="p-4 rounded-4 h-100 w-100 border border-2 border-dark d-flex flex-column" style="background: #FFF3E0; box-shadow: 8px 8px 0 #F4A030;">
+                                    <h3 style="font-family: 'Caveat', cursive; font-weight: 700; font-size: 36px;">Master Odoo Development</h3>
+                                    <p class="small">Ideal for Software Engineers, Python Developers, and Technical ERP Architects.</p>
+                                    <ul class="list-unstyled d-grid gap-2 small fw-medium mb-4 flex-grow-1">
+                                        <li>✓ Addon Scaffolding, Manifests, XPath Inheritance &amp; QWeb PDFs</li>
+                                        <li>✓ Relational Models, Wizards, @api Decorators &amp; PostgreSQL Tuning</li>
+                                        <li>✓ REST/JSON APIs, Mobile Money / Visa Webhooks &amp; Owl JS</li>
+                                        <li>✓ Production Docker/Nginx Deployment &amp; Automated Testing</li>
+                                    </ul>
+                                    <a href="/courses?track=development" class="tg-btn-dark align-self-start mt-auto">Browse Developer Courses →</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Accepted Payment Methods Banner -->
+                        <div class="mt-5 p-4 rounded-4 d-flex justify-content-between align-items-center flex-wrap gap-3 text-white" style="background: #1E2125; border: 2px solid #111315;">
+                            <div>
+                                <h4 class="text-white mb-1" style="font-family: 'Caveat', cursive; font-weight: 700; font-size: 32px;">Flexible Online Enrollment &amp; Payments</h4>
+                                <p class="small mb-0" style="color: #DCDDE0;">Enroll from anywhere using MTN Mobile Money, Airtel Money, Visa, or Debit/Credit Card.</p>
+                            </div>
+                            <t t-call="theme_techthings_academy.payment_methods_strip" dark_mode="True"/>
+                        </div>
+
+                        <!-- Official Program Brochure Gallery -->
+                        <div class="mt-5 pt-4">
+                            <div class="text-center mb-4">
+                                <span class="tg-sub-title">Academy Prospectus</span>
+                                <div class="tg-section-title">
+                                    <h2 class="title">Official Program Overview</h2>
+                                </div>
+                            </div>
+                            <div class="row g-4">
+                                <div class="col-md-3 col-sm-6 d-flex">
+                                    <div class="tt-brochure-card h-100 w-100">
+                                        <img src="/theme_techthings_academy/static/src/img/brochure/1.png" alt="Techthings Odoo Academy Overview"/>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 col-sm-6 d-flex">
+                                    <div class="tt-brochure-card h-100 w-100">
+                                        <img src="/theme_techthings_academy/static/src/img/brochure/2.png" alt="Master Odoo As a Developer"/>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 col-sm-6 d-flex">
+                                    <div class="tt-brochure-card h-100 w-100">
+                                        <img src="/theme_techthings_academy/static/src/img/brochure/3.png" alt="Master Odoo As a Functional Consultant"/>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 col-sm-6 d-flex">
+                                    <div class="tt-brochure-card h-100 w-100">
+                                        <img src="/theme_techthings_academy/static/src/img/brochure/4.png" alt="Enroll at Techthings Academy"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                </div>
+                <div class="oe_structure oe_empty" id="oe_structure_techthings_about_drop"/>
+            </div>
+        </t>
+    </template>
+
+    <!-- ========================================================== -->
+    <!-- /register : Interactive Enrollment & Payment Form          -->
+    <!-- ========================================================== -->
+    <template id="register_page" name="Enroll at Techthings Odoo Academy">
+        <t t-call="website.layout">
+            <div id="wrap" class="tt-academy-wrap">
+                <section class="tt-inner-hero">
+                    <div class="container" style="max-width: 1320px;">
+                        <div class="oe_structure" id="oe_structure_techthings_register_hero">
+                            <span class="tg-sub-title">Admissions Open • Kampala &amp; Online</span>
+                            <h1>
+                                Start Your <span class="tt-brush-yellow">Odoo Journey</span> <span class="tt-underline-orange">Today</span>
+                            </h1>
+                            <p style="max-width: 680px;">
+                                Reserve your seat in our next Odoo Functional Consultant or Odoo Developer cohort
+                                and choose your preferred online payment method.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="py-5" style="padding: 56px 0 60px !important;">
+                    <div class="container" style="max-width: 1320px;">
+                        <div class="row g-5 align-items-start">
+                            <div class="col-lg-7">
+                                <div t-if="submitted" class="tt-form-card text-center py-5">
+                                    <div class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle" style="width: 72px; height: 72px; background: #F4A030; border: 2px solid #111315; color: #111315; font-size: 32px; font-weight: 800;">✓</div>
+                                    <span class="tg-sub-title">Enrollment Received</span>
+                                    <h2 class="mb-3" style="font-family: 'Caveat', cursive; font-weight: 700; font-size: 40px;">Welcome to Techthings Odoo Academy!</h2>
+                                    <p class="mb-3">
+                                        Thank you, <strong t-out="form_data.get('full_name')"/>. Your enrollment request has been recorded
+                                        with reference <strong style="color: #E08616;" t-out="ref_code"/>.
+                                    </p>
+                                    <p class="small text-muted mb-4">
+                                        Our admissions desk at Maria House, Bugolobi will send your onboarding link and
+                                        payment instructions (<strong t-out="form_data.get('payment_method', 'mobile_money_mtn')"/>) to
+                                        <strong t-out="form_data.get('phone')"/> and <strong t-out="form_data.get('email')"/>.
+                                    </p>
+                                    <div class="d-flex justify-content-center gap-3 flex-wrap">
+                                        <a href="/slides" class="tg-btn">Open eLearning Portal →</a>
+                                        <a href="/" class="tg-btn-yellow">Back to Home</a>
+                                    </div>
+                                </div>
+
+                                <div t-else="" class="tt-form-card">
+                                    <h3 class="mb-1">Academy Registration &amp; Payment</h3>
+                                    <p class="small text-muted mb-4">Complete the form below to enroll in Functional or Development online training.</p>
+
+                                    <div t-if="error_msg" class="alert alert-warning border-dark" role="alert" t-out="error_msg"/>
+
+                                    <form action="/register" method="post">
+                                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                        <div class="row g-3">
+                                            <div class="col-md-6">
+                                                <label for="full_name">Full Name *</label>
+                                                <input type="text" id="full_name" name="full_name" class="form-control" required="required" placeholder="e.g. Samuel Okello" t-att-value="form_data.get('full_name', '')"/>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="email">Email Address *</label>
+                                                <input type="email" id="email" name="email" class="form-control" required="required" placeholder="you@company.com" t-att-value="form_data.get('email', '')"/>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="phone">Phone / WhatsApp Number *</label>
+                                                <input type="text" id="phone" name="phone" class="form-control" required="required" placeholder="+256 7XX XXX XXX" t-att-value="form_data.get('phone', '')"/>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="track">Training Track *</label>
+                                                <select id="track" name="track" class="form-select">
+                                                    <option value="functional" t-att-selected="'selected' if selected_track == 'functional' else None">Master Odoo Functional Consultant &amp; User</option>
+                                                    <option value="development" t-att-selected="'selected' if selected_track in ('development', 'developer') else None">Master Odoo Developer (Python, ORM &amp; API)</option>
+                                                    <option value="certification" t-att-selected="'selected' if selected_track == 'certification' else None">Deployment &amp; Odoo Certification Prep</option>
+                                                    <option value="workshop" t-att-selected="'selected' if selected_track == 'workshop' else None">Free Discovery Workshop</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="course">Specific Course Focus</label>
+                                                <select id="course" name="course" class="form-select">
+                                                    <option value="">Full Track Bundle (Recommended)</option>
+                                                    <t t-foreach="courses" t-as="c">
+                                                        <option t-att-value="c['slug']" t-att-selected="'selected' if selected_course == c['slug'] else None" t-out="c['title']"/>
+                                                    </t>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="learning_mode">Preferred Learning Format</label>
+                                                <select id="learning_mode" name="learning_mode" class="form-select">
+                                                    <option value="online">Online eLearning + Live Mentor Labs</option>
+                                                    <option value="hybrid">Hybrid (Bugolobi Campus + Live Stream)</option>
+                                                    <option value="in_person">In-Person at Maria House, Bugolobi</option>
+                                                    <option value="corporate">Corporate Team Bootcamp</option>
+                                                </select>
+                                            </div>
+
+                                            <!-- Preferred Payment Method with Icons -->
+                                            <div class="col-12">
+                                                <label class="d-block mb-2">Preferred Payment Method *</label>
+                                                <div class="row g-2">
+                                                    <div class="col-md-4">
+                                                        <label for="pay_mtn" t-attf-class="tt-pay-option-card d-flex align-items-center gap-2 w-100 mb-0 #{selected_payment == 'mobile_money_mtn' and 'is-selected' or ''}">
+                                                            <input type="radio" id="pay_mtn" name="payment_method" value="mobile_money_mtn" t-att-checked="'checked' if selected_payment == 'mobile_money_mtn' else False"/>
+                                                            <svg viewBox="0 0 32 22" width="28" height="19" fill="none" aria-hidden="true"><rect x="0.75" y="0.75" width="30.5" height="20.5" rx="4" fill="#FCD400" stroke="#111315" stroke-width="1.5"/><rect x="4" y="4" width="9" height="14" rx="2" fill="#111315"/><circle cx="8.5" cy="14.5" r="1.1" fill="#FCD400"/><path d="M16 9h11M16 13h8" stroke="#111315" stroke-width="2" stroke-linecap="round"/></svg>
+                                                            <span class="small fw-bold">MTN MoMo</span>
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <label for="pay_airtel" t-attf-class="tt-pay-option-card d-flex align-items-center gap-2 w-100 mb-0 #{selected_payment == 'mobile_money_airtel' and 'is-selected' or ''}">
+                                                            <input type="radio" id="pay_airtel" name="payment_method" value="mobile_money_airtel" t-att-checked="'checked' if selected_payment == 'mobile_money_airtel' else False"/>
+                                                            <svg viewBox="0 0 32 22" width="28" height="19" fill="none" aria-hidden="true"><rect x="0.75" y="0.75" width="30.5" height="20.5" rx="4" fill="#F4A030" stroke="#111315" stroke-width="1.5"/><rect x="4" y="4" width="9" height="14" rx="2" fill="#111315"/><circle cx="8.5" cy="14.5" r="1.1" fill="#F4A030"/><path d="M16 9h11M16 13h8" stroke="#111315" stroke-width="2" stroke-linecap="round"/></svg>
+                                                            <span class="small fw-bold">Airtel Money</span>
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <label for="pay_visa" t-attf-class="tt-pay-option-card d-flex align-items-center gap-2 w-100 mb-0 #{selected_payment == 'visa_mastercard' and 'is-selected' or ''}">
+                                                            <input type="radio" id="pay_visa" name="payment_method" value="visa_mastercard" t-att-checked="'checked' if selected_payment == 'visa_mastercard' else False"/>
+                                                            <svg viewBox="0 0 36 22" width="30" height="19" fill="none" aria-hidden="true"><rect x="0.75" y="0.75" width="34.5" height="20.5" rx="4" fill="#1E2125" stroke="#111315" stroke-width="1.5"/><rect x="4" y="6" width="6" height="4.5" rx="1" fill="#FCD400"/><text x="13" y="15" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="8.5" fill="#FFFFFF">VISA</text></svg>
+                                                            <span class="small fw-bold">Visa / Card</span>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-12">
+                                                <label for="experience_level">Current Odoo / Technical Experience</label>
+                                                <select id="experience_level" name="experience_level" class="form-select">
+                                                    <option value="beginner">New to Odoo — Starting Fresh</option>
+                                                    <option value="user">Current ERP / Odoo Business User</option>
+                                                    <option value="developer">Python / Web Developer Switching to Odoo</option>
+                                                    <option value="consultant">Experienced Consultant Deepening Odoo Mastery</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-12">
+                                                <label for="notes">Learning Goals or Company Details</label>
+                                                <textarea id="notes" name="notes" rows="3" class="form-control" placeholder="Share any specific modules (Accounting, Inventory, ORM, API integrations) or team size..."><t t-out="form_data.get('notes', '')"/></textarea>
+                                            </div>
+                                            <div class="col-12 pt-2">
+                                                <button type="submit" class="tg-btn w-100 justify-content-center">Complete Enrollment →</button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-5">
+                                <div class="oe_structure" id="oe_structure_techthings_register_sidebar">
+                                    <div class="p-4 rounded-4 border border-dark mb-4" style="background: #FFFBEB; box-shadow: 6px 6px 0 #FCD400;">
+                                        <span class="tg-sub-title">Kampala Training Hub</span>
+                                        <h4 class="mb-3" style="font-family: 'Caveat', cursive; font-weight: 700; font-size: 30px;">Visit or Call Admissions</h4>
+                                        <p class="mb-3">
+                                            <strong>Our Location:</strong><br/>
+                                            Maria House, Off Kataza Cl, Bugolobi, Kampala Uganda
+                                        </p>
+                                        <p class="mb-3">
+                                            <strong>Phone &amp; WhatsApp:</strong><br/>
+                                            +256-741-117-264<br/>
+                                            +256 393-246-551
+                                        </p>
+                                        <p class="mb-3">
+                                            <strong>Email Us:</strong><br/>
+                                            <a href="mailto:info@techthings.it" style="color: #E08616; font-weight: 700;">info@techthings.it</a>
+                                        </p>
+                                        <div class="small fw-bold mb-2">Accepted Payment Channels:</div>
+                                        <t t-call="theme_techthings_academy.payment_methods_strip"/>
+                                    </div>
+
+                                    <div class="p-4 rounded-4 text-white" style="background: #1E2125; border: 2px solid #111315;">
+                                        <h5 class="text-white mb-2" style="font-family: 'Caveat', cursive; font-weight: 700; font-size: 28px;">Official Odoo Partner Advantage</h5>
+                                        <p class="small mb-3" style="color: #DCDDE0;">
+                                            Every cohort includes a dedicated Odoo cloud sandbox, online eLearning access,
+                                            certification guidance, and career placement support.
+                                        </p>
+                                        <img src="/theme_techthings_academy/static/src/img/brochure/4.png" alt="Enroll at Techthings Academy" class="img-fluid rounded-3"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <div class="oe_structure oe_empty" id="oe_structure_techthings_register_drop"/>
+            </div>
+        </t>
+    </template>
+
+    <!-- ========================================================== -->
+    <!-- /contactus : Techthings Odoo Academy Branded Contact Page  -->
+    <!-- ========================================================== -->
+    <template id="contact_page" name="Contact Techthings Odoo Academy">
+        <t t-call="website.layout">
+            <div id="wrap" class="tt-academy-wrap">
+                <!-- Hero -->
+                <div class="oe_structure" id="oe_structure_techthings_contact_hero">
+                <section class="tt-inner-hero">
+                    <div class="container" style="max-width: 1320px;">
+                        <span class="tg-sub-title">Admissions &amp; Corporate ERP Desk • Kampala &amp; Online</span>
+                        <h1>
+                            Get In <span class="tt-brush-yellow">Touch</span> With <span class="tt-underline-orange">Techthings</span>
+                        </h1>
+                        <p class="mb-0" style="max-width: 720px;">
+                            Have questions about our Functional Consultant or Python Developer cohorts,
+                            corporate ERP team training, cloud sandboxes, or Mobile Money / Card tuition?
+                            Reach our Kampala &amp; online mentorship team directly below.
+                        </p>
+                    </div>
+                </section>
+                </div>
+
+                <!-- 3 Equal Contact Channel Cards + Inquiry Form & Quick FAQ -->
+                <section class="py-5" style="padding: 56px 0 60px !important;">
+                    <div class="container" style="max-width: 1320px;">
+                        <!-- Row 1: 3 Equal-Height Contact Cards -->
+                        <div class="oe_structure" id="oe_structure_techthings_contact_cards">
+                        <div class="row g-4 mb-5">
+                            <div class="col-lg-4 col-md-6 d-flex">
+                                <div class="tt-contact-card">
+                                    <div class="tt-contact-icon theme-yellow">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                            <path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z" stroke="currentColor" stroke-width="2"/>
+                                            <circle cx="12" cy="9.5" r="2.2" fill="currentColor"/>
+                                        </svg>
+                                    </div>
+                                    <h4>Visit Kampala Campus</h4>
+                                    <p class="mb-2">Maria House, Off Kataza Cl,<br/>Bugolobi, Kampala Uganda</p>
+                                    <div class="tt-contact-meta">Mon – Sat: 8:30 AM – 6:00 PM EAT</div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-4 col-md-6 d-flex">
+                                <div class="tt-contact-card">
+                                    <div class="tt-contact-icon theme-orange">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.86 19.86 0 0 1 3.08 5.18 2 2 0 0 1 5.06 3h3a2 2 0 0 1 2 1.72c.12.9.34 1.77.65 2.6a2 2 0 0 1-.45 2.11L9 10.69a16 16 0 0 0 6.31 6.31l1.26-1.26a2 2 0 0 1 2.11-.45c.83.31 1.7.53 2.6.65A2 2 0 0 1 22 16.92Z" stroke="currentColor" stroke-width="2"/>
+                                        </svg>
+                                    </div>
+                                    <h4>Call or WhatsApp Us</h4>
+                                    <p class="mb-2">
+                                        <a href="tel:+256741117264">+256-741-117-264</a><br/>
+                                        <a href="tel:+256393246551">+256 393-246-551</a>
+                                    </p>
+                                    <div class="tt-contact-meta">Direct admissions &amp; cohort scheduling desk</div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-4 col-md-12 d-flex">
+                                <div class="tt-contact-card">
+                                    <div class="tt-contact-icon theme-charcoal">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                            <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
+                                            <path d="M3 7l9 6 9-6" stroke="currentColor" stroke-width="2"/>
+                                        </svg>
+                                    </div>
+                                    <h4>Email Admissions</h4>
+                                    <p class="mb-2">
+                                        <a href="mailto:info@techthings.it">info@techthings.it</a>
+                                    </p>
+                                    <div class="tt-contact-meta">Syllabus requests, corporate training &amp; partner inquiries</div>
+                                </div>
+                            </div>
+                        </div>
+                        </div>
+
+                        <!-- Row 2: Inquiry Form & Campus FAQ Sidebar -->
+                        <div class="row g-5 align-items-stretch">
+                            <div class="col-lg-7 d-flex">
+                                <div t-if="submitted" class="tt-form-card w-100 text-center py-5 d-flex flex-column justify-content-center align-items-center">
+                                    <div class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle" style="width: 72px; height: 72px; background: #F4A030; border: 2px solid #111315; color: #111315; font-size: 32px; font-weight: 800;">✓</div>
+                                    <span class="tg-sub-title">Message Sent</span>
+                                    <h2 class="mb-3" style="font-family: 'Caveat', cursive; font-weight: 700; font-size: 42px;">Thank You For Reaching Out!</h2>
+                                    <p class="mb-3" style="max-width: 500px;">
+                                        Thank you, <strong t-out="form_data.get('full_name')"/>. Your inquiry has been logged
+                                        under reference <strong style="color: #E08616;" t-out="ref_code"/>.
+                                    </p>
+                                    <p class="small text-muted mb-4" style="max-width: 480px;">
+                                        Our Bugolobi admissions &amp; mentorship team will reply to <strong t-out="form_data.get('email')"/> within one business day.
+                                    </p>
+                                    <div class="d-flex justify-content-center gap-3 flex-wrap">
+                                        <a href="/courses" class="tg-btn">Browse Courses →</a>
+                                        <a href="/slides" class="tg-btn-yellow">Open eLearning Portal</a>
+                                    </div>
+                                </div>
+
+                                <div t-else="" class="tt-form-card w-100">
+                                    <h3 class="mb-1">Send Us a Direct Inquiry</h3>
+                                    <p class="small text-muted mb-4">Tell us which Odoo skills or corporate implementation goals you want to discuss.</p>
+
+                                    <div t-if="error_msg" class="alert alert-warning border-dark" role="alert" t-out="error_msg"/>
+
+                                    <form action="/contactus" method="post">
+                                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                        <div class="row g-3">
+                                            <div class="col-md-6">
+                                                <label for="contact_full_name">Full Name *</label>
+                                                <input type="text" id="contact_full_name" name="full_name" class="form-control" required="required" placeholder="e.g. Samuel Okello" t-att-value="form_data.get('full_name', '')"/>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="contact_email">Email Address *</label>
+                                                <input type="email" id="contact_email" name="email" class="form-control" required="required" placeholder="you@company.com" t-att-value="form_data.get('email', '')"/>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="contact_phone">Phone / WhatsApp Number</label>
+                                                <input type="text" id="contact_phone" name="phone" class="form-control" placeholder="+256 7XX XXX XXX" t-att-value="form_data.get('phone', '')"/>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="contact_topic">Inquiry Topic</label>
+                                                <select id="contact_topic" name="topic" class="form-select">
+                                                    <option value="admissions">Course Admissions &amp; Tuition</option>
+                                                    <option value="functional">Odoo Functional Training Track</option>
+                                                    <option value="development">Odoo Developer Training Track</option>
+                                                    <option value="corporate">Corporate Team Bootcamp</option>
+                                                    <option value="partnership">Official Partner &amp; Consulting</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-12">
+                                                <label for="contact_subject">Subject *</label>
+                                                <input type="text" id="contact_subject" name="subject" class="form-control" required="required" placeholder="How can our Odoo mentors help?" t-att-value="form_data.get('subject', '')"/>
+                                            </div>
+                                            <div class="col-12">
+                                                <label for="contact_message">Your Message *</label>
+                                                <textarea id="contact_message" name="message" rows="4" class="form-control" required="required" placeholder="Share your background, target modules (Accounting, Inventory, ORM, APIs), or cohort dates..."><t t-out="form_data.get('message', '')"/></textarea>
+                                            </div>
+                                            <div class="col-12 pt-2">
+                                                <button type="submit" class="tg-btn w-100 justify-content-center">Send Message →</button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-5">
+                                <div class="oe_structure d-flex flex-column gap-4 h-100" id="oe_structure_techthings_contact_sidebar">
+                                <!-- Bugolobi Campus + Payment Card -->
+                                <div class="p-4 rounded-4 border border-dark" style="background: #FFFBEB; border-width: 1.5px !important; box-shadow: 6px 6px 0 #FCD400;">
+                                    <span class="tg-sub-title">Kampala &amp; Online Access</span>
+                                    <h4 class="mb-2" style="font-family: 'Caveat', cursive; font-weight: 700; font-size: 32px;">Maria House, Bugolobi</h4>
+                                    <p class="small mb-3">
+                                        Walk in for weekday admissions consultations off Kataza Close in Bugolobi, Kampala —
+                                        or join live instructor-led cohorts and 24/7 cloud sandboxes online from anywhere.
+                                    </p>
+                                    <div class="small fw-bold mb-2">Accepted Tuition Channels:</div>
+                                    <t t-call="theme_techthings_academy.payment_methods_strip"/>
+                                </div>
+
+                                <!-- Quick Admissions FAQ Accordion -->
+                                <div class="p-4 rounded-4 border border-dark bg-white flex-grow-1" style="border-width: 1.5px !important; box-shadow: 6px 6px 0 #F4A030;">
+                                    <h4 class="mb-3" style="font-family: 'Caveat', cursive; font-weight: 700; font-size: 32px;">Quick Admissions FAQ</h4>
+                                    <div class="accordion tt-faq-accordion" id="ttContactFaqAccordion">
+                                        <div class="accordion-item">
+                                            <h2 class="accordion-header">
+                                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#ttFaq1" aria-expanded="true" aria-controls="ttFaq1">
+                                                    Do courses include a live Odoo sandbox?
+                                                </button>
+                                            </h2>
+                                            <div id="ttFaq1" class="accordion-collapse collapse show" data-bs-parent="#ttContactFaqAccordion">
+                                                <div class="accordion-body small">
+                                                    Yes! Every online and campus learner gets a dedicated Odoo cloud sandbox for Functional configuration and Python/ORM labs.
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="accordion-item">
+                                            <h2 class="accordion-header">
+                                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ttFaq2" aria-expanded="false" aria-controls="ttFaq2">
+                                                    Can we train our whole company ERP team?
+                                                </button>
+                                            </h2>
+                                            <div id="ttFaq2" class="accordion-collapse collapse" data-bs-parent="#ttContactFaqAccordion">
+                                                <div class="accordion-body small">
+                                                    Yes. We run tailored private bootcamps for finance, warehouse, sales, and in-house technical teams on your real workflows.
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="accordion-item">
+                                            <h2 class="accordion-header">
+                                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ttFaq3" aria-expanded="false" aria-controls="ttFaq3">
+                                                    How can I pay tuition online?
+                                                </button>
+                                            </h2>
+                                            <div id="ttFaq3" class="accordion-collapse collapse" data-bs-parent="#ttContactFaqAccordion">
+                                                <div class="accordion-body small">
+                                                    Tuition can be settled via MTN MoMo, Airtel Money, Visa, or Debit/Credit Card via our enrollment desk.
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <div class="oe_structure oe_empty" id="oe_structure_techthings_contact_drop"/>
+            </div>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="240" height="75" role="img" aria-label="Techthings Odoo Academy">
+  <!-- Lightning Bolt Mark -->
+  <polygon points="108,14 26,104 68,120" fill="#F4A030"/>
+  <polygon points="86,84 128,100 46,190" fill="#FCD400"/>
+  <!-- "techthings" white wordmark -->
+  <text x="155" y="102" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="68" letter-spacing="-2.5" fill="#FFFFFF">techthings</text>
+  <!-- Yellow brush stroke behind "Odoo Academy" -->
+  <rect x="165" y="114" width="320" height="36" rx="18" fill="#FCD400" transform="rotate(-1.2 325 132)"/>
+  <rect x="180" y="138" width="275" height="22" rx="11" fill="#F4A030" transform="rotate(-0.8 317 149)"/>
+  <!-- "Odoo [Cap] Academy" dark text on yellow -->
+  <text x="192" y="147" font-family="'Caveat', cursive" font-weight="700" font-size="37" fill="#111315">Odoo</text>
+  <!-- Graduation cap -->
+  <g transform="translate(292,118) scale(0.95)">
+    <polygon points="24,6 48,15 24,24 0,15" fill="#111315"/>
+    <path d="M10,19 L10,30 C10,33 38,33 38,30 L38,19 L24,25 Z" fill="#4C4C4C"/>
+    <line x1="6" y1="17" x2="6" y2="33" stroke="#111315" stroke-width="2.5"/>
+    <circle cx="6" cy="34" r="2.5" fill="#111315"/>
+  </g>
+  <text x="348" y="147" font-family="'Caveat', cursive" font-weight="700" font-size="37" fill="#111315">Academy</text>
+</svg>
