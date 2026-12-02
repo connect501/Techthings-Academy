@@ -1,41 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Reusable Payment Method Icons Strip: Mobile Money (MTN MoMo / Airtel) & Visa / Mastercard -->
+    <!-- Reusable Payment Method Official Logo Grid: MTN MoMo, Airtel Money, Visa & Mastercard -->
     <template id="payment_methods_strip" name="Techthings Accepted Payment Methods">
-        <div t-attf-class="tt-payment-badges #{dark_mode and 'tt-pay-dark' or ''}">
-            <span class="tt-pay-chip" title="MTN Mobile Money">
-                <svg viewBox="0 0 32 22" width="28" height="19" fill="none" aria-hidden="true">
-                    <rect x="0.75" y="0.75" width="30.5" height="20.5" rx="4" fill="#FCD400" stroke="#111315" stroke-width="1.5"/>
-                    <rect x="4" y="4" width="9" height="14" rx="2" fill="#111315"/>
-                    <circle cx="8.5" cy="14.5" r="1.1" fill="#FCD400"/>
-                    <path d="M16 9h11M16 13h8" stroke="#111315" stroke-width="2" stroke-linecap="round"/>
-                </svg>
-                <span>MTN MoMo</span>
-            </span>
-            <span class="tt-pay-chip" title="Airtel Money">
-                <svg viewBox="0 0 32 22" width="28" height="19" fill="none" aria-hidden="true">
-                    <rect x="0.75" y="0.75" width="30.5" height="20.5" rx="4" fill="#F4A030" stroke="#111315" stroke-width="1.5"/>
-                    <rect x="4" y="4" width="9" height="14" rx="2" fill="#111315"/>
-                    <circle cx="8.5" cy="14.5" r="1.1" fill="#F4A030"/>
-                    <path d="M16 9h11M16 13h8" stroke="#111315" stroke-width="2" stroke-linecap="round"/>
-                </svg>
-                <span>Airtel Money</span>
-            </span>
-            <span class="tt-pay-chip" title="Visa Card">
-                <svg viewBox="0 0 36 22" width="32" height="19" fill="none" aria-hidden="true">
-                    <rect x="0.75" y="0.75" width="34.5" height="20.5" rx="4" fill="#1E2125" stroke="#111315" stroke-width="1.5"/>
-                    <rect x="4" y="6" width="6" height="4.5" rx="1" fill="#FCD400"/>
-                    <text x="13" y="15" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="8.5" letter-spacing="0.4" fill="#FFFFFF">VISA</text>
-                </svg>
-            </span>
-            <span class="tt-pay-chip" title="Debit / Credit Card">
-                <svg viewBox="0 0 36 22" width="32" height="19" fill="none" aria-hidden="true">
-                    <rect x="0.75" y="0.75" width="34.5" height="20.5" rx="4" fill="#1E2125" stroke="#111315" stroke-width="1.5"/>
-                    <circle cx="14.5" cy="11" r="5.2" fill="#F4A030"/>
-                    <circle cx="21.5" cy="11" r="5.2" fill="#FCD400" fill-opacity="0.88"/>
-                </svg>
-                <span>Card</span>
-            </span>
+        <div t-attf-class="tt-payment-badges #{dark_mode and 'tt-pay-dark' or ''}" aria-label="Accepted payment methods">
+            <div class="tt-pay-logo-card" title="MTN Mobile Money (MoMo)">
+                <img src="/theme_techthings_academy/static/src/img/payments/mtn_yellow.png" alt="MTN MoMo" class="tt-pay-img tt-pay-img-mtn" loading="lazy"/>
+            </div>
+            <div class="tt-pay-logo-card" title="Airtel Money">
+                <img src="/theme_techthings_academy/static/src/img/payments/airtel.png" alt="Airtel Money" class="tt-pay-img" loading="lazy"/>
+            </div>
+            <div class="tt-pay-logo-card" title="Visa Card">
+                <img src="/theme_techthings_academy/static/src/img/payments/visa.png" alt="Visa" class="tt-pay-img tt-pay-img-visa" loading="lazy"/>
+            </div>
+            <div class="tt-pay-logo-card" title="Mastercard">
+                <img src="/theme_techthings_academy/static/src/img/payments/mastercard.png" alt="Mastercard" class="tt-pay-img" loading="lazy"/>
+            </div>
         </div>
     </template>
 

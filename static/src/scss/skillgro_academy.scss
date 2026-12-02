@@ -298,42 +298,69 @@ html, body, #wrapwrap {
 }
 
 // ======================================================
-// Payment Badges Strip (Mobile Money & Visa / Card)
+// Payment Badges Grid (Official MTN MoMo, Airtel, Visa & Mastercard Logos)
 // ======================================================
 .tt-payment-badges {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+    max-width: 360px;
 
-    .tt-pay-chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
+    .tt-pay-logo-card {
         background: #FFFFFF;
-        border: 1px solid var(--tg-border-subtle);
-        border-radius: 8px;
-        padding: 4px 10px;
-        font-family: var(--tg-font-body);
-        font-size: 12px;
-        font-weight: 600;
-        color: var(--tg-ink);
-        line-height: 1.2;
+        border: 1.5px solid var(--tg-ink);
+        border-radius: 10px;
+        height: 48px;
+        padding: 7px 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 2px 3px 0 rgba(17, 19, 21, 0.14);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 
-        svg {
-            height: 18px;
+        &:hover {
+            transform: translateY(-2px);
+            border-color: var(--tg-theme-primary);
+            box-shadow: 3px 4px 0 var(--tg-theme-secondary);
+        }
+
+        .tt-pay-img {
+            max-height: 30px;
+            max-width: 100%;
             width: auto;
-            flex-shrink: 0;
+            height: auto;
+            object-fit: contain;
+            display: block;
+
+            &.tt-pay-img-mtn {
+                max-height: 32px;
+                border-radius: 5px;
+            }
+
+            &.tt-pay-img-visa {
+                max-height: 18px;
+            }
         }
     }
 
     &.tt-pay-dark {
-        .tt-pay-chip {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(255, 255, 255, 0.2);
-            color: #FFFFFF;
+        .tt-pay-logo-card {
+            background: #FFFFFF;
+            border-color: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+
+            &:hover {
+                border-color: var(--tg-theme-secondary);
+                box-shadow: 0 8px 18px rgba(252, 212, 0, 0.22);
+            }
         }
     }
+}
+
+.tt-slides-enroll-box .tt-payment-badges {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 100%;
 }
 
 // ======================================================
@@ -2876,24 +2903,71 @@ form.oe_signup_form {
 .tt-pay-option-card {
     border: 1.5px solid #D0D2D6;
     border-radius: 12px;
-    padding: 12px 14px;
-    background: #FAFAFB;
+    padding: 10px 12px;
+    min-height: 58px;
+    background: #FFFFFF;
     cursor: pointer;
     transition: all 0.2s ease;
 
-    svg, span {
+    svg, span, img {
         pointer-events: none;
     }
 
     input[type="radio"] {
         accent-color: var(--tg-theme-primary-dark);
         cursor: pointer;
+        flex-shrink: 0;
+    }
+
+    .tt-pay-opt-sub {
+        font-family: var(--tg-font-body);
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--tg-slate);
+    }
+
+    .tt-pay-opt-logo {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #FAFAFB;
+        border: 1px solid #E5E7EB;
+        border-radius: 8px;
+        padding: 4px 8px;
+        height: 36px;
+
+        img {
+            max-height: 26px;
+            width: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        &.tt-pay-opt-logo-dual {
+            gap: 6px;
+
+            img:first-child {
+                max-height: 14px;
+            }
+            img:last-child {
+                max-height: 22px;
+            }
+        }
     }
 
     &.is-selected {
         border-color: var(--tg-ink);
         background: var(--tg-cream);
         box-shadow: 4px 4px 0 var(--tg-theme-secondary);
+
+        .tt-pay-opt-sub {
+            color: var(--tg-ink);
+        }
+
+        .tt-pay-opt-logo {
+            background: #FFFFFF;
+            border-color: var(--tg-ink);
+        }
     }
 }
 

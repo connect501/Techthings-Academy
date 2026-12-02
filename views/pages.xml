@@ -424,29 +424,42 @@
                                                 </select>
                                             </div>
 
-                                            <!-- Preferred Payment Method with Icons -->
+                                            <!-- Preferred Payment Method with Official Provider Logos -->
                                             <div class="col-12">
                                                 <label class="d-block mb-2">Preferred Payment Method *</label>
                                                 <div class="row g-2">
-                                                    <div class="col-md-4">
-                                                        <label for="pay_mtn" t-attf-class="tt-pay-option-card d-flex align-items-center gap-2 w-100 mb-0 #{selected_payment == 'mobile_money_mtn' and 'is-selected' or ''}">
-                                                            <input type="radio" id="pay_mtn" name="payment_method" value="mobile_money_mtn" t-att-checked="'checked' if selected_payment == 'mobile_money_mtn' else False"/>
-                                                            <svg viewBox="0 0 32 22" width="28" height="19" fill="none" aria-hidden="true"><rect x="0.75" y="0.75" width="30.5" height="20.5" rx="4" fill="#FCD400" stroke="#111315" stroke-width="1.5"/><rect x="4" y="4" width="9" height="14" rx="2" fill="#111315"/><circle cx="8.5" cy="14.5" r="1.1" fill="#FCD400"/><path d="M16 9h11M16 13h8" stroke="#111315" stroke-width="2" stroke-linecap="round"/></svg>
-                                                            <span class="small fw-bold">MTN MoMo</span>
+                                                    <div class="col-md-4 col-sm-6">
+                                                        <label for="pay_mtn" t-attf-class="tt-pay-option-card d-flex align-items-center justify-content-between gap-2 w-100 mb-0 #{selected_payment == 'mobile_money_mtn' and 'is-selected' or ''}">
+                                                            <div class="d-flex align-items-center gap-2">
+                                                                <input type="radio" id="pay_mtn" name="payment_method" value="mobile_money_mtn" t-att-checked="'checked' if selected_payment == 'mobile_money_mtn' else False"/>
+                                                                <span class="tt-pay-opt-sub">MoMo</span>
+                                                            </div>
+                                                            <span class="tt-pay-opt-logo">
+                                                                <img src="/theme_techthings_academy/static/src/img/payments/mtn_yellow.png" alt="MTN MoMo" class="rounded-1"/>
+                                                            </span>
                                                         </label>
                                                     </div>
-                                                    <div class="col-md-4">
-                                                        <label for="pay_airtel" t-attf-class="tt-pay-option-card d-flex align-items-center gap-2 w-100 mb-0 #{selected_payment == 'mobile_money_airtel' and 'is-selected' or ''}">
-                                                            <input type="radio" id="pay_airtel" name="payment_method" value="mobile_money_airtel" t-att-checked="'checked' if selected_payment == 'mobile_money_airtel' else False"/>
-                                                            <svg viewBox="0 0 32 22" width="28" height="19" fill="none" aria-hidden="true"><rect x="0.75" y="0.75" width="30.5" height="20.5" rx="4" fill="#F4A030" stroke="#111315" stroke-width="1.5"/><rect x="4" y="4" width="9" height="14" rx="2" fill="#111315"/><circle cx="8.5" cy="14.5" r="1.1" fill="#F4A030"/><path d="M16 9h11M16 13h8" stroke="#111315" stroke-width="2" stroke-linecap="round"/></svg>
-                                                            <span class="small fw-bold">Airtel Money</span>
+                                                    <div class="col-md-4 col-sm-6">
+                                                        <label for="pay_airtel" t-attf-class="tt-pay-option-card d-flex align-items-center justify-content-between gap-2 w-100 mb-0 #{selected_payment == 'mobile_money_airtel' and 'is-selected' or ''}">
+                                                            <div class="d-flex align-items-center gap-2">
+                                                                <input type="radio" id="pay_airtel" name="payment_method" value="mobile_money_airtel" t-att-checked="'checked' if selected_payment == 'mobile_money_airtel' else False"/>
+                                                                <span class="tt-pay-opt-sub">Money</span>
+                                                            </div>
+                                                            <span class="tt-pay-opt-logo">
+                                                                <img src="/theme_techthings_academy/static/src/img/payments/airtel.png" alt="Airtel Money"/>
+                                                            </span>
                                                         </label>
                                                     </div>
-                                                    <div class="col-md-4">
-                                                        <label for="pay_visa" t-attf-class="tt-pay-option-card d-flex align-items-center gap-2 w-100 mb-0 #{selected_payment == 'visa_mastercard' and 'is-selected' or ''}">
-                                                            <input type="radio" id="pay_visa" name="payment_method" value="visa_mastercard" t-att-checked="'checked' if selected_payment == 'visa_mastercard' else False"/>
-                                                            <svg viewBox="0 0 36 22" width="30" height="19" fill="none" aria-hidden="true"><rect x="0.75" y="0.75" width="34.5" height="20.5" rx="4" fill="#1E2125" stroke="#111315" stroke-width="1.5"/><rect x="4" y="6" width="6" height="4.5" rx="1" fill="#FCD400"/><text x="13" y="15" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="8.5" fill="#FFFFFF">VISA</text></svg>
-                                                            <span class="small fw-bold">Visa / Card</span>
+                                                    <div class="col-md-4 col-12">
+                                                        <label for="pay_visa" t-attf-class="tt-pay-option-card d-flex align-items-center justify-content-between gap-2 w-100 mb-0 #{selected_payment == 'visa_mastercard' and 'is-selected' or ''}">
+                                                            <div class="d-flex align-items-center gap-2">
+                                                                <input type="radio" id="pay_visa" name="payment_method" value="visa_mastercard" t-att-checked="'checked' if selected_payment == 'visa_mastercard' else False"/>
+                                                                <span class="tt-pay-opt-sub">Card</span>
+                                                            </div>
+                                                            <span class="tt-pay-opt-logo tt-pay-opt-logo-dual">
+                                                                <img src="/theme_techthings_academy/static/src/img/payments/visa.png" alt="Visa"/>
+                                                                <img src="/theme_techthings_academy/static/src/img/payments/mastercard.png" alt="Mastercard"/>
+                                                            </span>
                                                         </label>
                                                     </div>
                                                 </div>
