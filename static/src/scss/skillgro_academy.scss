@@ -2514,8 +2514,8 @@ main > .o_portal_wrap {
 }
 
 .tt-footer-area {
-    background: var(--tg-charcoal);
-    color: #C7C9CE;
+    background: var(--tg-charcoal) !important;
+    color: #DCE0E6 !important;
     padding: 56px 0 0;
     margin-top: 0;
     position: relative;
@@ -2532,10 +2532,14 @@ main > .o_portal_wrap {
         margin-bottom: 18px;
     }
 
+    p, span:not(.tt-pay-opt-sub), div {
+        color: inherit;
+    }
+
     .tt-footer-text {
         font-size: 15px;
         line-height: 1.7;
-        color: #C7C9CE;
+        color: #D2D5DB !important;
         margin-bottom: 18px;
     }
 
@@ -2546,21 +2550,26 @@ main > .o_portal_wrap {
 
         li {
             font-size: 14.5px;
-            color: #ECECEF;
+            color: #ECECEF !important;
             margin-bottom: 8px;
             display: flex;
             align-items: flex-start;
             gap: 8px;
 
+            span {
+                color: #ECECEF !important;
+            }
+
             a {
-                color: #ECECEF;
-                &:hover { color: var(--tg-theme-secondary); }
+                color: #ECECEF !important;
+                text-decoration: none;
+                &:hover { color: var(--tg-theme-secondary) !important; }
             }
         }
     }
 
     h4.tt-footer-title {
-        color: #FFFFFF;
+        color: #FFFFFF !important;
         font-family: var(--tg-font-heading);
         font-weight: 700;
         font-size: 29px;
@@ -2588,10 +2597,11 @@ main > .o_portal_wrap {
         li {
             margin-bottom: 10px;
             a {
-                color: #C7C9CE;
+                color: #D2D5DB !important;
                 font-size: 15px;
+                text-decoration: none;
                 &:hover {
-                    color: var(--tg-theme-secondary);
+                    color: var(--tg-theme-secondary) !important;
                     padding-left: 4px;
                 }
             }
@@ -2633,27 +2643,31 @@ main > .o_portal_wrap {
             font-size: 11px;
             text-transform: uppercase;
             letter-spacing: 0.8px;
-            color: var(--tg-theme-secondary);
+            color: var(--tg-theme-secondary) !important;
             font-weight: 700;
         }
         .main-label {
             font-family: var(--tg-font-heading);
             font-weight: 700;
             font-size: 25px;
+            color: #FFFFFF !important;
             margin: 2px 0;
+        }
+        .text-white-50 {
+            color: rgba(255, 255, 255, 0.72) !important;
         }
     }
 
     .tt-footer-bottom {
         border-top: 1px solid #2E3238;
-        margin-top: 55px;
-        padding: 26px 0;
+        margin-top: 46px;
+        padding: 24px 0;
         font-size: 14px;
-        color: #9FA2A8;
+        color: #D2D5DB !important;
 
         a {
-            color: #C7C9CE;
-            &:hover { color: var(--tg-theme-secondary); }
+            color: #ECECEF !important;
+            &:hover { color: var(--tg-theme-secondary) !important; }
         }
     }
 }
@@ -3145,7 +3159,7 @@ body.o_wslides_body {
     --bs-link-hover-color: #111315;
     --bs-link-hover-color-rgb: 17, 19, 21;
 
-    a:not(.btn):not(.tg-btn):not(.tg-btn-yellow):not(.tg-btn-dark) {
+    main a:not(.btn):not(.tg-btn):not(.tg-btn-yellow):not(.tg-btn-dark) {
         color: #111315;
         &:hover {
             color: var(--tg-theme-primary-dark);
@@ -3157,6 +3171,17 @@ body.o_wslides_body {
         background: linear-gradient(135deg, var(--tg-charcoal) 0%, #2C3036 100%) !important;
         color: #FFFFFF !important;
         border-bottom: 3px solid var(--tg-theme-primary);
+        position: relative;
+
+        .o_record_cover_component {
+            z-index: 0 !important;
+        }
+
+        > .container,
+        .o_wslides_course_nav {
+            position: relative;
+            z-index: 3;
+        }
 
         h1, h2 {
             font-family: var(--tg-font-heading);
@@ -3175,6 +3200,93 @@ body.o_wslides_body {
                 color: var(--tg-theme-secondary) !important;
             }
         }
+
+        // Course Header Rating Stars & Add/Edit Review CTA (clearly visible above dark background)
+        .o_rating_popup_composer {
+            position: relative;
+            z-index: 5;
+
+            .o_rating_popup_composer_stars {
+                display: inline-flex;
+                align-items: center;
+                gap: 4px;
+                cursor: pointer;
+
+                .o_website_rating_static {
+                    display: inline-flex !important;
+                    align-items: center;
+                    gap: 4px;
+                    font-size: 1.15rem;
+                    color: var(--tg-theme-secondary) !important;
+
+                    i[data-icon="star"],
+                    i[data-icon="star_half"] {
+                        color: var(--tg-theme-secondary) !important;
+                        transition: transform 0.15s ease;
+                    }
+
+                    i.text-black-25[data-icon="star"] {
+                        color: rgba(255, 255, 255, 0.45) !important;
+                        opacity: 1 !important;
+                    }
+                }
+
+                &:hover .o_website_rating_static i[data-icon="star"] {
+                    color: var(--tg-theme-secondary) !important;
+                    transform: scale(1.08);
+                }
+            }
+
+            button[data-bs-toggle="modal"] {
+                background: rgba(252, 212, 0, 0.16) !important;
+                border: 1.5px solid var(--tg-theme-secondary) !important;
+                color: var(--tg-theme-secondary) !important;
+                border-radius: 50px !important;
+                padding: 5px 14px !important;
+                font-size: 13px !important;
+                font-weight: 700 !important;
+                text-decoration: none !important;
+                margin-left: 12px !important;
+                transition: all 0.2s ease;
+
+                &:hover, &:focus {
+                    background: var(--tg-theme-secondary) !important;
+                    color: var(--tg-ink) !important;
+                }
+            }
+        }
+    }
+
+    // Modal & Reviews Tab Star Inputs (crisp interactive gold stars)
+    #ratingpopupcomposer {
+        z-index: 1065;
+
+        .modal-content {
+            border: 1.5px solid var(--tg-ink);
+            border-radius: 16px;
+            box-shadow: 8px 8px 0 var(--tg-theme-secondary);
+        }
+    }
+
+    .o-mail-Composer-starCard .o-mail-Composer-stars,
+    #review .o_website_rating_static {
+        color: var(--tg-theme-primary) !important;
+
+        i[data-icon="star"],
+        i[data-icon="star_half"] {
+            color: var(--tg-theme-primary) !important;
+        }
+
+        i.text-black-25[data-icon="star"] {
+            color: #D0D2D6 !important;
+            opacity: 1 !important;
+        }
+    }
+
+    .o-mail-Composer-starCard .o-mail-Composer-stars.enabled i {
+        font-size: 1.4rem;
+        padding: 2px;
+        cursor: pointer;
     }
 
     .o_wslides_course_nav {

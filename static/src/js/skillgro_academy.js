@@ -527,6 +527,33 @@
                 bodyObs.observe(document.body, { attributes: true, attributeFilter: ["class"] });
             }
         }
+
+        // ==========================================================
+        // 10. Make Course Header Review Stars Directly Interactive
+        // ==========================================================
+        document.addEventListener("click", (e) => {
+            const starsWrap = e.target.closest(".o_rating_popup_composer .o_rating_popup_composer_stars");
+            if (!starsWrap) {
+                return;
+            }
+            const composerRoot = starsWrap.closest(".o_rating_popup_composer");
+            if (!composerRoot) {
+                return;
+            }
+            const modalTrigger = composerRoot.querySelector('button[data-bs-target="#ratingpopupcomposer"]');
+            if (modalTrigger) {
+                modalTrigger.click();
+                return;
+            }
+            const reviewTab = document.getElementById("review-tab");
+            if (reviewTab) {
+                reviewTab.click();
+                const reviewPane = document.getElementById("review");
+                if (reviewPane) {
+                    reviewPane.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
+            }
+        });
     }
 
     if (document.readyState !== "loading") {
