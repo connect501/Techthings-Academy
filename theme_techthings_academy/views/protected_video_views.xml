@@ -310,7 +310,9 @@
             <list string="Website Video Vault &amp; Compression Settings" editable="bottom" create="0" delete="0">
                 <field name="name" readonly="1"/>
                 <field name="domain" readonly="1" string="Primary Website Domain"/>
+                <field name="tt_domain_lock_enabled" widget="boolean_toggle" string="Domain Lock"/>
                 <field name="tt_allowed_video_domains" string="Allowed Video Domains (comma-separated)"/>
+                <field name="tt_domain_logging_enabled" widget="boolean_toggle" string="Domain Logs"/>
                 <field name="tt_auto_compress_video" widget="boolean_toggle" string="Auto-Shrink Uploads"/>
                 <field name="tt_video_compression_preset" string="Default Quality Preset"/>
             </list>
@@ -324,10 +326,116 @@
         <field name="view_id" ref="view_website_video_vault_list"/>
     </record>
 
+    <!-- Video Domain Access Logs Views & Action -->
+    <record id="view_academy_video_access_log_list" model="ir.ui.view">
+        <field name="name">academy.video.access.log.list</field>
+        <field name="model">academy.video.access.log</field>
+        <field name="arch" type="xml">
+            <list string="Video Domain &amp; Playback Access Logs" create="0" edit="0">
+                <field name="create_date" string="Timestamp"/>
+                <field name="status" widget="badge"
+                    decoration-success="status == 'allowed'"
+                    decoration-danger="status in ('blocked_domain', 'blocked_hotlink')"
+                    decoration-warning="status in ('blocked_token', 'blocked_access')"/>
+                <field name="slide_id"/>
+                <field name="channel_id"/>
+                <field name="user_id"/>
+                <field name="request_host"/>
+                <field name="referer"/>
+                <field name="remote_ip"/>
+                <field name="reason"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_academy_video_access_log" model="ir.actions.act_window">
+        <field name="name">Video Domain Access Logs</field>
+        <field name="res_model">academy.video.access.log</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_academy_video_access_log_list"/>
+    </record>
+
+    <!-- Protected Video Lessons Shortcut Action -->
+    <record id="action_slide_protected_videos" model="ir.actions.act_window">
+        <field name="name">Protected Video Vault</field>
+        <field name="res_model">slide.slide</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('slide_category', '=', 'video'), ('is_category', '=', False)]</field>
+        <field name="context">{'default_slide_category': 'video', 'default_tt_video_source_mode': 'protected'}</field>
+    </record>
+
+    <!-- Show Directly Inside eLearning -> Configuration -> Settings -->
+    <record id="res_config_settings_view_form_video_vault" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.techthings.video.vault</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website_slides.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='website_slides']" position="inside">
+                <block title="Techthings Domain-Locked Video Vault &amp; Compression" id="techthings_video_vault_settings">
+                    <setting id="tt_domain_lock_setting" colspan="4" string="Domain Lock Protection"
+                        help="Restrict self-hosted lesson videos to approved domains and block unauthorized embeds or hotlinking.">
+                        <field name="tt_domain_lock_enabled"/>
+                        <div class="content-group" invisible="not tt_domain_lock_enabled">
+                            <div class="row mt16">
+                                <label for="tt_allowed_video_domains" class="col-lg-3 o_light_label" string="Allowed Domains"/>
+                                <field name="tt_allowed_video_domains" class="oe_inline" placeholder="academy.techthings.it, *.techthings.it, localhost:8069"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="tt_domain_logging_setting" colspan="4" string="Domain Access &amp; Block Logging"
+                        help="Log allowed streams and blocked (HTTP 403) external domain attempts for audit.">
+                        <field name="tt_domain_logging_enabled"/>
+                        <div class="content-group mt8">
+                            <button name="%(action_academy_video_access_log)d" type="action"
+                                    string="View Video Domain Access Logs →" class="btn-link"/>
+                        </div>
+                    </setting>
+                    <setting id="tt_video_compress_setting" colspan="4" string="Auto-Shrink Uploaded Videos (FFmpeg)"
+                        help="Automatically compress heavy recorded .mp4/.mov/.webm videos on upload to save storage and student bandwidth.">
+                        <field name="tt_auto_compress_video"/>
+                        <div class="content-group" invisible="not tt_auto_compress_video">
+                            <div class="row mt16">
+                                <label for="tt_video_compression_preset" class="col-lg-3 o_light_label" string="Default Quality"/>
+                                <field name="tt_video_compression_preset" class="oe_inline"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="tt_vault_quick_links_setting" colspan="4" string="Protected Videos &amp; Academy Sections"
+                        help="Manage self-hosted protected videos, course visibility toggles, and homepage/catalog categories.">
+                        <div class="content-group">
+                            <div>
+                                <button name="%(action_slide_protected_videos)d" type="action"
+                                        string="Manage Protected Video Lessons →" class="btn-link"/>
+                            </div>
+                            <div class="mt4">
+                                <button name="%(action_academy_course_section)d" type="action"
+                                        string="Manage Academy Categories / Sections →" class="btn-link"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_slide_protected_videos"
+        name="Protected Videos"
+        parent="website_slides.website_slides_menu_courses"
+        action="action_slide_protected_videos"
+        sequence="3"/>
+
     <menuitem
         id="menu_website_video_vault_domains"
         name="Video Domain Lock"
         parent="website_slides.website_slides_menu_configuration"
         action="action_website_video_vault_domains"
         sequence="6"/>
+
+    <menuitem
+        id="menu_academy_video_access_logs"
+        name="Video Domain Logs"
+        parent="website_slides.website_slides_menu_report"
+        action="action_academy_video_access_log"
+        sequence="20"/>
 </odoo>

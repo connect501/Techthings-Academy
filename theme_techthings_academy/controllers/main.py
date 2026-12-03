@@ -1086,6 +1086,24 @@ class TechthingsAcademyController(http.Controller):
             ('X-Content-Type-Options', 'nosniff'),
         ], status=403)
 
+    def _log_vault_access(self, slide_sudo, status, request_host, referer, origin, remote_ip, reason=''):
+        try:
+            website = slide_sudo.channel_id.website_id or request.env['website'].sudo().search([], limit=1)
+            if website and not website.tt_domain_logging_enabled:
+                return
+            request.env['academy.video.access.log'].sudo().create({
+                'slide_id': slide_sudo.id if slide_sudo and slide_sudo.exists() else False,
+                'user_id': request.env.user.id if request.env.user else False,
+                'status': status,
+                'request_host': request_host or '',
+                'referer': (referer or '')[:500],
+                'origin': (origin or '')[:255],
+                'remote_ip': remote_ip or '',
+                'reason': (reason or '')[:255],
+            })
+        except Exception as exc:
+            _logger.debug("Vault access log skipped: %s", exc)
+
     @http.route(['/academy/video/player/<int:slide_id>'], type='http', auth='public', website=True, sitemap=False)
     def academy_protected_video_player(self, slide_id, **kwargs):
         slide = request.env['slide.slide'].browse(slide_id)
@@ -1097,11 +1115,18 @@ class TechthingsAcademyController(http.Controller):
         host = request.httprequest.host
         referer = headers.get('Referer')
         origin = headers.get('Origin')
+        remote_ip = request.httprequest.remote_addr
         sec_fetch_site = (headers.get('Sec-Fetch-Site') or '').lower()
+        domain_lock_active = slide_sudo._is_vault_domain_lock_active()
 
-        if sec_fetch_site == 'cross-site' or not slide_sudo._is_vault_origin_allowed(
-            request_host=host, referer=referer, origin=origin
+        if domain_lock_active and (
+            sec_fetch_site == 'cross-site'
+            or not slide_sudo._is_vault_origin_allowed(request_host=host, referer=referer, origin=origin)
         ):
+            self._log_vault_access(
+                slide_sudo, 'blocked_domain', host, referer, origin, remote_ip,
+                reason=f"Denied player domain/referer (sec-fetch-site={sec_fetch_site or 'none'})",
+            )
             return self._vault_forbidden_response(
                 'Domain Locked',
                 'Playback denied: this Techthings Odoo Academy video is restricted to authorized academy domains only.',
@@ -1117,10 +1142,19 @@ class TechthingsAcademyController(http.Controller):
         if not has_access and slide.channel_id.can_upload:
             has_access = True
         if not has_access:
+            self._log_vault_access(
+                slide_sudo, 'blocked_access', host, referer, origin, remote_ip,
+                reason='Viewer is not enrolled and lesson is not a preview',
+            )
             return self._vault_forbidden_response(
                 'Enrollment Required',
                 'Please enroll and sign in with your student account to unlock this protected video lesson.',
             )
+
+        self._log_vault_access(
+            slide_sudo, 'allowed', host, referer, origin, remote_ip,
+            reason='Player authorized and stream token issued',
+        )
 
         token = slide_sudo._generate_vault_token(
             user_id=request.env.user.id,
@@ -1139,7 +1173,7 @@ class TechthingsAcademyController(http.Controller):
             and (slide_sudo.channel_id.tt_video_watermark_enabled is not False)
         )
         allowed_domains = slide_sudo._get_vault_allowed_domains(request_host=host)
-        frame_ancestors = self._vault_csp_frame_ancestors(allowed_domains)
+        frame_ancestors = self._vault_csp_frame_ancestors(allowed_domains) if domain_lock_active else '*'
         stream_url = f"/academy/video/stream/{slide_sudo.id}?token={token}"
 
         html_body = request.env['ir.qweb']._render('theme_techthings_academy.protected_video_player', {
@@ -1151,7 +1185,7 @@ class TechthingsAcademyController(http.Controller):
             'slide_completed': bool(slide.user_has_completed) if not is_public else False,
             'is_member': bool(slide.channel_id.is_member) if not is_public else False,
         })
-        resp = request.make_response(html_body, headers=[
+        resp_headers = [
             ('Content-Type', 'text/html; charset=utf-8'),
             ('Content-Security-Policy', (
                 f"default-src 'self' 'unsafe-inline'; "
@@ -1159,12 +1193,13 @@ class TechthingsAcademyController(http.Controller):
                 f"img-src 'self' data:; "
                 f"frame-ancestors {frame_ancestors};"
             )),
-            ('X-Frame-Options', 'SAMEORIGIN'),
             ('X-Content-Type-Options', 'nosniff'),
             ('Referrer-Policy', 'strict-origin-when-cross-origin'),
             ('Cache-Control', 'private, no-store, no-cache, must-revalidate'),
-        ])
-        return resp
+        ]
+        if domain_lock_active:
+            resp_headers.append(('X-Frame-Options', 'SAMEORIGIN'))
+        return request.make_response(html_body, headers=resp_headers)
 
     @http.route(['/academy/video/stream/<int:slide_id>'], type='http', auth='public', website=True, sitemap=False)
     def academy_protected_video_stream(self, slide_id, token=None, **kwargs):
@@ -1177,20 +1212,38 @@ class TechthingsAcademyController(http.Controller):
         host = request.httprequest.host
         referer = headers.get('Referer')
         origin = headers.get('Origin')
+        remote_ip = request.httprequest.remote_addr
         sec_fetch_site = (headers.get('Sec-Fetch-Site') or '').lower()
         sec_fetch_dest = (headers.get('Sec-Fetch-Dest') or '').lower()
+        domain_lock_active = slide_sudo._is_vault_domain_lock_active()
 
         # Block direct top-level browser tab navigation / hotlink scraping
-        if sec_fetch_dest == 'document' or sec_fetch_site == 'cross-site':
+        if sec_fetch_dest == 'document' or (domain_lock_active and sec_fetch_site == 'cross-site'):
+            self._log_vault_access(
+                slide_sudo, 'blocked_hotlink', host, referer, origin, remote_ip,
+                reason=f"Blocked stream request (sec-fetch-dest={sec_fetch_dest}, sec-fetch-site={sec_fetch_site})",
+            )
             return self._vault_forbidden_response('Forbidden', 'Direct download or cross-site hotlinking is blocked.', is_html=False)
 
         if not referer and sec_fetch_site != 'same-origin':
+            self._log_vault_access(
+                slide_sudo, 'blocked_hotlink', host, referer, origin, remote_ip,
+                reason='Missing authorized player origin/referer',
+            )
             return self._vault_forbidden_response('Forbidden', 'Missing authorized player origin.', is_html=False)
 
-        if not slide_sudo._is_vault_origin_allowed(request_host=host, referer=referer, origin=origin):
+        if domain_lock_active and not slide_sudo._is_vault_origin_allowed(request_host=host, referer=referer, origin=origin):
+            self._log_vault_access(
+                slide_sudo, 'blocked_domain', host, referer, origin, remote_ip,
+                reason='Unauthorized domain/referer on stream endpoint',
+            )
             return self._vault_forbidden_response('Forbidden', 'Unauthorized playback domain.', is_html=False)
 
         if not slide_sudo._verify_vault_token(token, request.env.user.id, host):
+            self._log_vault_access(
+                slide_sudo, 'blocked_token', host, referer, origin, remote_ip,
+                reason='Invalid or expired video stream token',
+            )
             return self._vault_forbidden_response('Forbidden', 'Invalid or expired video stream token.', is_html=False)
 
         has_access = bool(
@@ -1198,6 +1251,10 @@ class TechthingsAcademyController(http.Controller):
             or slide.channel_id.can_upload
         )
         if not has_access:
+            self._log_vault_access(
+                slide_sudo, 'blocked_access', host, referer, origin, remote_ip,
+                reason='Course enrollment required for stream',
+            )
             return self._vault_forbidden_response('Forbidden', 'Course enrollment required.', is_html=False)
 
         Attachment = request.env['ir.attachment'].sudo()

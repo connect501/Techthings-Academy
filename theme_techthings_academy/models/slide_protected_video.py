@@ -116,6 +116,16 @@ class Website(models.Model):
             '(e.g. academy.techthings.it, *.techthings.it, localhost:8069).'
         ),
     )
+    tt_domain_lock_enabled = fields.Boolean(
+        string='Enable Domain Lock',
+        default=True,
+        help='Block external domains and unauthorized referrers/embeds from playing vault videos.',
+    )
+    tt_domain_logging_enabled = fields.Boolean(
+        string='Log Video Domain Access & Blocks',
+        default=True,
+        help='Record allowed video streams and blocked (HTTP 403) external domain attempts in Odoo.',
+    )
     tt_auto_compress_video = fields.Boolean(
         string='Auto-Shrink Uploaded Videos',
         default=True,
@@ -156,6 +166,58 @@ class Website(models.Model):
                 if req_norm not in domains:
                     domains.append(req_norm)
         return domains
+
+
+class ResConfigSettings(models.TransientModel):
+    _inherit = 'res.config.settings'
+
+    tt_domain_lock_enabled = fields.Boolean(
+        related='website_id.tt_domain_lock_enabled',
+        readonly=False,
+    )
+    tt_allowed_video_domains = fields.Char(
+        related='website_id.tt_allowed_video_domains',
+        readonly=False,
+    )
+    tt_domain_logging_enabled = fields.Boolean(
+        related='website_id.tt_domain_logging_enabled',
+        readonly=False,
+    )
+    tt_auto_compress_video = fields.Boolean(
+        related='website_id.tt_auto_compress_video',
+        readonly=False,
+    )
+    tt_video_compression_preset = fields.Selection(
+        related='website_id.tt_video_compression_preset',
+        readonly=False,
+    )
+
+
+class AcademyVideoAccessLog(models.Model):
+    _name = 'academy.video.access.log'
+    _description = 'Protected Video Domain & Playback Access Log'
+    _order = 'create_date desc, id desc'
+
+    slide_id = fields.Many2one('slide.slide', string='Video Lesson', ondelete='set null', index=True)
+    channel_id = fields.Many2one('slide.channel', related='slide_id.channel_id', store=True, string='Course')
+    user_id = fields.Many2one('res.users', string='Viewer / Student', ondelete='set null')
+    status = fields.Selection(
+        [
+            ('allowed', 'Allowed Playback'),
+            ('blocked_domain', 'Blocked: Unauthorized Domain'),
+            ('blocked_hotlink', 'Blocked: Direct Download / Cross-Site'),
+            ('blocked_token', 'Blocked: Invalid / Expired Token'),
+            ('blocked_access', 'Blocked: Not Enrolled'),
+        ],
+        string='Status',
+        required=True,
+        index=True,
+    )
+    request_host = fields.Char(string='Request Host')
+    referer = fields.Char(string='Referer URL')
+    origin = fields.Char(string='Origin Header')
+    remote_ip = fields.Char(string='Visitor IP')
+    reason = fields.Char(string='Details')
 
 
 class SlideChannel(models.Model):
@@ -296,9 +358,18 @@ class Slide(models.Model):
             )
         return _parse_domain_list(self.tt_allowed_domains, self.channel_id.tt_allowed_video_domains, DEFAULT_VAULT_DOMAINS)
 
+    def _is_vault_domain_lock_active(self):
+        self.ensure_one()
+        website = self.channel_id.website_id or self.env['website'].sudo().search([], limit=1)
+        if self.tt_allowed_domains or self.channel_id.tt_allowed_video_domains:
+            return True
+        return bool(website.tt_domain_lock_enabled) if website else True
+
     def _is_vault_origin_allowed(self, request_host=None, referer=None, origin=None):
         """Verify Host + optional Referer/Origin against configured allowed domains."""
         self.ensure_one()
+        if not self._is_vault_domain_lock_active():
+            return True
         allowed = self._get_vault_allowed_domains(request_host=request_host)
         if not allowed:
             return False
