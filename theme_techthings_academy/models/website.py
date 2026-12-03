@@ -165,7 +165,7 @@ class Website(models.Model):
                         else:
                             c_rec.write({'name': c_name, 'sequence': c_seq})
 
-        # Update default Header CTA button so it points to /register ("Enroll Now") while remaining editable in Website Editor
+        # Update default Header CTA button and remove placeholder +1 555-555-5556 header phone clutter
         cta_views = View.search([('key', '=', 'website.header_call_to_action')])
         for cta_view in cta_views:
             arch = cta_view.arch_db or ''
@@ -173,4 +173,18 @@ class Website(models.Model):
                 cta_view.write({
                     'arch_db': arch.replace('href="/contactus"', 'href="/register"').replace('>Contact Us<', '>Enroll Now<'),
                 })
+
+        text_views = View.search([('key', '=', 'website.header_text_element')])
+        for tv in text_views:
+            arch = tv.arch_db or ''
+            vals = {}
+            if '+1 555-555-5556' in arch:
+                vals['arch_db'] = (
+                    arch.replace('tel://+15555555556', 'tel:+256741117264')
+                    .replace('+1 555-555-5556', '+256-741-117-264')
+                )
+            if tv.active:
+                vals['active'] = False
+            if vals:
+                tv.write(vals)
 

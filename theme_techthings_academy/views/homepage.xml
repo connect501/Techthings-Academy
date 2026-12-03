@@ -813,7 +813,6 @@
                 <!-- 12. DUAL ROLE CTA CARDS (overlapping dark footer)  -->
                 <!-- ================================================== -->
                 <div class="oe_structure oe_empty" id="oe_structure_techthings_home_custom_mid"/>
-                <div class="oe_structure" id="oe_structure_techthings_home_dual_cta">
                 <section class="tt-dual-cta-area">
                     <div class="container" style="max-width: 1320px;">
                         <div class="row g-4">
@@ -851,7 +850,7 @@
                         </div>
                     </div>
                 </section>
-                </div>
+                <div class="oe_structure oe_empty" id="oe_structure_techthings_home_dual_cta_drop"/>
 
                 <!-- Academy Overview Prospectus Modal -->
                 <div class="modal fade" id="ttAcademyDemoModal" tabindex="-1" aria-labelledby="ttAcademyDemoLabel" aria-hidden="true">
