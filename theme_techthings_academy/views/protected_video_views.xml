@@ -251,6 +251,28 @@
                     invisible="slide_category != 'video' or tt_video_source_mode != 'protected'"/>
                 <field name="tt_disable_download" widget="boolean_toggle"
                     invisible="slide_category != 'video' or tt_video_source_mode != 'protected'"/>
+                <field name="tt_compress_on_upload" widget="boolean_toggle"
+                    invisible="slide_category != 'video' or tt_video_source_mode != 'protected'"/>
+                <field name="tt_compression_preset"
+                    invisible="slide_category != 'video' or tt_video_source_mode != 'protected'"/>
+                <field name="tt_video_compression_status" widget="badge"
+                    decoration-success="tt_video_compression_status == 'compressed'"
+                    decoration-warning="tt_video_compression_status == 'pending'"
+                    decoration-info="tt_video_compression_status == 'skipped'"
+                    decoration-danger="tt_video_compression_status == 'failed'"
+                    invisible="slide_category != 'video' or tt_video_source_mode != 'protected' or tt_video_compression_status == 'none'"/>
+                <field name="tt_video_original_size"
+                    invisible="slide_category != 'video' or tt_video_source_mode != 'protected' or not tt_video_original_size"/>
+                <field name="tt_video_compressed_size"
+                    invisible="slide_category != 'video' or tt_video_source_mode != 'protected' or not tt_video_compressed_size"/>
+                <field name="tt_video_compression_note"
+                    invisible="slide_category != 'video' or tt_video_source_mode != 'protected' or not tt_video_compression_note"/>
+                <div colspan="2" invisible="slide_category != 'video' or tt_video_source_mode != 'protected' or not tt_video_file">
+                    <button name="action_compress_protected_video"
+                            type="object"
+                            string="Shrink / Optimize Video Now"
+                            class="btn-secondary"/>
+                </div>
             </xpath>
             <xpath expr="//field[@name='video_url']" position="attributes">
                 <attribute name="invisible">slide_category != 'video' or tt_video_source_mode == 'protected'</attribute>
@@ -285,10 +307,12 @@
         <field name="name">website.video.vault.domains.list</field>
         <field name="model">website</field>
         <field name="arch" type="xml">
-            <list string="Website Allowed Video Domains" editable="bottom" create="0" delete="0">
+            <list string="Website Video Vault &amp; Compression Settings" editable="bottom" create="0" delete="0">
                 <field name="name" readonly="1"/>
                 <field name="domain" readonly="1" string="Primary Website Domain"/>
                 <field name="tt_allowed_video_domains" string="Allowed Video Domains (comma-separated)"/>
+                <field name="tt_auto_compress_video" widget="boolean_toggle" string="Auto-Shrink Uploads"/>
+                <field name="tt_video_compression_preset" string="Default Quality Preset"/>
             </list>
         </field>
     </record>

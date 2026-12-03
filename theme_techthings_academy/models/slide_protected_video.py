@@ -1,7 +1,12 @@
 import base64
 import hashlib
 import hmac
+import logging
+import os
 import re
+import shutil
+import subprocess
+import tempfile
 import time
 from urllib.parse import urlparse
 
@@ -10,7 +15,39 @@ from markupsafe import Markup
 from odoo import _, api, fields, models
 
 
+_logger = logging.getLogger(__name__)
+
 DEFAULT_VAULT_DOMAINS = 'localhost, 127.0.0.1, techthings.it, *.techthings.it'
+INLINE_COMPRESS_LIMIT_BYTES = 25 * 1024 * 1024  # 25 MB inline threshold; larger uploads queue cleanly to cron
+
+COMPRESSION_PRESETS = {
+    'high_720p': {'max_h': 720, 'crf': '27', 'audio_b': '96k', 'label': '720p Standard HD'},
+    'balanced_1080p': {'max_h': 1080, 'crf': '25', 'audio_b': '128k', 'label': '1080p Crisp Screen Text'},
+    'ultra_light_480p': {'max_h': 480, 'crf': '28', 'audio_b': '64k', 'label': '480p Low-Bandwidth Saver'},
+}
+
+
+def _format_byte_size(num_bytes):
+    if not num_bytes or num_bytes <= 0:
+        return '0 B'
+    size = float(num_bytes)
+    for unit in ('B', 'KB', 'MB', 'GB'):
+        if size < 1024.0 or unit == 'GB':
+            return f"{size:.1f} {unit}" if unit != 'B' else f"{int(size)} B"
+        size /= 1024.0
+    return f"{num_bytes} B"
+
+
+def _binary_to_bytes(val):
+    if not val:
+        return b''
+    if isinstance(val, (bytes, bytearray, memoryview)):
+        return bytes(val)
+    if hasattr(val, 'content'):
+        return bytes(val.content)
+    if isinstance(val, str):
+        return base64.b64decode(val)
+    return bytes(val)
 
 
 def _normalize_host_entry(raw):
@@ -78,6 +115,21 @@ class Website(models.Model):
             'Comma-separated hostnames authorized to stream Domain-Locked Vault videos '
             '(e.g. academy.techthings.it, *.techthings.it, localhost:8069).'
         ),
+    )
+    tt_auto_compress_video = fields.Boolean(
+        string='Auto-Shrink Uploaded Videos',
+        default=True,
+        help='Automatically re-encode uploaded .mp4/.mov/.webm lesson videos with FFmpeg H.264 +faststart to save disk and student bandwidth.',
+    )
+    tt_video_compression_preset = fields.Selection(
+        [
+            ('high_720p', '720p Standard HD (Recommended, Lowest Balanced Bandwidth)'),
+            ('balanced_1080p', '1080p Sharp Screen Capture (Best for Code/ERP UI)'),
+            ('ultra_light_480p', '480p Mobile Saver (Minimum File Size)'),
+        ],
+        string='Default Compression Quality',
+        default='high_720p',
+        required=True,
     )
 
     def _get_allowed_video_domains(self, course_override=None, slide_override=None, request_host=None):
@@ -152,6 +204,38 @@ class Slide(models.Model):
         default=True,
         help='Hide browser download/playback-rate controls, disable Picture-in-Picture, and block right-click.',
     )
+    tt_compress_on_upload = fields.Boolean(
+        string='Auto-Shrink Video Size (FFmpeg)',
+        default=True,
+        help='Automatically shrink heavy recorded videos to fast-loading H.264 MP4 when uploaded.',
+    )
+    tt_compression_preset = fields.Selection(
+        [
+            ('inherit', 'Use Website Default (Recommended)'),
+            ('high_720p', '720p Standard HD (Lowest Balanced Bandwidth)'),
+            ('balanced_1080p', '1080p Sharp Screen Capture (Best for Code/ERP UI)'),
+            ('ultra_light_480p', '480p Mobile Saver (Minimum File Size)'),
+        ],
+        string='Quality / Shrink Preset',
+        default='inherit',
+        required=True,
+    )
+    tt_video_compression_status = fields.Selection(
+        [
+            ('none', 'Not Checked'),
+            ('pending', 'Queued for Background Shrink'),
+            ('compressed', 'Shrunk & Web-Optimized'),
+            ('skipped', 'Already Optimal / Skipped'),
+            ('failed', 'Compression Failed (Original Kept)'),
+        ],
+        string='Shrink Status',
+        default='none',
+        readonly=True,
+        copy=False,
+    )
+    tt_video_original_size = fields.Char(string='Original Size', readonly=True, copy=False)
+    tt_video_compressed_size = fields.Char(string='Optimized Size', readonly=True, copy=False)
+    tt_video_compression_note = fields.Char(string='Shrink Details', readonly=True, copy=False)
     video_source_type = fields.Selection(
         selection_add=[('techthings_vault', 'Techthings Domain-Locked Vault')],
     )
@@ -280,3 +364,203 @@ class Slide(models.Model):
         if not self.website_published and not self.channel_id.can_upload:
             return False
         return bool(self.is_preview or self.channel_id.is_member or self.channel_id.can_upload)
+
+    def _get_effective_compression_preset(self):
+        self.ensure_one()
+        if self.tt_compression_preset and self.tt_compression_preset != 'inherit':
+            return self.tt_compression_preset
+        website = self.channel_id.website_id or self.env['website'].sudo().search([], limit=1)
+        if website and website.tt_video_compression_preset in COMPRESSION_PRESETS:
+            return website.tt_video_compression_preset
+        return 'high_720p'
+
+    def _should_auto_compress_on_save(self):
+        self.ensure_one()
+        if not self.tt_compress_on_upload or self.slide_category != 'video' or self.tt_video_source_mode != 'protected':
+            return False
+        if not self.tt_video_file:
+            return False
+        website = self.channel_id.website_id or self.env['website'].sudo().search([], limit=1)
+        if website and not website.tt_auto_compress_video:
+            return False
+        return True
+
+    def _get_video_source_attachment(self):
+        self.ensure_one()
+        return self.env['ir.attachment'].sudo().search([
+            ('res_model', '=', 'slide.slide'),
+            ('res_id', '=', self.id),
+            ('res_field', '=', 'tt_video_file'),
+        ], limit=1)
+
+    def _estimate_video_size_bytes(self):
+        self.ensure_one()
+        att = self._get_video_source_attachment()
+        if att and att.file_size:
+            return int(att.file_size)
+        val = self.tt_video_file
+        if val:
+            if hasattr(val, 'size'):
+                return int(val.size)
+            return len(_binary_to_bytes(val))
+        return 0
+
+    def _handle_post_upload_compression(self):
+        cron = self.env.ref('theme_techthings_academy.ir_cron_compress_vault_videos', raise_if_not_found=False)
+        for slide in self:
+            if not slide._should_auto_compress_on_save():
+                continue
+            est_size = slide._estimate_video_size_bytes()
+            if est_size > INLINE_COMPRESS_LIMIT_BYTES:
+                slide.with_context(skip_video_compress=True).write({
+                    'tt_video_compression_status': 'pending',
+                    'tt_video_original_size': _format_byte_size(est_size),
+                    'tt_video_compression_note': _(
+                        'Queued (>25 MB): FFmpeg will shrink this video in the background shortly.'
+                    ),
+                })
+                if cron:
+                    cron.sudo()._trigger()
+            else:
+                slide._compress_protected_video(keep_original_if_larger=True)
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        slides = super().create(vals_list)
+        if not self.env.context.get('skip_video_compress'):
+            uploaded = slides.filtered(lambda s: s.tt_video_file and s.tt_video_source_mode == 'protected')
+            if uploaded:
+                uploaded._handle_post_upload_compression()
+        return slides
+
+    def write(self, vals):
+        res = super().write(vals)
+        if not self.env.context.get('skip_video_compress') and 'tt_video_file' in vals:
+            uploaded = self.filtered(lambda s: s.tt_video_file and s.tt_video_source_mode == 'protected')
+            if uploaded:
+                uploaded._handle_post_upload_compression()
+        return res
+
+    def action_compress_protected_video(self):
+        """Manual button action to immediately shrink/optimize uploaded lesson video."""
+        for slide in self:
+            if slide.slide_category == 'video' and slide.tt_video_source_mode == 'protected' and slide.tt_video_file:
+                slide._compress_protected_video(keep_original_if_larger=True)
+        return True
+
+    def _compress_protected_video(self, keep_original_if_larger=True):
+        """Re-encode tt_video_file using FFmpeg H.264 + AAC +faststart to shrink heavy recordings."""
+        self.ensure_one()
+        ffmpeg_bin = shutil.which('ffmpeg')
+        if not ffmpeg_bin:
+            self.with_context(skip_video_compress=True).write({
+                'tt_video_compression_status': 'skipped',
+                'tt_video_compression_note': _('FFmpeg not found on server; kept original uploaded file.'),
+            })
+            return False
+
+        preset_key = self._get_effective_compression_preset()
+        preset = COMPRESSION_PRESETS.get(preset_key, COMPRESSION_PRESETS['high_720p'])
+        att = self._get_video_source_attachment()
+        src_disk_path = att._full_path(att.store_fname) if att and att.store_fname else None
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            ext = os.path.splitext(self.tt_video_filename or (att.name if att else '') or 'video.mp4')[1] or '.mp4'
+            if src_disk_path and os.path.isfile(src_disk_path):
+                in_path = src_disk_path
+                orig_size = os.path.getsize(src_disk_path)
+            else:
+                raw_data = _binary_to_bytes(att.raw if (att and att.raw) else self.tt_video_file)
+                orig_size = len(raw_data)
+                in_path = os.path.join(tmpdir, f'input{ext}')
+                with open(in_path, 'wb') as f:
+                    f.write(raw_data)
+
+            out_path = os.path.join(tmpdir, 'compressed.mp4')
+            max_h = preset['max_h']
+            # Ensure even width/height at or below max_h without ever upscaling smaller captures
+            vf_expr = f"scale=trunc(iw*min(1\\,{max_h}/ih)/2)*2:trunc(ih*min(1\\,{max_h}/ih)/2)*2"
+            cmd = [
+                ffmpeg_bin, '-y',
+                '-i', in_path,
+                '-vf', vf_expr,
+                '-c:v', 'libx264',
+                '-preset', 'medium',
+                '-crf', preset['crf'],
+                '-pix_fmt', 'yuv420p',
+                '-c:a', 'aac',
+                '-b:a', preset['audio_b'],
+                '-movflags', '+faststart',
+                out_path,
+            ]
+            try:
+                proc = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
+            except (subprocess.SubprocessError, OSError) as exc:
+                _logger.warning("Video compression error for slide %s: %s", self.id, exc)
+                self.with_context(skip_video_compress=True).write({
+                    'tt_video_compression_status': 'failed',
+                    'tt_video_original_size': _format_byte_size(orig_size),
+                    'tt_video_compression_note': str(exc)[:180],
+                })
+                return False
+
+            if proc.returncode != 0 or not os.path.isfile(out_path):
+                err_tail = (proc.stderr or 'FFmpeg conversion error').strip().splitlines()[-1][:180]
+                _logger.warning("FFmpeg returned %s for slide %s: %s", proc.returncode, self.id, err_tail)
+                self.with_context(skip_video_compress=True).write({
+                    'tt_video_compression_status': 'failed',
+                    'tt_video_original_size': _format_byte_size(orig_size),
+                    'tt_video_compression_note': err_tail,
+                })
+                return False
+
+            new_size = os.path.getsize(out_path)
+            if keep_original_if_larger and new_size >= orig_size:
+                self.with_context(skip_video_compress=True).write({
+                    'tt_video_compression_status': 'skipped',
+                    'tt_video_original_size': _format_byte_size(orig_size),
+                    'tt_video_compressed_size': _format_byte_size(orig_size),
+                    'tt_video_compression_note': _(
+                        'Already optimal (%s): %s output (%s) was not smaller.'
+                    ) % (_format_byte_size(orig_size), preset['label'], _format_byte_size(new_size)),
+                })
+                return True
+
+            with open(out_path, 'rb') as out_fh:
+                new_b64 = base64.b64encode(out_fh.read()).decode('ascii')
+
+            base_name = os.path.splitext(self.tt_video_filename or f'lesson_{self.id}')[0]
+            pct_saved = max(0.0, (1.0 - (new_size / float(orig_size or 1))) * 100.0)
+            self.with_context(skip_video_compress=True).write({
+                'tt_video_file': new_b64,
+                'tt_video_filename': f"{base_name}.mp4",
+                'tt_video_compression_status': 'compressed',
+                'tt_video_original_size': _format_byte_size(orig_size),
+                'tt_video_compressed_size': f"{_format_byte_size(new_size)} (-{pct_saved:.0f}%)",
+                'tt_video_compression_note': _(
+                    '%s: shrunk from %s to %s (saved %.0f%%) with +faststart streaming.'
+                ) % (preset['label'], _format_byte_size(orig_size), _format_byte_size(new_size), pct_saved),
+            })
+            return True
+
+    @api.model
+    def _cron_compress_pending_videos(self, limit=4):
+        """Process queued heavy videos (>25 MB) cleanly in the background."""
+        pending = self.sudo().search([
+            ('slide_category', '=', 'video'),
+            ('tt_video_source_mode', '=', 'protected'),
+            ('tt_video_compression_status', '=', 'pending'),
+            ('tt_video_file', '!=', False),
+        ], order='write_date asc, id asc', limit=limit)
+        for slide in pending:
+            try:
+                slide._compress_protected_video(keep_original_if_larger=True)
+                self.env.cr.commit()
+            except Exception as exc:
+                self.env.cr.rollback()
+                _logger.exception("Cron video compression failed for slide %s: %s", slide.id, exc)
+                slide.with_context(skip_video_compress=True).write({
+                    'tt_video_compression_status': 'failed',
+                    'tt_video_compression_note': str(exc)[:180],
+                })
+                self.env.cr.commit()

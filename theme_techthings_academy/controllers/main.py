@@ -1213,12 +1213,13 @@ class TechthingsAcademyController(http.Controller):
             total_size = os.path.getsize(file_path)
             filename = att.name or slide_sudo.tt_video_filename or f'lesson_{slide_sudo.id}.mp4'
         elif att and att.raw:
-            raw_bytes = att.raw
+            raw_bytes = bytes(att.raw.content) if hasattr(att.raw, 'content') else bytes(att.raw)
             total_size = len(raw_bytes)
             filename = att.name or slide_sudo.tt_video_filename or f'lesson_{slide_sudo.id}.mp4'
             file_path = None
         elif slide_sudo.tt_video_file:
-            raw_bytes = base64.b64decode(slide_sudo.tt_video_file)
+            val = slide_sudo.tt_video_file
+            raw_bytes = bytes(val.content) if hasattr(val, 'content') else (base64.b64decode(val) if isinstance(val, str) else bytes(val))
             total_size = len(raw_bytes)
             filename = slide_sudo.tt_video_filename or f'lesson_{slide_sudo.id}.mp4'
             file_path = None

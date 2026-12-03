@@ -209,7 +209,7 @@ class Website(models.Model):
         ], order='sequence asc, id asc', limit=1)
         min_seq = (first_section.sequence + 2) if first_section else 5
 
-        slide = Slide.create({
+        slide = Slide.with_context(skip_video_compress=True).create({
             'name': 'Sample Video: Odoo Workspace & Domain-Locked Vault Demo',
             'channel_id': channel.id,
             'is_category': False,
@@ -219,6 +219,10 @@ class Website(models.Model):
             'tt_video_filename': 'sample_odoo_lesson.mp4',
             'tt_watermark_enabled': True,
             'tt_disable_download': True,
+            'tt_video_compression_status': 'compressed',
+            'tt_video_original_size': '77.4 KB',
+            'tt_video_compressed_size': '77.4 KB',
+            'tt_video_compression_note': 'Pre-optimized 720p H.264 +faststart sample stream',
             'completion_time': 0.05,
             'is_preview': True,
             'is_published': True,
