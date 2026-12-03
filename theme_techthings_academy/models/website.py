@@ -177,6 +177,69 @@ class Website(models.Model):
                         })
                         seq += 10
 
+            if xmlid == 'channel_course_1':
+                self._ensure_sample_protected_video_lesson(channel)
+
+    @api.model
+    def _ensure_sample_protected_video_lesson(self, channel):
+        """Seed one domain-locked MP4 preview lesson in Course 1 idempotently."""
+        if not channel or not channel.exists():
+            return
+        IMD = self.env['ir.model.data'].sudo()
+        Slide = self.env['slide.slide'].sudo()
+        xmlid = 'slide_sample_protected_video_lesson'
+        imd = IMD.search([
+            ('module', '=', 'theme_techthings_academy'),
+            ('name', '=', xmlid),
+            ('model', '=', 'slide.slide'),
+        ], limit=1)
+        slide = Slide.browse(imd.res_id) if imd and imd.res_id else Slide
+        if slide and slide.exists():
+            return
+
+        try:
+            with file_open('theme_techthings_academy/static/src/media/sample_odoo_lesson.mp4', 'rb') as f:
+                video_b64 = base64.b64encode(f.read()).decode('ascii')
+        except OSError:
+            return
+
+        first_section = Slide.search([
+            ('channel_id', '=', channel.id),
+            ('is_category', '=', True),
+        ], order='sequence asc, id asc', limit=1)
+        min_seq = (first_section.sequence + 2) if first_section else 5
+
+        slide = Slide.create({
+            'name': 'Sample Video: Odoo Workspace & Domain-Locked Vault Demo',
+            'channel_id': channel.id,
+            'is_category': False,
+            'slide_category': 'video',
+            'tt_video_source_mode': 'protected',
+            'tt_video_file': video_b64,
+            'tt_video_filename': 'sample_odoo_lesson.mp4',
+            'tt_watermark_enabled': True,
+            'tt_disable_download': True,
+            'completion_time': 0.05,
+            'is_preview': True,
+            'is_published': True,
+            'sequence': min_seq,
+            'description': (
+                '<p>Live demonstration of the Techthings Odoo Academy <strong>Domain-Locked Video Vault</strong> '
+                '— self-hosted MP4 streaming with signed tokens, domain/hotlink checks, download lock, '
+                'and student watermark (no Vimeo subscription needed).</p>'
+            ),
+        })
+        if imd:
+            imd.write({'res_id': slide.id})
+        else:
+            IMD.create({
+                'module': 'theme_techthings_academy',
+                'name': xmlid,
+                'model': 'slide.slide',
+                'res_id': slide.id,
+                'noupdate': True,
+            })
+
     @api.model
     def _setup_techthings_academy_branding(self):
         """Ensure Odoo menus, logo, header CTA, and eLearning courses work out-of-the-box on install."""

@@ -554,6 +554,28 @@
                 }
             }
         });
+
+        // ==========================================================
+        // 11. Protected Video Vault Completion Listener
+        // ==========================================================
+        window.addEventListener("message", (event) => {
+            if (event.origin !== window.location.origin) {
+                return;
+            }
+            const data = event.data || {};
+            if (data.type !== "tt_video_ended" || !data.slideId) {
+                return;
+            }
+            const doneBtn = document.querySelector(
+                `.o_wslides_lesson_aside_list a[href*="/slides/slide/"][href$="${data.slideId}"]`
+            ) || document.querySelector('.o_wslides_done_button:not(.completed), .o_wslides_fs_sidebar_list_item.active .o_wslides_fs_toggle_completed');
+            if (doneBtn && !doneBtn.classList.contains("o_wslides_fs_slide_completed")) {
+                // Only click explicit completion toggles for enrolled learners
+                if (doneBtn.matches(".o_wslides_done_button, .o_wslides_fs_toggle_completed")) {
+                    doneBtn.click();
+                }
+            }
+        });
     }
 
     if (document.readyState !== "loading") {

@@ -16,11 +16,13 @@
         'views/pages.xml',
         'views/slides_templates.xml',
         'views/slide_channel_views.xml',
+        'views/protected_video_views.xml',
         'data/website_data.xml',
     ],
     'assets': {
         'web.assets_frontend': [
             'theme_techthings_academy/static/src/scss/skillgro_academy.scss',
+            'theme_techthings_academy/static/src/xml/protected_video_templates.xml',
         ],
         'web.assets_frontend_minimal': [
             'theme_techthings_academy/static/src/js/skillgro_academy.js',

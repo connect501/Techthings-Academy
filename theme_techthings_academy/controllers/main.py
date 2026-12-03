@@ -1,12 +1,33 @@
 import base64
 import json
 import logging
+import mimetypes
 import os
+import re
 from datetime import datetime
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlparse
 
 from odoo import http
 from odoo.http import request
+from odoo.tools.misc import file_open
+
+
+def _normalize_host_entry(raw):
+    val = (raw or '').strip().lower()
+    if not val:
+        return ''
+    if '://' in val:
+        parsed = urlparse(val)
+        val = parsed.netloc or parsed.path
+    return val.split('/')[0].strip()
+
+
+def _strip_port(netloc):
+    if not netloc:
+        return ''
+    if netloc.startswith('[') and ']' in netloc:
+        return netloc.split(']')[0] + ']'
+    return netloc.split(':', 1)[0]
 
 _logger = logging.getLogger(__name__)
 
@@ -1039,3 +1060,231 @@ class TechthingsAcademyController(http.Controller):
             'ok': True,
             'message': f'Subscribed {email}! You will receive upcoming Techthings Odoo Academy cohort alerts.',
         })
+
+    def _vault_csp_frame_ancestors(self, allowed_domains):
+        ancestors = ["'self'"]
+        for dom in allowed_domains or []:
+            clean = dom.lstrip('*').lstrip('.') if dom.startswith('*.') else dom
+            prefix = '*.' if dom.startswith('*.') else ''
+            ancestors.append(f"https://{prefix}{clean}")
+            ancestors.append(f"http://{prefix}{clean}")
+        return " ".join(dict.fromkeys(ancestors))
+
+    def _vault_forbidden_response(self, title, message, is_html=True):
+        if not is_html:
+            return request.make_response(message, headers=[
+                ('Content-Type', 'text/plain; charset=utf-8'),
+                ('Cache-Control', 'no-store'),
+            ], status=403)
+        html_body = request.env['ir.qweb']._render('theme_techthings_academy.protected_video_blocked', {
+            'block_title': title,
+            'block_message': message,
+        })
+        return request.make_response(html_body, headers=[
+            ('Content-Type', 'text/html; charset=utf-8'),
+            ('Cache-Control', 'no-store'),
+            ('X-Content-Type-Options', 'nosniff'),
+        ], status=403)
+
+    @http.route(['/academy/video/player/<int:slide_id>'], type='http', auth='public', website=True, sitemap=False)
+    def academy_protected_video_player(self, slide_id, **kwargs):
+        slide = request.env['slide.slide'].browse(slide_id)
+        slide_sudo = slide.sudo()
+        if not slide_sudo.exists() or not slide_sudo.active or slide_sudo.video_source_type != 'techthings_vault':
+            return request.not_found()
+
+        headers = request.httprequest.headers
+        host = request.httprequest.host
+        referer = headers.get('Referer')
+        origin = headers.get('Origin')
+        sec_fetch_site = (headers.get('Sec-Fetch-Site') or '').lower()
+
+        if sec_fetch_site == 'cross-site' or not slide_sudo._is_vault_origin_allowed(
+            request_host=host, referer=referer, origin=origin
+        ):
+            return self._vault_forbidden_response(
+                'Domain Locked',
+                'Playback denied: this Techthings Odoo Academy video is restricted to authorized academy domains only.',
+            )
+
+        has_access = bool(
+            slide_sudo.website_published and (
+                slide_sudo.is_preview
+                or slide.channel_id.is_member
+                or slide.channel_id.can_upload
+            )
+        )
+        if not has_access and slide.channel_id.can_upload:
+            has_access = True
+        if not has_access:
+            return self._vault_forbidden_response(
+                'Enrollment Required',
+                'Please enroll and sign in with your student account to unlock this protected video lesson.',
+            )
+
+        token = slide_sudo._generate_vault_token(
+            user_id=request.env.user.id,
+            host=host,
+            ttl_seconds=7200,
+        )
+        user = request.env.user
+        is_public = user._is_public()
+        viewer_label = (
+            f"Preview Guest · {_strip_port(_normalize_host_entry(host))}"
+            if is_public
+            else f"{user.email or user.name} · {_strip_port(_normalize_host_entry(host))}"
+        )
+        show_watermark = bool(
+            slide_sudo.tt_watermark_enabled
+            and (slide_sudo.channel_id.tt_video_watermark_enabled is not False)
+        )
+        allowed_domains = slide_sudo._get_vault_allowed_domains(request_host=host)
+        frame_ancestors = self._vault_csp_frame_ancestors(allowed_domains)
+        stream_url = f"/academy/video/stream/{slide_sudo.id}?token={token}"
+
+        html_body = request.env['ir.qweb']._render('theme_techthings_academy.protected_video_player', {
+            'slide': slide_sudo,
+            'stream_url': stream_url,
+            'viewer_label': viewer_label,
+            'show_watermark': show_watermark,
+            'disable_download': bool(slide_sudo.tt_disable_download),
+            'slide_completed': bool(slide.user_has_completed) if not is_public else False,
+            'is_member': bool(slide.channel_id.is_member) if not is_public else False,
+        })
+        resp = request.make_response(html_body, headers=[
+            ('Content-Type', 'text/html; charset=utf-8'),
+            ('Content-Security-Policy', (
+                f"default-src 'self' 'unsafe-inline'; "
+                f"media-src 'self' blob:; "
+                f"img-src 'self' data:; "
+                f"frame-ancestors {frame_ancestors};"
+            )),
+            ('X-Frame-Options', 'SAMEORIGIN'),
+            ('X-Content-Type-Options', 'nosniff'),
+            ('Referrer-Policy', 'strict-origin-when-cross-origin'),
+            ('Cache-Control', 'private, no-store, no-cache, must-revalidate'),
+        ])
+        return resp
+
+    @http.route(['/academy/video/stream/<int:slide_id>'], type='http', auth='public', website=True, sitemap=False)
+    def academy_protected_video_stream(self, slide_id, token=None, **kwargs):
+        slide = request.env['slide.slide'].browse(slide_id)
+        slide_sudo = slide.sudo()
+        if not slide_sudo.exists() or not slide_sudo.active or slide_sudo.video_source_type != 'techthings_vault':
+            return request.not_found()
+
+        headers = request.httprequest.headers
+        host = request.httprequest.host
+        referer = headers.get('Referer')
+        origin = headers.get('Origin')
+        sec_fetch_site = (headers.get('Sec-Fetch-Site') or '').lower()
+        sec_fetch_dest = (headers.get('Sec-Fetch-Dest') or '').lower()
+
+        # Block direct top-level browser tab navigation / hotlink scraping
+        if sec_fetch_dest == 'document' or sec_fetch_site == 'cross-site':
+            return self._vault_forbidden_response('Forbidden', 'Direct download or cross-site hotlinking is blocked.', is_html=False)
+
+        if not referer and sec_fetch_site != 'same-origin':
+            return self._vault_forbidden_response('Forbidden', 'Missing authorized player origin.', is_html=False)
+
+        if not slide_sudo._is_vault_origin_allowed(request_host=host, referer=referer, origin=origin):
+            return self._vault_forbidden_response('Forbidden', 'Unauthorized playback domain.', is_html=False)
+
+        if not slide_sudo._verify_vault_token(token, request.env.user.id, host):
+            return self._vault_forbidden_response('Forbidden', 'Invalid or expired video stream token.', is_html=False)
+
+        has_access = bool(
+            (slide_sudo.website_published and (slide_sudo.is_preview or slide.channel_id.is_member))
+            or slide.channel_id.can_upload
+        )
+        if not has_access:
+            return self._vault_forbidden_response('Forbidden', 'Course enrollment required.', is_html=False)
+
+        Attachment = request.env['ir.attachment'].sudo()
+        att = Attachment.search([
+            ('res_model', '=', 'slide.slide'),
+            ('res_id', '=', slide_sudo.id),
+            ('res_field', '=', 'tt_video_file'),
+        ], limit=1)
+
+        file_path = att._full_path(att.store_fname) if att and att.store_fname else None
+        raw_bytes = None
+        if file_path and os.path.isfile(file_path):
+            total_size = os.path.getsize(file_path)
+            filename = att.name or slide_sudo.tt_video_filename or f'lesson_{slide_sudo.id}.mp4'
+        elif att and att.raw:
+            raw_bytes = att.raw
+            total_size = len(raw_bytes)
+            filename = att.name or slide_sudo.tt_video_filename or f'lesson_{slide_sudo.id}.mp4'
+            file_path = None
+        elif slide_sudo.tt_video_file:
+            raw_bytes = base64.b64decode(slide_sudo.tt_video_file)
+            total_size = len(raw_bytes)
+            filename = slide_sudo.tt_video_filename or f'lesson_{slide_sudo.id}.mp4'
+            file_path = None
+        else:
+            try:
+                with file_open('theme_techthings_academy/static/src/media/sample_odoo_lesson.mp4', 'rb') as f:
+                    raw_bytes = f.read()
+                total_size = len(raw_bytes)
+                filename = 'sample_odoo_lesson.mp4'
+                file_path = None
+            except OSError:
+                return request.not_found()
+
+        mime_type = mimetypes.guess_type(filename)[0] or (att.mimetype if att else None) or 'video/mp4'
+        if mime_type == 'application/octet-stream':
+            mime_type = 'video/mp4'
+
+        range_header = headers.get('Range')
+        start = 0
+        end = max(0, total_size - 1)
+        status_code = 200
+        if range_header and total_size > 0:
+            match = re.match(r'bytes=(\d*)-(\d*)', range_header.strip())
+            if match:
+                start_str, end_str = match.groups()
+                if start_str:
+                    start = int(start_str)
+                elif end_str:
+                    start = max(0, total_size - int(end_str))
+                if end_str and start_str:
+                    end = min(int(end_str), total_size - 1)
+                if start >= total_size or start > end:
+                    return request.make_response('', headers=[
+                        ('Content-Range', f'bytes */{total_size}'),
+                    ], status=416)
+                status_code = 206
+
+        length = (end - start + 1) if total_size > 0 else 0
+
+        if file_path:
+            def _iter_file_range():
+                chunk_size = 262144  # 256 KB chunks
+                with open(file_path, 'rb') as fh:
+                    fh.seek(start)
+                    remaining = length
+                    while remaining > 0:
+                        data = fh.read(min(chunk_size, remaining))
+                        if not data:
+                            break
+                        remaining -= len(data)
+                        yield data
+
+            payload = _iter_file_range()
+        else:
+            payload = raw_bytes[start:end + 1] if total_size > 0 else b''
+
+        resp_headers = [
+            ('Content-Type', mime_type),
+            ('Accept-Ranges', 'bytes'),
+            ('Content-Length', str(length)),
+            ('Content-Disposition', f'inline; filename="{os.path.basename(filename)}"'),
+            ('Cache-Control', 'private, no-store, no-cache, must-revalidate'),
+            ('X-Content-Type-Options', 'nosniff'),
+            ('Cross-Origin-Resource-Policy', 'same-origin'),
+        ]
+        if status_code == 206:
+            resp_headers.append(('Content-Range', f'bytes {start}-{end}/{total_size}'))
+
+        return request.make_response(payload, headers=resp_headers, status=status_code)

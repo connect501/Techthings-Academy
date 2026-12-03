@@ -1,0 +1,12 @@
+<templates id="template" xml:space="preserve">
+    <t t-name="website.slides.fullscreen.video.techthings_vault">
+        <div class="o_wslides_fs_techthings_player player ratio ratio-16x9 embed-responsive-item h-100">
+            <iframe t-att-src="'/academy/video/player/' + slide.id"
+                    allow="autoplay; fullscreen"
+                    allowfullscreen="true"
+                    frameborder="0"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    aria-label="Protected Video Player"></iframe>
+        </div>
+    </t>
+</templates>
