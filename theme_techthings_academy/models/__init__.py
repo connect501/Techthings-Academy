@@ -1,1 +1,2 @@
+from . import slide_channel
 from . import website

@@ -305,18 +305,18 @@
                             </div>
                         </div>
 
-                        <!-- 4 Underline Tabs -->
+                        <!-- Dynamic Category / Section Tabs (managed from eLearning -> Configuration -> Academy Sections) -->
                         <div class="tt-courses-nav" role="tablist">
                             <button type="button" class="tt-tab-btn active" data-track="all">All Courses</button>
-                            <button type="button" class="tt-tab-btn" data-track="functional">Functional Track</button>
-                            <button type="button" class="tt-tab-btn" data-track="development">Development Track</button>
-                            <button type="button" class="tt-tab-btn" data-track="certification">Certification</button>
+                            <t t-foreach="website._get_academy_sections()" t-as="sec">
+                                <button type="button" class="tt-tab-btn" t-att-data-track="sec.slug" t-out="sec.name"/>
+                            </t>
                         </div>
 
-                        <!-- 8 Dynamic Courses Grid (every link navigates straight to /slides/<slug>) -->
+                        <!-- Dynamic eLearning Courses Grid (controlled via Show on Homepage & Academy Sections on each course) -->
                         <div class="row g-4">
-                            <t t-foreach="academy_courses" t-as="course">
-                                <div class="col-xl-3 col-lg-4 col-md-6 d-flex tt-course-col" t-att-data-track="course['track']">
+                            <t t-foreach="website._get_academy_courses(for_homepage=True)" t-as="course">
+                                <div class="col-xl-3 col-lg-4 col-md-6 d-flex tt-course-col" t-att-data-track="course['tracks_str']">
                                     <div class="tt-course-card">
                                         <div class="tt-course-thumb">
                                             <a t-att-href="course['course_url']" class="tg-shine-wrap rounded-3">

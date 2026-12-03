@@ -29,7 +29,7 @@
             });
         }
 
-        // 2. Course Category Tabs Filtering on Homepage
+        // 2. Course Category Tabs Filtering on Homepage (supports multi-section assignment)
         const tabButtons = document.querySelectorAll(".tt-courses-nav .tt-tab-btn");
         const courseItems = document.querySelectorAll(".tt-course-col");
         if (tabButtons.length && courseItems.length) {
@@ -37,10 +37,10 @@
                 btn.addEventListener("click", () => {
                     tabButtons.forEach((b) => b.classList.remove("active"));
                     btn.classList.add("active");
-                    const filter = btn.dataset.track || "all";
+                    const filter = (btn.dataset.track || "all").trim();
                     courseItems.forEach((col) => {
-                        const track = col.dataset.track || "";
-                        if (filter === "all" || track === filter) {
+                        const tracks = (col.dataset.track || "").split(/\s+/).filter(Boolean);
+                        if (filter === "all" || tracks.includes(filter)) {
                             col.classList.remove("d-none");
                         } else {
                             col.classList.add("d-none");

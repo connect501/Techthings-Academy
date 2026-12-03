@@ -9,15 +9,61 @@ from ..controllers.main import ACADEMY_COURSES, get_academy_courses_with_urls, g
 class Website(models.Model):
     _inherit = 'website'
 
-    def _get_academy_courses(self):
-        return get_academy_courses_with_urls(self.env)
+    def _get_academy_sections(self):
+        return self.env['academy.course.section'].sudo().search(
+            [('active', '=', True), ('show_as_tab', '=', True)],
+            order='sequence asc, id asc',
+        )
+
+    def _get_academy_courses(self, for_homepage=False, for_catalog=False):
+        return get_academy_courses_with_urls(self.env, for_homepage=for_homepage, for_catalog=for_catalog)
 
     def _get_course_meta_for_channel(self, channel):
         return get_course_meta_for_channel(channel)
 
     @api.model
+    def _ensure_academy_sections(self):
+        """Create default Academy track sections once if not yet created."""
+        Section = self.env['academy.course.section'].sudo()
+        IMD = self.env['ir.model.data'].sudo()
+        defaults = [
+            ('section_functional', 'Functional Track', 'functional', 10),
+            ('section_development', 'Development Track', 'development', 20),
+            ('section_certification', 'Certification', 'certification', 30),
+        ]
+        by_slug = {}
+        for xmlid, name, slug, seq in defaults:
+            imd = IMD.search([
+                ('module', '=', 'theme_techthings_academy'),
+                ('name', '=', xmlid),
+                ('model', '=', 'academy.course.section'),
+            ], limit=1)
+            sec = Section.browse(imd.res_id) if imd and imd.res_id else Section
+            if not sec or not sec.exists():
+                sec = Section.with_context(active_test=False).search([('slug', '=', slug)], limit=1)
+            if not sec or not sec.exists():
+                sec = Section.create({
+                    'name': name,
+                    'slug': slug,
+                    'sequence': seq,
+                    'show_as_tab': True,
+                    'active': True,
+                })
+            if not imd:
+                IMD.create({
+                    'module': 'theme_techthings_academy',
+                    'name': xmlid,
+                    'model': 'academy.course.section',
+                    'res_id': sec.id,
+                    'noupdate': True,
+                })
+            by_slug[slug] = sec
+        return by_slug
+
+    @api.model
     def _ensure_academy_courses(self):
-        """Seed the 8 Techthings Academy eLearning courses & lessons on fresh databases idempotently."""
+        """Seed the 8 Techthings Academy eLearning courses, sections & lessons idempotently."""
+        sections_by_slug = self._ensure_academy_sections()
         Channel = self.env['slide.channel'].sudo()
         Slide = self.env['slide.slide'].sudo()
         IMD = self.env['ir.model.data'].sudo()
@@ -33,6 +79,7 @@ class Website(models.Model):
             if not channel or not channel.exists():
                 channel = Channel.search([('name', '=', cdata['title'])], limit=1)
 
+            sec = sections_by_slug.get(cdata['track'])
             if not channel or not channel.exists():
                 image_b64 = False
                 cover_rel = cdata.get('cover_file')
@@ -52,10 +99,48 @@ class Website(models.Model):
                     'allow_comment': True,
                     'website_published': True,
                     'sequence': seq_idx * 10,
+                    'tt_show_on_homepage': True,
+                    'tt_show_in_catalog': True,
+                    'tt_tuition': cdata['tuition'],
+                    'tt_old_tuition': cdata['old_tuition'],
+                    'tt_duration': cdata['duration'],
+                    'tt_level': cdata['level'],
+                    'tt_instructor_name': cdata['instructor'],
+                    'tt_instructor_img': cdata['instructor_img'],
+                    'tt_summary': cdata['summary'],
+                    'tt_highlights': '\n'.join(cdata['topics']),
+                    'tt_rating_display': cdata['rating'],
                 }
+                if sec:
+                    vals['tt_section_ids'] = [(6, 0, [sec.id])]
                 if image_b64:
                     vals['image_1920'] = image_b64
                 channel = Channel.create(vals)
+            else:
+                # Populate card fields on upgrade only when empty so admin edits remain preserved
+                backfill = {}
+                if not channel.tt_section_ids and sec:
+                    backfill['tt_section_ids'] = [(4, sec.id)]
+                if not channel.tt_tuition or channel.tt_tuition == 'Contact Admissions':
+                    backfill['tt_tuition'] = cdata['tuition']
+                if not channel.tt_old_tuition:
+                    backfill['tt_old_tuition'] = cdata['old_tuition']
+                if not channel.tt_duration:
+                    backfill['tt_duration'] = cdata['duration']
+                if not channel.tt_instructor_name:
+                    backfill['tt_instructor_name'] = cdata['instructor']
+                if not channel.tt_instructor_img:
+                    backfill['tt_instructor_img'] = cdata['instructor_img']
+                if not channel.tt_summary:
+                    backfill['tt_summary'] = cdata['summary']
+                if not channel.tt_highlights:
+                    backfill['tt_highlights'] = '\n'.join(cdata['topics'])
+                if not channel.tt_level or channel.tt_level == 'All Levels':
+                    backfill['tt_level'] = cdata['level']
+                if not channel.tt_rating_display:
+                    backfill['tt_rating_display'] = cdata['rating']
+                if backfill:
+                    channel.write(backfill)
 
             if not imd:
                 IMD.create({

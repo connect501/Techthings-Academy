@@ -52,9 +52,9 @@
                 </button>
                 <ul class="tt-cat-menu" id="ttHeaderCatMenu" role="listbox">
                     <li role="option" data-value="all" data-label="Categories" class="active">All Categories</li>
-                    <li role="option" data-value="functional" data-label="Functional">Functional Use</li>
-                    <li role="option" data-value="development" data-label="Development">Development</li>
-                    <li role="option" data-value="certification" data-label="Certification">Certification</li>
+                    <t t-foreach="website._get_academy_sections()" t-as="sec">
+                        <li role="option" t-att-data-value="sec.slug" t-att-data-label="sec.name" t-out="sec.name"/>
+                    </t>
                 </ul>
             </div>
             <input type="search" name="q" id="ttHeaderSearchInput" placeholder="Search" aria-label="Search Odoo courses"/>

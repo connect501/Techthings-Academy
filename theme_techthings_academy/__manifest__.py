@@ -10,10 +10,12 @@
     'version': '20.0.2.1.0',
     'depends': ['website', 'website_slides'],
     'data': [
+        'security/ir.access.csv',
         'views/layout_templates.xml',
         'views/homepage.xml',
         'views/pages.xml',
         'views/slides_templates.xml',
+        'views/slide_channel_views.xml',
         'data/website_data.xml',
     ],
     'assets': {

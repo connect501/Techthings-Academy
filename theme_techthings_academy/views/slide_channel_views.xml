@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Academy Categories / Sections Management Views -->
+    <record id="academy_course_section_view_list" model="ir.ui.view">
+        <field name="name">academy.course.section.view.list</field>
+        <field name="model">academy.course.section</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="slug"/>
+                <field name="show_as_tab" widget="boolean_toggle"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_academy_course_section" model="ir.actions.act_window">
+        <field name="name">Academy Categories / Sections</field>
+        <field name="res_model">academy.course.section</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem
+        id="menu_academy_course_sections"
+        name="Academy Sections"
+        parent="website_slides.website_slides_menu_configuration"
+        action="action_academy_course_section"
+        sequence="5"/>
+
+    <!-- Extend eLearning Course (slide.channel) Form with Toggle Switches & Sections -->
+    <record id="slide_channel_view_form_academy" model="ir.ui.view">
+        <field name="name">slide.channel.view.form.techthings.academy</field>
+        <field name="model">slide.channel</field>
+        <field name="inherit_id" ref="website_slides.view_slide_channel_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="techthings_academy" string="Academy Display">
+                    <group>
+                        <group string="Website Visibility &amp; Sections">
+                            <field name="tt_show_on_homepage" widget="boolean_toggle"/>
+                            <field name="tt_show_in_catalog" widget="boolean_toggle"/>
+                            <field name="tt_section_ids" widget="many2many_tags" options="{'no_quick_create': False}"/>
+                        </group>
+                        <group string="Course Card Pricing &amp; Details">
+                            <field name="tt_tuition"/>
+                            <field name="tt_old_tuition"/>
+                            <field name="tt_duration" placeholder="e.g. 14h 30m"/>
+                            <field name="tt_level"/>
+                            <field name="tt_instructor_name"/>
+                            <field name="tt_rating_display"/>
+                        </group>
+                    </group>
+                    <group string="Card Summary &amp; Highlights">
+                        <field name="tt_summary" placeholder="Short summary shown on the course card..."/>
+                        <field name="tt_highlights" placeholder="One highlight bullet per line (first 3 show on homepage card, 4 on catalog)"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Expose 1-Click Section & Homepage Toggles Directly in eLearning Courses List View -->
+    <record id="slide_channel_view_tree_academy" model="ir.ui.view">
+        <field name="name">slide.channel.view.list.techthings.academy</field>
+        <field name="model">slide.channel</field>
+        <field name="inherit_id" ref="website_slides.slide_channel_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='is_published']" position="before">
+                <field name="tt_section_ids" widget="many2many_tags" string="Academy Sections"/>
+                <field name="tt_show_on_homepage" widget="boolean_toggle" string="Homepage"/>
+                <field name="tt_show_in_catalog" widget="boolean_toggle" string="Catalog"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

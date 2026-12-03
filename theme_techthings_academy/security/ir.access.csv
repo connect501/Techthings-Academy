@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_academy_course_section_everyone,academy.course.section.everyone,academy.course.section,base.group_everyone,r,
+access_academy_course_section_officer,academy.course.section.officer,academy.course.section,website_slides.group_website_slides_officer,crud,
+access_academy_course_section_system,academy.course.section.system,academy.course.section,base.group_system,crud,

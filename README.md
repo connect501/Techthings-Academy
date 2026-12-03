@@ -20,4 +20,6 @@ Connect this repository directly in Odoo.sh. The `theme_techthings_academy/` add
   ```
 - **Odoo UI:** Enable Developer Mode -> **Apps -> Update Apps List**, then go to **Website -> Configuration -> Settings -> Pick a Theme** (`/odoo/action-205`) and activate **Techthings Odoo Academy Theme**.
 
-On installation, the module automatically configures Techthings branding, navigation menus, accepted payment logos (MTN MoMo, Airtel Money, Visa, Mastercard), Website Editor dropzones, and all 8 eLearning courses & 72 lessons.
+## Dynamic Course & Section Controls
+- Manage custom course categories/tabs under **eLearning -> Configuration -> Academy Sections** (`academy.course.section`).
+- On **eLearning -> Courses** (List View or each course's **Academy Display** tab), toggle **Show on Homepage**, **Show in Courses Catalog**, and assign courses to one or more **Academy Categories / Sections** dynamically without editing code.

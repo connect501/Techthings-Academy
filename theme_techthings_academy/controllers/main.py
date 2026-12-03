@@ -648,51 +648,127 @@ def ensure_academy_slide_channels(env):
     return created_channels
 
 
-def get_academy_courses_with_urls(env):
-    """Return ACADEMY_COURSES enriched with live Odoo eLearning (/slides/<slug>) URLs & IDs."""
+def _html_to_plain(text):
+    import re
+    return re.sub(r'<[^>]+>', ' ', text or '').strip()
+
+
+def _format_channel_duration(channel):
+    if getattr(channel, 'tt_duration', False):
+        return channel.tt_duration
+    total_hours = float(getattr(channel, 'total_time', 0.0) or 0.0)
+    if total_hours <= 0:
+        return 'Self-Paced'
+    hrs = int(total_hours)
+    mins = int(round((total_hours - hrs) * 60))
+    if mins == 60:
+        hrs += 1
+        mins = 0
+    return f"{hrs}h {mins:02d}m"
+
+
+def _channel_to_course_dict(channel, seed_by_xmlid=None, seed_by_title=None, imd_map=None):
+    seed_by_xmlid = seed_by_xmlid or {}
+    seed_by_title = seed_by_title or {}
+    imd_map = imd_map or {}
+    xmlid = imd_map.get(channel.id)
+    seed = seed_by_xmlid.get(xmlid) or seed_by_title.get(channel.name) or {}
+
+    sections = channel.tt_section_ids.filtered(lambda s: s.active) if hasattr(channel, 'tt_section_ids') else []
+    tracks = [s.slug for s in sections if s.slug]
+    if not tracks and seed.get('track'):
+        tracks = [seed['track']]
+
+    primary_track = tracks[0] if tracks else 'general'
+    track_label = sections[0].name if sections else seed.get('track_label', 'Odoo Academy')
+
+    highlights_raw = (getattr(channel, 'tt_highlights', '') or '').strip()
+    if highlights_raw:
+        topics = [line.strip() for line in highlights_raw.splitlines() if line.strip()]
+    elif seed.get('topics'):
+        topics = list(seed['topics'])
+    else:
+        topics = [s.name for s in channel.slide_ids.filtered(lambda x: not x.is_category and x.is_published)[:4]]
+
+    live_lessons = [
+        (s.name, float(s.completion_time or 0.0), bool(s.is_preview), _html_to_plain(getattr(s, 'html_content', '') or ''))
+        for s in channel.slide_ids.filtered(lambda x: not x.is_category and x.is_published)
+    ]
+    sections_list = [('Course Syllabus', live_lessons)] if live_lessons else seed.get('sections', [])
+
+    summary = (getattr(channel, 'tt_summary', '') or '').strip() or _html_to_plain(channel.description) or seed.get('summary', '')
+    thumb = seed.get('thumb')
+    if not thumb or channel.image_1920:
+        thumb = f"/web/image/slide.channel/{channel.id}/image_512"
+
+    rating_val = float(getattr(channel, 'rating_avg', 0.0) or 0.0)
+    rating_str = f"{rating_val:.1f}" if rating_val > 0 else (getattr(channel, 'tt_rating_display', '') or seed.get('rating', '5.0'))
+
+    return {
+        'channel_id': channel.id,
+        'xmlid': xmlid or '',
+        'slug': seed.get('slug', f"course-{channel.id}"),
+        'title': channel.name,
+        'track': primary_track,
+        'tracks': tracks,
+        'tracks_str': ' '.join(tracks) if tracks else 'all',
+        'track_label': track_label,
+        'level': getattr(channel, 'tt_level', '') or seed.get('level', 'All Levels'),
+        'modules': f"{int(channel.total_slides or len(live_lessons)):02d} Lessons",
+        'duration': _format_channel_duration(channel),
+        'tuition': getattr(channel, 'tt_tuition', '') or seed.get('tuition', 'Contact Admissions'),
+        'old_tuition': getattr(channel, 'tt_old_tuition', '') or seed.get('old_tuition', ''),
+        'instructor': getattr(channel, 'tt_instructor_name', '') or (channel.user_id.name if channel.user_id else '') or seed.get('instructor', 'Techthings Mentor'),
+        'instructor_img': getattr(channel, 'tt_instructor_img', '') or seed.get('instructor_img', '/theme_techthings_academy/static/src/img/instructor_1.jpg?v=4'),
+        'thumb': thumb,
+        'summary': summary,
+        'topics': topics,
+        'rating': rating_str,
+        'reviews': str(getattr(channel, 'rating_count', 0) or seed.get('reviews', '0')),
+        'course_url': channel.website_url or f'/slides/{channel.id}',
+        'slides_count': channel.total_slides or len(live_lessons),
+        'sections': sections_list,
+    }
+
+
+def get_academy_courses_with_urls(env, for_homepage=False, for_catalog=False):
+    """Return live published slide.channel courses filtered by Academy visibility toggles."""
     Channel = env['slide.channel'].sudo()
     IMD = env['ir.model.data'].sudo()
 
-    # Map xmlid -> channel record
+    seed_by_xmlid = {c['xmlid']: c for c in ACADEMY_COURSES}
+    seed_by_title = {c['title']: c for c in ACADEMY_COURSES}
+
     imds = IMD.search([
         ('module', '=', 'theme_techthings_academy'),
         ('model', '=', 'slide.channel'),
     ])
-    id_by_xmlid = {rec.name: rec.res_id for rec in imds}
+    imd_map = {rec.res_id: rec.name for rec in imds}
 
-    enriched = []
-    for cdata in ACADEMY_COURSES:
-        item = dict(cdata)
-        ch_id = id_by_xmlid.get(cdata['xmlid'])
-        channel = Channel.browse(ch_id) if ch_id else Channel
-        if not channel or not channel.exists():
-            channel = Channel.search([('name', '=', cdata['title'])], limit=1)
-        if channel and channel.exists():
-            item['channel_id'] = channel.id
-            item['course_url'] = channel.website_url or f'/slides/{channel.id}'
-            item['slides_count'] = channel.total_slides or len(cdata['sections']) * 3
-        else:
-            item['channel_id'] = False
-            item['course_url'] = f"/slides"
-            item['slides_count'] = len(cdata['sections']) * 3
-        enriched.append(item)
-    return enriched
+    domain = [('website_published', '=', True)]
+    if for_homepage and 'tt_show_on_homepage' in Channel._fields:
+        domain.append(('tt_show_on_homepage', '=', True))
+    if for_catalog and 'tt_show_in_catalog' in Channel._fields:
+        domain.append(('tt_show_in_catalog', '=', True))
+
+    channels = Channel.search(domain, order='sequence asc, id asc')
+    return [_channel_to_course_dict(ch, seed_by_xmlid, seed_by_title, imd_map) for ch in channels]
 
 
 def get_course_meta_for_channel(channel):
-    """Look up Techthings tuition/track metadata for a slide.channel on /slides/<slug>."""
+    """Look up live Techthings tuition/track metadata for a slide.channel on /slides/<slug>."""
     if not channel:
         return None
+    seed_by_xmlid = {c['xmlid']: c for c in ACADEMY_COURSES}
+    seed_by_title = {c['title']: c for c in ACADEMY_COURSES}
     IMD = channel.env['ir.model.data'].sudo()
     imd = IMD.search([
         ('module', '=', 'theme_techthings_academy'),
         ('model', '=', 'slide.channel'),
         ('res_id', '=', channel.id),
     ], limit=1)
-    for cdata in ACADEMY_COURSES:
-        if (imd and imd.name == cdata['xmlid']) or cdata['title'] == channel.name:
-            return cdata
-    return None
+    imd_map = {channel.id: imd.name} if imd else {}
+    return _channel_to_course_dict(channel.sudo(), seed_by_xmlid, seed_by_title, imd_map)
 
 
 def _course_matches_query(course, q_lower):
@@ -726,14 +802,15 @@ class TechthingsAcademyController(http.Controller):
     def academy_courses(self, track='all', q='', **kwargs):
         track_clean = (track or 'all').strip().lower()
         query_clean = (q or '').strip()
-        filtered = get_academy_courses_with_urls(request.env)
+        filtered = get_academy_courses_with_urls(request.env, for_catalog=True)
         if track_clean and track_clean != 'all':
-            filtered = [c for c in filtered if c['track'] == track_clean]
+            filtered = [c for c in filtered if track_clean in c.get('tracks', [])]
         if query_clean:
             q_lower = query_clean.lower()
             filtered = [c for c in filtered if _course_matches_query(c, q_lower)]
         return request.render('theme_techthings_academy.courses_page', {
             'courses': filtered,
+            'sections': request.website._get_academy_sections() if hasattr(request, 'website') else [],
             'active_track': track_clean,
             'search_query': query_clean,
             'total_count': len(filtered),
@@ -745,9 +822,9 @@ class TechthingsAcademyController(http.Controller):
         track_clean = (track or 'all').strip().lower()
         query_clean = (q or '').strip()
         q_lower = query_clean.lower()
-        courses = get_academy_courses_with_urls(request.env)
+        courses = get_academy_courses_with_urls(request.env, for_catalog=True)
         if track_clean and track_clean != 'all':
-            courses = [c for c in courses if c['track'] == track_clean]
+            courses = [c for c in courses if track_clean in c.get('tracks', [])]
 
         results = []
         for c in courses:
