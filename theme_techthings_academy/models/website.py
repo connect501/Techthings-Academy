@@ -3,7 +3,7 @@ import base64
 from odoo import api, models
 from odoo.tools.misc import file_open
 
-from ..controllers.main import get_academy_courses_with_urls, get_course_meta_for_channel
+from ..controllers.main import ACADEMY_COURSES, get_academy_courses_with_urls, get_course_meta_for_channel
 
 
 class Website(models.Model):
@@ -16,8 +16,86 @@ class Website(models.Model):
         return get_course_meta_for_channel(channel)
 
     @api.model
+    def _ensure_academy_courses(self):
+        """Seed the 8 Techthings Academy eLearning courses & lessons on fresh databases idempotently."""
+        Channel = self.env['slide.channel'].sudo()
+        Slide = self.env['slide.slide'].sudo()
+        IMD = self.env['ir.model.data'].sudo()
+
+        for seq_idx, cdata in enumerate(ACADEMY_COURSES, start=1):
+            xmlid = cdata['xmlid']
+            imd = IMD.search([
+                ('module', '=', 'theme_techthings_academy'),
+                ('name', '=', xmlid),
+                ('model', '=', 'slide.channel'),
+            ], limit=1)
+            channel = Channel.browse(imd.res_id) if imd and imd.res_id else Channel
+            if not channel or not channel.exists():
+                channel = Channel.search([('name', '=', cdata['title'])], limit=1)
+
+            if not channel or not channel.exists():
+                image_b64 = False
+                cover_rel = cdata.get('cover_file')
+                if cover_rel:
+                    try:
+                        with file_open(f'theme_techthings_academy/static/src/img/{cover_rel}', 'rb') as f:
+                            image_b64 = base64.b64encode(f.read()).decode('ascii')
+                    except OSError:
+                        image_b64 = False
+
+                vals = {
+                    'name': cdata['title'],
+                    'description': cdata['summary'],
+                    'channel_type': 'training',
+                    'enroll': 'public',
+                    'visibility': 'public',
+                    'allow_comment': True,
+                    'website_published': True,
+                    'sequence': seq_idx * 10,
+                }
+                if image_b64:
+                    vals['image_1920'] = image_b64
+                channel = Channel.create(vals)
+
+            if not imd:
+                IMD.create({
+                    'module': 'theme_techthings_academy',
+                    'name': xmlid,
+                    'model': 'slide.channel',
+                    'res_id': channel.id,
+                    'noupdate': True,
+                })
+
+            if not channel.slide_ids:
+                seq = 10
+                for section_title, lessons in cdata.get('sections', []):
+                    Slide.create({
+                        'name': section_title,
+                        'channel_id': channel.id,
+                        'is_category': True,
+                        'slide_category': 'document',
+                        'is_published': True,
+                        'sequence': seq,
+                    })
+                    seq += 10
+                    for lesson_title, hours, is_preview, html_body in lessons:
+                        Slide.create({
+                            'name': lesson_title,
+                            'channel_id': channel.id,
+                            'is_category': False,
+                            'slide_category': 'article',
+                            'html_content': html_body,
+                            'completion_time': float(hours),
+                            'is_preview': bool(is_preview),
+                            'is_published': True,
+                            'sequence': seq,
+                        })
+                        seq += 10
+
+    @api.model
     def _setup_techthings_academy_branding(self):
-        """Ensure Odoo menus, logo, and header CTA match Techthings Academy across all header templates."""
+        """Ensure Odoo menus, logo, header CTA, and eLearning courses work out-of-the-box on install."""
+        self._ensure_academy_courses()
         Menu = self.env['website.menu'].sudo()
         View = self.env['ir.ui.view'].sudo()
 

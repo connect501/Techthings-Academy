@@ -1,20 +1,23 @@
-# Techthings Odoo Academy Theme (`theme_techthings_academy`)
+# Techthings Odoo Academy (Odoo 20 Theme Addon)
 
-Official Odoo 20 Website & eLearning theme addon for **Techthings Odoo Academy** (`techthings.it`).
+Plug-and-play Odoo 20 Website & eLearning theme repository containing the `theme_techthings_academy` addon.
 
-## Key Features
-- **Brand Identity**: Strict Techthings palette (`#F4A030`, `#E08616`, `#FCD400`, `#F8D02C`, `#1E2125`, `#111315`, `#FFFFFF`) paired with **Caveat** display headings and **Inter** body typography, plus hand-drawn brush/underline accents.
-- **Website Editor Ready**: Non-destructive Odoo header enhancement compatible with Odoo Header Templates (Default, Boxed Pill, Alignment, Colors), `.oe_structure` dropzone regions across Home, Courses, About, Enroll/Register, Contact Us, and Footer.
-- **Odoo eLearning (`website_slides`) Integration**: Branded course overview, 8 complete multi-module mastery outlines synced into `slide.channel` / `slide.slide`, sidebar tuition card with Mobile Money (MTN MoMo / Airtel Money) & Visa/Card payment options, and direct online enrollment links.
-- **Interactive UX**: Live header category & keyword course search (`/academy/search`), responsive navigation & mobile drawer, interactive instructor switcher, bidirectional scroll reveal animations (`IntersectionObserver`, disabled automatically inside Website Editor and `prefers-reduced-motion`), and AJAX cohort/newsletter registration forms.
+## Quick Setup (Odoo 20 / Odoo.sh)
 
-## Installation
-1. Place `theme_techthings_academy` in your Odoo `addons_path`.
-2. Ensure `website` and `website_slides` are available.
-3. Install or upgrade the module:
-   ```bash
-   python odoo-bin -c odoo.conf -d <database> -u theme_techthings_academy
-   ```
+### Option 1: Git Clone into Any Odoo 20 Server
+```bash
+git clone https://github.com/connect501/Techthings-Academy.git
+```
+Add the cloned `Techthings-Academy` directory to `addons_path` in your `odoo.conf` (or copy the inner `theme_techthings_academy` folder into your existing `custom_addons/`), then restart Odoo 20.
 
-## License
-LGPL-3
+### Option 2: Odoo.sh
+Connect this repository directly in Odoo.sh. The `theme_techthings_academy/` addon is automatically detected at the repository root.
+
+### Installing into Your Database
+- **CLI (recommended for fresh databases):**
+  ```bash
+  python odoo-bin -c odoo.conf -d <your_database> -i theme_techthings_academy --stop-after-init
+  ```
+- **Odoo UI:** Enable Developer Mode -> **Apps -> Update Apps List**, then go to **Website -> Configuration -> Settings -> Pick a Theme** (`/odoo/action-205`) and activate **Techthings Odoo Academy Theme**.
+
+On installation, the module automatically configures Techthings branding, navigation menus, accepted payment logos (MTN MoMo, Airtel Money, Visa, Mastercard), Website Editor dropzones, and all 8 eLearning courses & 72 lessons.
